@@ -272,7 +272,7 @@ export function VerifyOtp() {
             transition={{ duration: 0.6 }}
           >
             <div className="mb-10">
-              <span className="eyebrow text-[#0B43D6]">One-time code</span>
+              <span className="eyebrow text-[#D10A2C]">One-time code</span>
               <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                 Enter verification code
               </h1>

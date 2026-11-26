@@ -20,9 +20,9 @@ function ArrowChip({ variant }: { variant: NonNullable<ButtonProps["variant"]> }
         "relative ml-3 -mr-2 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors duration-300",
         variant === "primary" && "bg-white/15 group-hover/btn:bg-white group-hover/btn:text-[#E20B2F]",
         variant === "secondary" && "bg-white/10 group-hover/btn:bg-white group-hover/btn:text-[#0B2580]",
-        variant === "white" && "bg-[#0B43D6] text-white",
+        variant === "white" && "bg-[#E20B2F] text-white",
         variant === "glass" && "bg-white text-[#0B2580]",
-        variant === "outline" && "bg-[#0B43D6] text-white"
+        variant === "outline" && "bg-[#E20B2F] text-white"
       )}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-[150%]">

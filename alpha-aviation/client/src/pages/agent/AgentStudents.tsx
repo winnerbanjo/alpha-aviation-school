@@ -206,7 +206,7 @@ export function AgentStudents() {
     <div className="space-y-6 pb-12">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="eyebrow text-[#0B43D6]">Agent portal</span>
+          <span className="eyebrow text-[#D10A2C]">Agent portal</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">My students</h1>
           <p className="mt-2 text-[#53647C]">{students.length} enrolled student{students.length !== 1 ? "s" : ""}</p>
         </div>
@@ -302,7 +302,7 @@ export function AgentStudents() {
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-panel bg-white shadow-float">
             <div className="sticky top-0 z-10 flex items-center justify-between gap-4 rounded-t-panel border-b border-[#DCE2EB] bg-white/95 px-6 py-5 backdrop-blur">
               <div>
-                <span className="eyebrow text-[#0B43D6]">New enrolment</span>
+                <span className="eyebrow text-[#D10A2C]">New enrolment</span>
                 <h2 className="mt-1.5 text-xl font-bold tracking-tighter text-[#0B2580]">Register new student</h2>
               </div>
               <button onClick={() => { setShowRegister(false); setNewCredentials(null); }} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]">
@@ -444,7 +444,7 @@ export function AgentStudents() {
           <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-panel bg-white shadow-float">
             <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] px-6 py-5">
               <div>
-                <span className="eyebrow text-[#0B43D6]">Tuition payment</span>
+                <span className="eyebrow text-[#D10A2C]">Tuition payment</span>
                 <h2 className="mt-1.5 text-xl font-bold tracking-tighter text-[#0B2580]">Pay for student</h2>
                 <p className="mt-0.5 text-xs text-[#53647C]">{showPayModal.firstName} {showPayModal.lastName}</p>
               </div>

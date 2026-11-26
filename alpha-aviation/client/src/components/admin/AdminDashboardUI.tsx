@@ -76,7 +76,7 @@ export function AdminPageHeader({
   return (
     <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <span className="eyebrow text-[#0B43D6]">Administration</span>
+        <span className="eyebrow text-[#D10A2C]">Administration</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           {title}
         </h1>

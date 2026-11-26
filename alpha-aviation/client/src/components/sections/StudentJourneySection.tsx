@@ -43,7 +43,7 @@ export function StudentJourneySection() {
     <section aria-labelledby="journey-title" className="relative overflow-hidden bg-white py-24 sm:py-32">
       <Container>
         <div className="mx-auto mb-16 max-w-3xl text-center sm:mb-20">
-          <span data-reveal className="eyebrow justify-center text-[#0B43D6]">Admissions journey</span>
+          <span data-reveal className="eyebrow justify-center text-[#D10A2C]">Admissions journey</span>
           <h2 id="journey-title" data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl lg:text-[56px]">
             From first look <span className="text-gradient-blue">to first class.</span>
           </h2>

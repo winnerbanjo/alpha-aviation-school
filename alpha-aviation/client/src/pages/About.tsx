@@ -146,7 +146,7 @@ export function About() {
               <img src="/aviation-academy-story.png" alt="Alpha Step Links Aviation School story illustration" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
             </div>
             <div className="lg:col-span-7">
-              <span data-reveal className="eyebrow text-[#0B43D6]">Transparency statement</span>
+              <span data-reveal className="eyebrow text-[#D10A2C]">Transparency statement</span>
               <h2 data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl">
                 We publish verified facts only.
               </h2>

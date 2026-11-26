@@ -54,7 +54,7 @@ export function ForgotPassword() {
             {!sent ? (
               <>
                 <div className="mb-10">
-                  <span className="eyebrow text-[#0B43D6]">Password reset</span>
+                  <span className="eyebrow text-[#D10A2C]">Password reset</span>
                   <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                     Forgot password
                   </h1>
@@ -112,7 +112,7 @@ export function ForgotPassword() {
                   <Mail className="h-7 w-7 text-emerald-600" />
                 </div>
                 <div>
-                  <span className="eyebrow text-[#0B43D6]">Link sent</span>
+                  <span className="eyebrow text-[#D10A2C]">Link sent</span>
                   <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                     Check your inbox
                   </h1>

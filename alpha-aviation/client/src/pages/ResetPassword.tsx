@@ -73,7 +73,7 @@ export function ResetPassword() {
             transition={{ duration: 0.6 }}
           >
             <div className="mb-10">
-              <span className="eyebrow text-[#0B43D6]">Password reset</span>
+              <span className="eyebrow text-[#D10A2C]">Password reset</span>
               <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                 Reset password
               </h1>

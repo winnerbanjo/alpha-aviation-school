@@ -43,7 +43,7 @@ export function StudentCourses() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="eyebrow text-[#0B43D6]">Ground school</span>
+          <span className="eyebrow text-[#D10A2C]">Ground school</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">My Enrolled Courses</h1>
           <p className="mt-2 text-[#53647C]">
             Monitor your 4-week ground school progress and weekly milestones.
@@ -68,7 +68,7 @@ export function StudentCourses() {
         >
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
-              <span className="eyebrow text-[#0B43D6]">Flight path</span>
+              <span className="eyebrow text-[#D10A2C]">Flight path</span>
               <h2 className="mt-2 text-lg font-bold tracking-tighter text-[#0B2580]">Ground School Timeline</h2>
               <p className="mt-1 text-[13px] text-[#53647C]">All selected courses share this 4-week training schedule.</p>
             </div>

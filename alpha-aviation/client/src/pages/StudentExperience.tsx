@@ -194,7 +194,7 @@ export function StudentExperience() {
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span data-reveal className="eyebrow text-[#0B43D6]">Graduate pathways</span>
+              <span data-reveal className="eyebrow text-[#D10A2C]">Graduate pathways</span>
               <h2 data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl">
                 A community of <span className="text-gradient-blue">certified graduates.</span>
               </h2>

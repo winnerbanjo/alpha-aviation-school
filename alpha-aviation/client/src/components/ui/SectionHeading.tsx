@@ -32,7 +32,7 @@ export function SectionHeading({
   return (
     <div className={cn("mb-12 flex max-w-3xl flex-col sm:mb-16", alignClasses[align], className)}>
       {eyebrow && (
-        <span data-reveal className={cn("eyebrow mb-5", isDark ? "text-[#8EAEFF]" : "text-[#0B43D6]")}>
+        <span data-reveal className={cn("eyebrow mb-5", isDark ? "text-[#8EAEFF]" : "text-[#D10A2C]")}>
           {eyebrow}
         </span>
       )}

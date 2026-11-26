@@ -25,7 +25,7 @@ export function LearningEnvironmentSection() {
       <Container>
         <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <span data-reveal className="eyebrow text-[#0B43D6]">Facilities &amp; environment</span>
+            <span data-reveal className="eyebrow text-[#D10A2C]">Facilities &amp; environment</span>
             <h2 id="learning-title" data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl lg:text-[56px]">
               Where theory meets <span className="text-gradient-blue">the terminal.</span>
             </h2>

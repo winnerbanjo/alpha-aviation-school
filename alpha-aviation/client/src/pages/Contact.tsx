@@ -35,7 +35,7 @@ export function Contact() {
         <Container>
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-5">
-              <span data-reveal className="eyebrow text-[#0B43D6]">Our locations</span>
+              <span data-reveal className="eyebrow text-[#D10A2C]">Our locations</span>
               <h2 data-reveal style={revealDelay(80)} className="text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl">
                 Two desks, <span className="text-gradient-blue">one standard.</span>
               </h2>

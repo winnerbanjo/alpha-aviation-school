@@ -151,7 +151,7 @@ export function AdminAgents() {
     <div className="space-y-8 pb-12">
       {/* Header */}
       <div>
-        <span className="eyebrow text-[#0B43D6]">Administration</span>
+        <span className="eyebrow text-[#D10A2C]">Administration</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">Agent Requests</h1>
         <p className="mt-2 max-w-2xl text-[#53647C]">Review and manage agent applications and active agents</p>
       </div>

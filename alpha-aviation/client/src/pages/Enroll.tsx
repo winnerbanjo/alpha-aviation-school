@@ -325,7 +325,7 @@ export function Enroll() {
 
             {/* Step label */}
             <div className="mb-10">
-              <span className="eyebrow text-[#0B43D6]">
+              <span className="eyebrow text-[#D10A2C]">
                 Step {step} of 2 —{" "}
                 {step === 1 ? "Create Account" : "Choose Courses"}
               </span>

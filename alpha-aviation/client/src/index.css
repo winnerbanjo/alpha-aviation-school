@@ -145,7 +145,7 @@
 
   .eyebrow::before {
     content: "";
-    @apply block h-px w-6 bg-current opacity-60;
+    @apply block h-[2px] w-6 rounded-full bg-[#E20B2F];
   }
 
   /* Frosted panel for content placed on top of imagery and video */

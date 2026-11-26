@@ -34,7 +34,7 @@ export function DeparturesBoard() {
       <Container>
         <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <span data-reveal className="eyebrow text-[#0B43D6]">Academic portfolio</span>
+            <span data-reveal className="eyebrow text-[#D10A2C]">Academic portfolio</span>
             <h2 id="departures-title" data-reveal style={{ ["--d" as string]: "80ms" }} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl lg:text-[56px]">
               Seven programs. <span className="text-gradient-blue">Choose your departure.</span>
             </h2>

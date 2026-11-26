@@ -85,7 +85,7 @@ export function AgentEnroll() {
       <div className="w-full">
         <div>
           <div className="mb-10">
-            <span className="eyebrow text-[#0B43D6]">Become a partner</span>
+            <span className="eyebrow text-[#D10A2C]">Become a partner</span>
             <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
               Agent application
             </h1>

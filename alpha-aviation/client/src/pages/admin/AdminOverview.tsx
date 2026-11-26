@@ -101,7 +101,7 @@ export function AdminOverview() {
       {/* ── Course Tracking KPI Row ───────────────────────── */}
       <div>
         <div className="mb-4 flex items-center gap-4">
-          <span className="eyebrow text-[#0B43D6]">Course tracking</span>
+          <span className="eyebrow text-[#D10A2C]">Course tracking</span>
           <div className="h-px flex-1 bg-[#DCE2EB]" />
         </div>
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-[#DCE2EB] bg-[#DCE2EB] shadow-subtle md:grid-cols-4">

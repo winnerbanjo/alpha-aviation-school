@@ -64,7 +64,7 @@ export function ResourceLibrary() {
       className="p-6 lg:p-8 space-y-8"
     >
       <div>
-        <span className="eyebrow text-[#0B43D6]">Library</span>
+        <span className="eyebrow text-[#D10A2C]">Library</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           Resource Library
         </h1>

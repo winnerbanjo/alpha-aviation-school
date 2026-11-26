@@ -18,7 +18,7 @@ export function StudentRecords() {
     <div className="space-y-8 pb-12">
       {/* Header section */}
       <div>
-        <span className="eyebrow text-[#0B43D6]">Logbook</span>
+        <span className="eyebrow text-[#D10A2C]">Logbook</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           Training Records
         </h1>

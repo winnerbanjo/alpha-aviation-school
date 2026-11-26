@@ -106,7 +106,7 @@ export function HeroSection() {
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div data-reveal="fade" className="glass inline-flex items-center gap-3 rounded-full px-4 py-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#5B86FF]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E20B2F]" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px]">Aviation · Travel · Hospitality</span>
             </div>
 

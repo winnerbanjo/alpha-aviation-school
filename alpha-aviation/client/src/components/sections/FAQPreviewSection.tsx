@@ -15,7 +15,7 @@ export function FAQPreviewSection() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <span data-reveal className="eyebrow text-[#0B43D6]">Admissions questions</span>
+              <span data-reveal className="eyebrow text-[#D10A2C]">Admissions questions</span>
               <h2 id="faq-title" data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl">
                 Good questions, <span className="text-gradient-blue">clear answers.</span>
               </h2>

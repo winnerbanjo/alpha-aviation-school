@@ -58,7 +58,7 @@ export function WhyASLSection() {
     <section aria-labelledby="why-title" className="relative bg-white py-24 sm:py-32">
       <Container>
         <div className="mb-14 max-w-3xl sm:mb-20">
-          <span data-reveal className="eyebrow text-[#0B43D6]">Distinctive pedagogy</span>
+          <span data-reveal className="eyebrow text-[#D10A2C]">Distinctive pedagogy</span>
           <h2 id="why-title" data-reveal style={{ ["--d" as string]: "80ms" }} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl lg:text-[56px]">
             Built for practical competence, <span className="text-gradient-blue">not passive lectures.</span>
           </h2>
@@ -116,7 +116,7 @@ export function WhyASLSection() {
                 <div className={cn("transition-opacity duration-700 lg:opacity-30", active === i && "lg:opacity-100")}>
                   <div className="flex items-center gap-4">
                     <span className="text-5xl font-bold tracking-tightest text-[#DCE8FF] sm:text-7xl">0{i + 1}</span>
-                    <span className="eyebrow text-[#0B43D6]">{p.tag}</span>
+                    <span className="eyebrow text-[#D10A2C]">{p.tag}</span>
                   </div>
                   <h3 className="mt-6 text-2xl font-bold tracking-tighter text-[#0B2580] sm:text-[34px] sm:leading-tight">{p.title}</h3>
                   <p className="mt-4 max-w-lg text-base leading-[1.75] text-[#53647C]">{p.body}</p>

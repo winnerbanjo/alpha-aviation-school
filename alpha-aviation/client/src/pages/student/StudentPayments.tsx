@@ -154,7 +154,7 @@ export function StudentPayments() {
     <div className="space-y-8 pb-12">
       {/* Header section */}
       <div>
-        <span className="eyebrow text-[#0B43D6]">Billing</span>
+        <span className="eyebrow text-[#D10A2C]">Billing</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           Payments & Bills
         </h1>
@@ -619,7 +619,7 @@ export function StudentPayments() {
             <div className="p-6">
               <div className="flex items-center justify-between gap-3 border-b border-[#DCE2EB] pb-5">
                 <div>
-                  <span className="eyebrow text-[#0B43D6]">Fare summary</span>
+                  <span className="eyebrow text-[#D10A2C]">Fare summary</span>
                   <h3 className="mt-2 text-lg font-bold tracking-tighter text-[#0B2580]">
                     Billing Breakdown
                   </h3>
@@ -635,7 +635,7 @@ export function StudentPayments() {
                     className="flex items-center justify-between gap-4 rounded-2xl border border-[#DCE2EB]/70 bg-[#F5F7FB] p-3.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="h-2 w-2 shrink-0 rounded-full bg-[#0B43D6]" />
+                      <div className="h-2 w-2 shrink-0 rounded-full bg-[#E20B2F]" />
                       <p className="text-sm font-semibold text-[#172B49]">
                         {course.title}
                       </p>

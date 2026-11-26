@@ -177,7 +177,7 @@ export function StudentCertificate() {
   const header = (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <span className="eyebrow text-[#0B43D6]">Credentials</span>
+        <span className="eyebrow text-[#D10A2C]">Credentials</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           My Certificate{certificates && certificates.length > 1 ? "s" : ""}
         </h1>
@@ -269,7 +269,7 @@ export function StudentCertificate() {
             </div>
 
             <div>
-              <p className="eyebrow justify-center text-[#0B43D6]">
+              <p className="eyebrow justify-center text-[#D10A2C]">
                 Alpha Step Links Aviation School
               </p>
               <h2 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">

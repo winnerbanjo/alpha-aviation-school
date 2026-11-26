@@ -60,7 +60,7 @@ export function CourseDetail() {
             <div className="space-y-20 lg:col-span-8">
               {/* Overview */}
               <div>
-                <span data-reveal className="eyebrow text-[#0B43D6]">Program overview</span>
+                <span data-reveal className="eyebrow text-[#D10A2C]">Program overview</span>
                 <p data-reveal style={revealDelay(80)} className="mt-6 text-2xl font-semibold leading-[1.4] tracking-tight text-[#0B2580] sm:text-[28px]">
                   {program.description}
                 </p>
@@ -78,7 +78,7 @@ export function CourseDetail() {
               <div id="syllabus" className="scroll-mt-28">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <span data-reveal className="eyebrow text-[#0B43D6]">Syllabus</span>
+                    <span data-reveal className="eyebrow text-[#D10A2C]">Syllabus</span>
                     <h2 data-reveal style={revealDelay(80)} className="mt-4 text-3xl font-bold tracking-tighter text-[#0B2580] sm:text-4xl">
                       Your flight path, module by module.
                     </h2>
@@ -121,7 +121,7 @@ export function CourseDetail() {
                   <ul className="mt-6 space-y-4">
                     {program.targetAudience.map((item) => (
                       <li key={item} className="flex gap-3 text-sm leading-relaxed text-white/85">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5B86FF]" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E20B2F]" />
                         {item}
                       </li>
                     ))}

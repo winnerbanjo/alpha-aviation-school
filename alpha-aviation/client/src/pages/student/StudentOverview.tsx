@@ -141,7 +141,7 @@ export function StudentOverview() {
 
       {/* Mobile Greeting (visible on mobile only) */}
       <div className="block lg:hidden">
-        <span className="eyebrow text-[#0B43D6]">Student dashboard</span>
+        <span className="eyebrow text-[#D10A2C]">Student dashboard</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580]">
           {getGreeting()}, {displayName}!
         </h1>
@@ -412,7 +412,7 @@ export function StudentOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Academic & Profile Checklists Card */}
         <div className="lg:col-span-2 rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle">
-          <span className="eyebrow text-[#0B43D6]">Clearance</span>
+          <span className="eyebrow text-[#D10A2C]">Clearance</span>
           <h3 className="mt-2 mb-5 text-lg font-bold tracking-tighter text-[#0B2580]">
             Academic & Profile Checklists
           </h3>
@@ -471,7 +471,7 @@ export function StudentOverview() {
 
         {/* Profile Info Card */}
         <div className="lg:col-span-1 flex flex-col rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle">
-          <span className="eyebrow text-[#0B43D6]">Passenger</span>
+          <span className="eyebrow text-[#D10A2C]">Passenger</span>
           <h3 className="mt-2 mb-5 text-lg font-bold tracking-tighter text-[#0B2580]">
             Student Profile
           </h3>

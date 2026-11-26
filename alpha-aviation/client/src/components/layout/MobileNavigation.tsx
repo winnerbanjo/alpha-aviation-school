@@ -88,7 +88,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                   >
                     {item.label}
                   </span>
-                  {isActive && <span className="ml-auto h-2 w-2 self-center rounded-full bg-[#5B86FF]" />}
+                  {isActive && <span className="ml-auto h-2 w-2 self-center rounded-full bg-[#E20B2F]" />}
                 </Link>
               </li>
             );

@@ -88,7 +88,7 @@ export function StatementSection() {
     <section id="statement" className="relative overflow-hidden bg-white py-24 sm:py-36">
       <div aria-hidden="true" className="absolute inset-0 bg-chart-grid-light mask-fade-b opacity-70" />
       <Container className="relative">
-        <span data-reveal className="eyebrow text-[#0B43D6]">Who we are</span>
+        <span data-reveal className="eyebrow text-[#D10A2C]">Who we are</span>
         <p
           ref={textRef}
           className="mt-8 max-w-5xl text-[28px] font-semibold leading-[1.22] tracking-tighter text-[#0B2580] sm:text-[44px] lg:text-[56px]"

@@ -68,7 +68,7 @@ export function CurriculumTimeline({ course }: CurriculumTimelineProps) {
     <>
       <div className="space-y-5">
         <div>
-          <span className="eyebrow text-[#0B43D6]">Flight path</span>
+          <span className="eyebrow text-[#D10A2C]">Flight path</span>
           <h3 className="mt-2 text-xl font-bold tracking-tighter text-[#0B2580]">
             Course Journey
           </h3>

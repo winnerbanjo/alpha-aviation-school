@@ -16,7 +16,7 @@ export function AgentProfile() {
   return (
     <div className="max-w-2xl space-y-6 pb-12">
       <div>
-        <span className="eyebrow text-[#0B43D6]">Agent portal</span>
+        <span className="eyebrow text-[#D10A2C]">Agent portal</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">Agent profile</h1>
         <p className="mt-2 text-[#53647C]">Your agency details and account information</p>
       </div>

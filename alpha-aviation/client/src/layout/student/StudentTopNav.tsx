@@ -86,7 +86,7 @@ export function StudentTopNav({ mobileMenuOpen, setMobileMenuOpen }: StudentTopN
           >
             <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
-              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#0B43D6] ring-2 ring-white" />
+              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#E20B2F] ring-2 ring-white" />
             )}
           </button>
         </div>

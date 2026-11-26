@@ -72,7 +72,7 @@ export function DocumentUploader() {
     >
       <Card>
         <CardHeader>
-          <span className="eyebrow text-[#0B43D6]">Identity</span>
+          <span className="eyebrow text-[#D10A2C]">Identity</span>
           <CardTitle>ID/Passport Upload</CardTitle>
           <CardDescription>
             Upload a photo of your ID or Passport for school records

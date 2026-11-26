@@ -288,7 +288,7 @@ export function PaymentSteps({
                       </div>
 
                       <div className="space-y-2">
-                        <span className="eyebrow justify-center text-[#0B43D6]">Tuition</span>
+                        <span className="eyebrow justify-center text-[#D10A2C]">Tuition</span>
                         <h2 className="text-2xl font-bold tracking-tighter text-[#0B2580]">
                           Pay your tuition fee now
                         </h2>

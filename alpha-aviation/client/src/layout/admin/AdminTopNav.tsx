@@ -80,7 +80,7 @@ export function AdminTopNav({
           >
             <Bell className="h-[18px] w-[18px]" />
             {unreadCount > 0 && (
-              <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#0B43D6] ring-2 ring-white" />
+              <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#E20B2F] ring-2 ring-white" />
             )}
           </button>
         </div>
