@@ -81,9 +81,9 @@ export function SecureViewer({ isOpen, onClose, resource }: SecureViewerProps) {
   };
 
   return createPortal(
-    <div className="fixed inset-0 w-full z-[9999] h-screen top-0 flex items-center justify-center bg-[#07152E]/95 backdrop-blur-sm select-none">
+    <div className="fixed inset-0 w-full z-[9999] h-screen top-0 flex items-center justify-center bg-[#051E6E]/95 backdrop-blur-sm select-none">
       {/* Header */}
-      <div className="absolute top-0 left-0 right-0 h-16 bg-[#07152E]/80 border-b border-white/10 backdrop-blur-xl flex items-center justify-between gap-4 px-4 sm:px-6 z-10">
+      <div className="absolute top-0 left-0 right-0 h-16 bg-[#051E6E]/80 border-b border-white/10 backdrop-blur-xl flex items-center justify-between gap-4 px-4 sm:px-6 z-10">
         <div className="flex min-w-0 flex-col">
           <h2 className="text-white font-semibold tracking-tight truncate max-w-xl">{resource.title}</h2>
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8EAEFF]">Protected view-only mode</p>
@@ -156,7 +156,7 @@ export function SecureViewer({ isOpen, onClose, resource }: SecureViewerProps) {
 
         {/* PDF Paginator */}
         {resource.type === "pdf" && numPages && (
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#10264B]/90 backdrop-blur-md border border-white/15 rounded-full px-3 py-2 flex items-center gap-4 z-30 shadow-float">
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#0B2580]/90 backdrop-blur-md border border-white/15 rounded-full px-3 py-2 flex items-center gap-4 z-30 shadow-float">
             <button
               disabled={pageNumber <= 1}
               onClick={() => setPageNumber(p => p - 1)}
@@ -186,7 +186,7 @@ export function SecureViewer({ isOpen, onClose, resource }: SecureViewerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.1 }}
-            className="absolute inset-0 z-[100] bg-[#07152E]/95 backdrop-blur-xl flex flex-col items-center justify-center px-6 text-white"
+            className="absolute inset-0 z-[100] bg-[#051E6E]/95 backdrop-blur-xl flex flex-col items-center justify-center px-6 text-white"
           >
             <AlertTriangle className="w-16 h-16 text-amber-400 mb-6" />
             <h2 className="text-2xl font-bold tracking-tighter mb-2">Content Protected</h2>

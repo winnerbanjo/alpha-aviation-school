@@ -44,8 +44,8 @@ interface CertificateDrawerProps {
 }
 
 const EVENT_META: Record<CertificateEvent["type"], { label: string; icon: typeof Sparkles; tone: string }> = {
-  issued: { label: "Issued", icon: Sparkles, tone: "bg-[#DCE8FF] text-[#1246C8]" },
-  reissued: { label: "Issued as a correction", icon: PenLine, tone: "bg-[#DCE8FF] text-[#1246C8]" },
+  issued: { label: "Issued", icon: Sparkles, tone: "bg-[#DCE8FF] text-[#0B43D6]" },
+  reissued: { label: "Issued as a correction", icon: PenLine, tone: "bg-[#DCE8FF] text-[#0B43D6]" },
   superseded: { label: "Replaced", icon: RefreshCcw, tone: "bg-amber-50 text-amber-700" },
   revoked: { label: "Revoked", icon: Ban, tone: "bg-red-50 text-red-600" },
   reinstated: { label: "Reinstated", icon: RotateCcw, tone: "bg-emerald-50 text-emerald-600" },
@@ -58,7 +58,7 @@ function Detail({ label, children, mono }: { label: string; children: ReactNode;
   return (
     <div className="grid grid-cols-[132px_1fr] gap-3 border-b border-[#DCE2EB]/70 py-3 text-sm last:border-0">
       <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C9AB0]">{label}</dt>
-      <dd className={cn("min-w-0 break-words font-medium text-[#10264B]", mono && "font-mono text-[13px]")}>{children}</dd>
+      <dd className={cn("min-w-0 break-words font-medium text-[#0B2580]", mono && "font-mono text-[13px]")}>{children}</dd>
     </div>
   );
 }
@@ -139,7 +139,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
         {certificateId && (
           <div className="fixed inset-0 z-50">
             <motion.div
-              className="absolute inset-0 bg-[#07152E]/50 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-[#051E6E]/50 backdrop-blur-[2px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -159,14 +159,14 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C9AB0]">Certificate</p>
                   <div className="mt-1 flex flex-wrap items-center gap-2">
-                    <h2 className="truncate font-mono text-[17px] font-semibold text-[#10264B]">
+                    <h2 className="truncate font-mono text-[17px] font-semibold text-[#0B2580]">
                       {certificate?.serial ?? (loading ? "Loading…" : "—")}
                     </h2>
                     {certificate && (
                       <button
                         type="button"
                         onClick={() => copy("serial", certificate.serial)}
-                        className="rounded-full p-1.5 text-[#8C9AB0] transition-colors hover:bg-[#F5F7FB] hover:text-[#1246C8]"
+                        className="rounded-full p-1.5 text-[#8C9AB0] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B43D6]"
                         aria-label="Copy certificate ID"
                       >
                         {copied === "serial" ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
@@ -179,7 +179,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                   type="button"
                   onClick={onClose}
                   aria-label="Close details"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -233,7 +233,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                       </button>
                     )}
 
-                    <div className="overflow-hidden rounded-panel bg-[#07152E] p-2 shadow-elevated sm:p-3">
+                    <div className="overflow-hidden rounded-panel bg-[#051E6E] p-2 shadow-elevated sm:p-3">
                       <div className="overflow-hidden rounded-[14px]">
                         <CertificatePreview data={art} />
                       </div>
@@ -260,7 +260,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                         href={certificate.verifyUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-11 items-center rounded-full px-4 text-sm font-semibold text-[#172B49] transition-colors hover:bg-white hover:text-[#1246C8]"
+                        className="inline-flex h-11 items-center rounded-full px-4 text-sm font-semibold text-[#172B49] transition-colors hover:bg-white hover:text-[#0B43D6]"
                       >
                         <Eye className="mr-2 h-4 w-4" />
                         Public page
@@ -269,7 +269,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
 
                     <section className="rounded-panel border border-[#DCE2EB] bg-white p-5 shadow-subtle">
                       <div className="mb-1 flex items-center justify-between gap-3">
-                        <h3 className="text-[15px] font-bold tracking-tight text-[#10264B]">Record</h3>
+                        <h3 className="text-[15px] font-bold tracking-tight text-[#0B2580]">Record</h3>
                         <span className="text-[11px] font-medium text-[#8C9AB0]">Template {certificate.templateVersion}</span>
                       </div>
                       <dl>
@@ -298,7 +298,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                             <span className="inline-flex items-center gap-2">
                               Linked account
                               {certificate.recipient.studentIdNumber && (
-                                <span className="rounded-full bg-[#DCE8FF] px-2 py-0.5 font-mono text-[11px] text-[#1246C8]">
+                                <span className="rounded-full bg-[#DCE8FF] px-2 py-0.5 font-mono text-[11px] text-[#0B43D6]">
                                   {certificate.recipient.studentIdNumber}
                                 </span>
                               )}
@@ -319,7 +319,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                         </Detail>
                         {certificate.supersedes && (
                           <Detail label="Replaces">
-                            <button type="button" onClick={() => onOpen(certificate.supersedes!.id)} className="font-mono text-[13px] text-[#1246C8] hover:underline">
+                            <button type="button" onClick={() => onOpen(certificate.supersedes!.id)} className="font-mono text-[13px] text-[#0B43D6] hover:underline">
                               {certificate.supersedes.serial}
                             </button>
                             {certificate.reissueReason && <p className="mt-1 text-[13px] font-normal text-[#53647C]">“{certificate.reissueReason}”</p>}
@@ -345,15 +345,15 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                       ].map((stat) => (
                         <div key={stat.label} className="bg-white p-5">
                           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">{stat.label}</p>
-                          <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tighter text-[#10264B]">{stat.value}</p>
+                          <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tighter text-[#0B2580]">{stat.value}</p>
                           <p className="mt-0.5 text-xs text-[#8C9AB0]">{stat.sub}</p>
                         </div>
                       ))}
                     </section>
 
                     <section className="rounded-panel border border-[#DCE2EB] bg-white p-5 shadow-subtle">
-                      <h3 className="mb-4 flex items-center gap-2 text-[15px] font-bold tracking-tight text-[#10264B]">
-                        <FileClock className="h-4 w-4 text-[#1246C8]" /> Activity
+                      <h3 className="mb-4 flex items-center gap-2 text-[15px] font-bold tracking-tight text-[#0B2580]">
+                        <FileClock className="h-4 w-4 text-[#0B43D6]" /> Activity
                       </h3>
                       <ol className="relative space-y-4 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-px before:bg-[#DCE2EB]">
                         {(certificate.events ?? []).map((event, i) => {
@@ -366,7 +366,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                                 <Icon className="h-3.5 w-3.5" />
                               </span>
                               <div className="min-w-0 pt-1">
-                                <p className="text-sm font-semibold text-[#10264B]">
+                                <p className="text-sm font-semibold text-[#0B2580]">
                                   {meta.label}
                                   {event.actor && <span className="font-normal text-[#53647C]"> · {event.actor}</span>}
                                 </p>
@@ -393,7 +393,7 @@ export function CertificateDrawer({ certificateId, onClose, onChanged, onOpen }:
                   {certificate.status !== "superseded" && (
                     <Link
                       to={`/admin/dashboard/certificates/new?reissue=${certificate.id}`}
-                      className="inline-flex h-9 items-center rounded-full border border-[#10264B]/15 bg-white px-4 text-[13px] font-semibold text-[#10264B] transition-colors hover:border-[#1246C8] hover:text-[#1246C8]"
+                      className="inline-flex h-9 items-center rounded-full border border-[#0B2580]/15 bg-white px-4 text-[13px] font-semibold text-[#0B2580] transition-colors hover:border-[#0B43D6] hover:text-[#0B43D6]"
                     >
                       <PenLine className="mr-2 h-4 w-4" />
                       Correct &amp; reissue

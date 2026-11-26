@@ -57,14 +57,14 @@ export function RouteMap({ className, tone = "dark" }: { className?: string; ton
       <div
         className={cn(
           "relative overflow-hidden rounded-stage border",
-          dark ? "border-white/10 bg-[#07152E]/70 backdrop-blur-md" : "border-[#DCE2EB] bg-white shadow-elevated"
+          dark ? "border-white/10 bg-[#051E6E]/70 backdrop-blur-md" : "border-[#DCE2EB] bg-white shadow-elevated"
         )}
       >
         <svg viewBox="0 0 1000 560" className="block h-auto w-full" role="img" aria-label="Route map connecting Lagos, the United Kingdom and Canada">
           <defs>
             <linearGradient id="routeGrad" x1="0" x2="1">
               <stop offset="0" stopColor="#5B86FF" />
-              <stop offset="1" stopColor={dark ? "#DCE8FF" : "#1246C8"} />
+              <stop offset="1" stopColor={dark ? "#DCE8FF" : "#0B43D6"} />
             </linearGradient>
             <radialGradient id="nodeGlow">
               <stop offset="0" stopColor="#5B86FF" stopOpacity="0.55" />
@@ -82,7 +82,7 @@ export function RouteMap({ className, tone = "dark" }: { className?: string; ton
             ))}
           </g>
           {/* Equator & prime meridian */}
-          <g stroke={dark ? "rgba(91,134,255,0.35)" : "rgba(18,70,200,0.25)"} strokeDasharray="2 6" strokeWidth="1.2">
+          <g stroke={dark ? "rgba(91,134,255,0.35)" : "rgba(11,67,214,0.25)"} strokeDasharray="2 6" strokeWidth="1.2">
             <line x1="0" y1={project(0, 0).y} x2="1000" y2={project(0, 0).y} />
             <line x1={project(0, 0).x} y1="0" x2={project(0, 0).x} y2="560" />
           </g>
@@ -108,7 +108,7 @@ export function RouteMap({ className, tone = "dark" }: { className?: string; ton
                   className="transition-all duration-700"
                   opacity={lit ? 1 : 0.35}
                 />
-                <g fill={dark ? "#FFFFFF" : "#1246C8"} className="motion-reduce:hidden">
+                <g fill={dark ? "#FFFFFF" : "#0B43D6"} className="motion-reduce:hidden">
                   <path d={PLANE} />
                   <animateMotion dur={r.id === "lhr-yyz" ? "9s" : "7s"} repeatCount="indefinite" rotate="auto">
                     <mpath href={`#route-${r.id}`} />
@@ -133,14 +133,14 @@ export function RouteMap({ className, tone = "dark" }: { className?: string; ton
                 {isActive && (
                   <circle cx={h.x} cy={h.y} r="10" fill="none" stroke="#5B86FF" strokeWidth="1.5" className="motion-safe:animate-ping" style={{ transformOrigin: `${h.x}px ${h.y}px` }} />
                 )}
-                <circle cx={h.x} cy={h.y} r={isActive ? 8 : 6} fill={isActive ? "#FFFFFF" : "#5B86FF"} stroke="#1246C8" strokeWidth="3" />
+                <circle cx={h.x} cy={h.y} r={isActive ? 8 : 6} fill={isActive ? "#FFFFFF" : "#5B86FF"} stroke="#0B43D6" strokeWidth="3" />
                 <text
                   x={labelLeft ? h.x - 18 : h.x + 18}
                   y={h.y + 6}
                   textAnchor={labelLeft ? "end" : "start"}
                   fontSize="22"
                   fontWeight="700"
-                  fill={dark ? "#FFFFFF" : "#10264B"}
+                  fill={dark ? "#FFFFFF" : "#0B2580"}
                   fontFamily="inherit"
                 >
                   {h.code}
@@ -175,11 +175,11 @@ export function RouteMap({ className, tone = "dark" }: { className?: string; ton
                 "rounded-2xl border p-4 text-left transition-all duration-300",
                 dark
                   ? isActive
-                    ? "border-[#5B86FF] bg-[#1246C8] text-white"
+                    ? "border-[#5B86FF] bg-[#0B43D6] text-white"
                     : "border-white/10 bg-white/[0.04] text-white hover:border-white/30"
                   : isActive
-                    ? "border-[#1246C8] bg-[#1246C8] text-white"
-                    : "border-[#DCE2EB] bg-white text-[#10264B] hover:border-[#1246C8]/50"
+                    ? "border-[#0B43D6] bg-[#0B43D6] text-white"
+                    : "border-[#DCE2EB] bg-white text-[#0B2580] hover:border-[#0B43D6]/50"
               )}
             >
               <span className="flex items-center justify-between">
@@ -194,7 +194,7 @@ export function RouteMap({ className, tone = "dark" }: { className?: string; ton
         })}
       </div>
       <p aria-live="polite" className={cn("mt-4 text-sm leading-relaxed", dark ? "text-white/70" : "text-[#53647C]")}>
-        <span className={cn("font-semibold", dark ? "text-white" : "text-[#10264B]")}>{active.city}. </span>
+        <span className={cn("font-semibold", dark ? "text-white" : "text-[#0B2580]")}>{active.city}. </span>
         {active.detail}
       </p>
     </div>

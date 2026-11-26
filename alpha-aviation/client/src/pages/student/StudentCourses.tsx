@@ -34,7 +34,7 @@ export function StudentCourses() {
 
   const weekColor = (progress: number, week: number, currentWeek: number) => {
     if (week < currentWeek || progress >= 100) return "bg-emerald-500";
-    if (week === currentWeek) return "bg-gradient-to-r from-[#1246C8] to-[#5B86FF]";
+    if (week === currentWeek) return "bg-gradient-to-r from-[#0B43D6] to-[#5B86FF]";
     return "bg-[#DCE2EB]";
   };
 
@@ -43,15 +43,15 @@ export function StudentCourses() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="eyebrow text-[#1246C8]">Ground school</span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">My Enrolled Courses</h1>
+          <span className="eyebrow text-[#0B43D6]">Ground school</span>
+          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">My Enrolled Courses</h1>
           <p className="mt-2 text-[#53647C]">
             Monitor your 4-week ground school progress and weekly milestones.
           </p>
         </div>
         {isPaid && courseTracks.length > 0 && (
           <div className="flex items-center gap-3 flex-wrap">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#DCE8FF] px-4 py-2 text-[13px] font-semibold text-[#1246C8]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#DCE8FF] px-4 py-2 text-[13px] font-semibold text-[#0B43D6]">
               <GraduationCap className="w-4 h-4" />
               <span>{activeCount} Active · {completedCount} Completed</span>
             </div>
@@ -68,8 +68,8 @@ export function StudentCourses() {
         >
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
-              <span className="eyebrow text-[#1246C8]">Flight path</span>
-              <h2 className="mt-2 text-lg font-bold tracking-tighter text-[#10264B]">Ground School Timeline</h2>
+              <span className="eyebrow text-[#0B43D6]">Flight path</span>
+              <h2 className="mt-2 text-lg font-bold tracking-tighter text-[#0B2580]">Ground School Timeline</h2>
               <p className="mt-1 text-[13px] text-[#53647C]">All selected courses share this 4-week training schedule.</p>
             </div>
 
@@ -82,7 +82,7 @@ export function StudentCourses() {
                   {new Date(courseTracks[0].endDate).toLocaleDateString("en-NG", { month: "short", day: "numeric", year: "numeric" })}
                 </span>
               </div>
-              <div className={`inline-flex items-center gap-1.5 text-xs font-semibold ${courseTracks[0].daysRemaining <= 7 && courseTracks[0].status === "active" ? "text-amber-700" : "text-[#1246C8]"}`}>
+              <div className={`inline-flex items-center gap-1.5 text-xs font-semibold ${courseTracks[0].daysRemaining <= 7 && courseTracks[0].status === "active" ? "text-amber-700" : "text-[#0B43D6]"}`}>
                 <Clock className="w-3.5 h-3.5" />
                 {courseTracks[0].status === "completed"
                   ? "Training Period Completed"
@@ -106,25 +106,25 @@ export function StudentCourses() {
                   {/* Flight path segment to the next waypoint */}
                   <div
                     aria-hidden
-                    className={`absolute left-1/2 top-5 hidden w-[calc(100%+1rem)] border-t-2 md:block md:group-last/wk:hidden ${label === "Done" ? "border-solid border-[#1246C8]" : "border-dashed border-[#DCE2EB]"}`}
+                    className={`absolute left-1/2 top-5 hidden w-[calc(100%+1rem)] border-t-2 md:block md:group-last/wk:hidden ${label === "Done" ? "border-solid border-[#0B43D6]" : "border-dashed border-[#DCE2EB]"}`}
                   />
                   <div className="flex items-center gap-3 md:flex-col md:gap-2 md:text-center">
                     <span
-                      className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-white text-xs font-bold tabular-nums ${isCurrent ? "bg-[#1246C8] text-white shadow-glow" : label === "Done" ? "bg-[#10264B] text-white shadow-subtle" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB]"}`}
+                      className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-white text-xs font-bold tabular-nums ${isCurrent ? "bg-[#0B43D6] text-white shadow-glow" : label === "Done" ? "bg-[#0B2580] text-white shadow-subtle" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB]"}`}
                     >
                       0{weekNum}
                     </span>
-                    <p className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${isCurrent ? "text-[#1246C8]" : "text-[#53647C]"}`}>
+                    <p className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${isCurrent ? "text-[#0B43D6]" : "text-[#53647C]"}`}>
                       Week {weekNum}
                     </p>
                   </div>
 
-                  <div className={`mt-4 rounded-2xl border p-4 transition-all ${isCurrent ? "border-[#1246C8]/30 bg-[#F2F6FF] shadow-subtle" : "border-[#DCE2EB]/70 bg-[#F5F7FB]"}`}>
+                  <div className={`mt-4 rounded-2xl border p-4 transition-all ${isCurrent ? "border-[#0B43D6]/30 bg-[#F2F6FF] shadow-subtle" : "border-[#DCE2EB]/70 bg-[#F5F7FB]"}`}>
                     <div className="flex justify-between items-center mb-2">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
                         Progress
                       </p>
-                      <p className={`text-xs font-bold tabular-nums ${isCurrent ? "text-[#1246C8]" : wp >= 100 ? "text-emerald-700" : "text-[#53647C]"}`}>
+                      <p className={`text-xs font-bold tabular-nums ${isCurrent ? "text-[#0B43D6]" : wp >= 100 ? "text-emerald-700" : "text-[#53647C]"}`}>
                         {wp}%
                       </p>
                     </div>
@@ -138,7 +138,7 @@ export function StudentCourses() {
                     </div>
                     <p className="text-[11px] text-[#53647C] font-medium flex items-center justify-between">
                       {label}
-                      {isCurrent && <span className="flex w-2 h-2 rounded-full bg-[#1246C8] animate-pulse"></span>}
+                      {isCurrent && <span className="flex w-2 h-2 rounded-full bg-[#0B43D6] animate-pulse"></span>}
                     </p>
                   </div>
                 </div>
@@ -151,10 +151,10 @@ export function StudentCourses() {
       {/* No courses state */}
       {courseSelections.length === 0 ? (
         <div className="rounded-panel border border-[#DCE2EB] bg-white p-12 text-center shadow-subtle">
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
             <BookOpen className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold tracking-tighter text-[#10264B] mb-1">No Courses Selected</h3>
+          <h3 className="text-lg font-bold tracking-tighter text-[#0B2580] mb-1">No Courses Selected</h3>
           <p className="text-sm text-[#53647C] max-w-sm mx-auto mb-6">
             You haven't enrolled in any courses yet. Please navigate to the catalog to choose a ground training track.
           </p>
@@ -184,11 +184,11 @@ export function StudentCourses() {
                 {/* Title row */}
                 <div className="relative flex items-start justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                       <BookOpen className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold leading-tight tracking-tight text-[#10264B] transition-colors group-hover:text-[#1246C8]">
+                      <h3 className="text-base font-bold leading-tight tracking-tight text-[#0B2580] transition-colors group-hover:text-[#0B43D6]">
                         {course.title}
                       </h3>
                       <p className="mt-1 text-[13px] font-medium text-[#53647C] tabular-nums">Tuition: {formatNaira(course.price)}</p>

@@ -9,7 +9,7 @@ import { PhoneNumberPrompt } from "@/components/student/PhoneNumberPrompt";
 
 const OutletLoader = () => (
   <div className="flex items-center justify-center h-[50vh] w-full">
-    <div className="animate-spin rounded-full h-10 w-10 border-[3px] border-[#DCE2EB] border-t-[#1246C8]" />
+    <div className="animate-spin rounded-full h-10 w-10 border-[3px] border-[#DCE2EB] border-t-[#0B43D6]" />
   </div>
 );
 

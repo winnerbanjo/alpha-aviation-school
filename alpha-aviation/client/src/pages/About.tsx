@@ -83,13 +83,13 @@ export function About() {
                 <div data-reveal="scale" className="sm:row-span-2">
                   <VideoCard name="instructor-briefing" playMode="view" className="aspect-[9/14] sm:aspect-auto sm:h-full sm:min-h-[460px]" />
                 </div>
-                <div data-reveal style={revealDelay(100)} className="flex flex-col justify-between rounded-panel bg-[#1246C8] p-7 text-white">
+                <div data-reveal style={revealDelay(100)} className="flex flex-col justify-between rounded-panel bg-[#0B43D6] p-7 text-white">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">Our mission</p>
                   <p className="mt-4 text-lg font-semibold leading-snug">
                     To deliver practical, world-class aviation training that empowers impactful careers in the global aerospace and travel sectors.
                   </p>
                 </div>
-                <div data-reveal style={revealDelay(200)} className="flex flex-col justify-between rounded-panel bg-[#10264B] p-7 text-white">
+                <div data-reveal style={revealDelay(200)} className="flex flex-col justify-between rounded-panel bg-[#0B2580] p-7 text-white">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">Our vision</p>
                   <p className="mt-4 text-lg font-semibold leading-snug">
                     To inspire and equip skilled aviation professionals across continents, fostering safety consciousness and operational excellence.
@@ -102,7 +102,7 @@ export function About() {
       </section>
 
       {/* Values — expanding panels */}
-      <section className="bg-[#07152E] py-24 text-white sm:py-32">
+      <section className="bg-[#051E6E] py-24 text-white sm:py-32">
         <Container>
           <SectionHeading
             eyebrow="Organisational principles"
@@ -119,7 +119,7 @@ export function About() {
                 className="lg:flex-1 lg:transition-[flex-grow] lg:duration-700 lg:ease-out-expo lg:hover:flex-[2.4]"
               >
                 <div data-reveal style={revealDelay(i * 100)} className="h-full">
-                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-panel border border-white/10 bg-white/[0.04] p-7 transition-colors duration-500 hover:border-[#5B86FF]/60 hover:bg-[#1246C8]">
+                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-panel border border-white/10 bg-white/[0.04] p-7 transition-colors duration-500 hover:border-[#5B86FF]/60 hover:bg-[#0B43D6]">
                   <span aria-hidden="true" className="absolute -right-6 -top-10 text-[160px] font-bold leading-none tracking-tightest text-white/[0.04] transition-colors duration-500 group-hover:text-white/10">
                     0{i + 1}
                   </span>
@@ -146,17 +146,17 @@ export function About() {
               <img src="/aviation-academy-story.png" alt="Alpha Step Links Aviation School story illustration" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
             </div>
             <div className="lg:col-span-7">
-              <span data-reveal className="eyebrow text-[#1246C8]">Transparency statement</span>
-              <h2 data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#10264B] sm:text-5xl">
+              <span data-reveal className="eyebrow text-[#0B43D6]">Transparency statement</span>
+              <h2 data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl">
                 We publish verified facts only.
               </h2>
               <p data-reveal style={revealDelay(160)} className="mt-5 max-w-xl text-base leading-[1.75] text-[#53647C]">
-                Alpha Step Links Aviation School operates from <strong className="text-[#10264B]">Ruislip HA4 7AE, United Kingdom</strong> and <strong className="text-[#10264B]">Ilasamaja, Lagos 102214, Nigeria</strong>.
+                Alpha Step Links Aviation School operates from <strong className="text-[#0B2580]">Ruislip HA4 7AE, United Kingdom</strong> and <strong className="text-[#0B2580]">Ilasamaja, Lagos 102214, Nigeria</strong>.
               </p>
               <ul className="mt-8 divide-y divide-[#DCE2EB] overflow-hidden rounded-panel border border-[#DCE2EB] bg-white">
                 {disclosures.map((item, i) => (
                   <li key={item} data-reveal style={revealDelay(200 + i * 80)} className="flex items-center gap-4 px-5 py-4 text-sm text-[#172B49]">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
                     </span>
                     {item}

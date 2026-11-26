@@ -128,8 +128,8 @@ export function AgentLogin() {
         <div className="w-full">
           <div>
             <div className="mb-10">
-              <span className="eyebrow text-[#1246C8]">Agent access</span>
-              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+              <span className="eyebrow text-[#0B43D6]">Agent access</span>
+              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                 Agent sign in
               </h1>
               <p className="mt-3 text-[15px] leading-relaxed text-[#53647C]">
@@ -150,7 +150,7 @@ export function AgentLogin() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                   placeholder="name@agency.com"
                   required
                   autoFocus
@@ -170,7 +170,7 @@ export function AgentLogin() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                   placeholder="Enter your password"
                   required
                   autoComplete="current-password"
@@ -191,7 +191,7 @@ export function AgentLogin() {
                 New partner?{" "}
                 <Link
                   to="/agent/register"
-                  className="font-semibold text-[#1246C8] underline-offset-4 transition-colors hover:text-[#10264B] hover:underline"
+                  className="font-semibold text-[#0B43D6] underline-offset-4 transition-colors hover:text-[#0B2580] hover:underline"
                 >
                   Apply as Agent
                 </Link>

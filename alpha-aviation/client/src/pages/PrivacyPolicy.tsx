@@ -24,7 +24,7 @@ export function PrivacyPolicy() {
         <Container size="narrow">
           <div className="prose prose-slate max-w-none space-y-8 text-sm text-[#53647C] leading-relaxed">
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 1. Data Controller Identification
               </h2>
               <p>
@@ -40,7 +40,7 @@ export function PrivacyPolicy() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 2. How This Website Handles Your Information
               </h2>
               <p>
@@ -55,7 +55,7 @@ export function PrivacyPolicy() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 3. Information We Collect
               </h2>
               <p>
@@ -71,7 +71,7 @@ export function PrivacyPolicy() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 4. Purpose of Processing
               </h2>
               <p>
@@ -86,7 +86,7 @@ export function PrivacyPolicy() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 5. Your Legal Rights (NDPR & UK GDPR)
               </h2>
               <p>
@@ -101,7 +101,7 @@ export function PrivacyPolicy() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 6. Contact Our Data Desk
               </h2>
               <p>

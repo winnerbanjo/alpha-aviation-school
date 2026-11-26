@@ -16,7 +16,7 @@ export function Modal({ isOpen, onClose, title, children, wide }: ModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#07152E]/60 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#051E6E]/60 backdrop-blur-sm"
         onClick={onClose}
       />
 
@@ -27,11 +27,11 @@ export function Modal({ isOpen, onClose, title, children, wide }: ModalProps) {
         {/* Header */}
         {title && (
           <div className="flex items-center justify-between border-b border-[#DCE2EB] px-6 py-5">
-            <h3 className="text-lg font-bold tracking-tighter text-[#10264B]">{title}</h3>
+            <h3 className="text-lg font-bold tracking-tighter text-[#0B2580]">{title}</h3>
             <button
               onClick={onClose}
               aria-label="Close"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B]"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]"
             >
               <X className="w-5 h-5" />
             </button>

@@ -61,9 +61,9 @@ function IssuedCertificate({ cert }: { cert: PublicCertificate }) {
       transition={{ duration: 0.4 }}
       className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:items-start"
     >
-      <div className="relative overflow-hidden rounded-stage bg-[#07152E] p-3 shadow-float sm:p-5">
+      <div className="relative overflow-hidden rounded-stage bg-[#051E6E] p-3 shadow-float sm:p-5">
         <div aria-hidden className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
         <div className="relative overflow-hidden rounded-[16px] shadow-elevated">
           <CertificatePreview data={art} />
         </div>
@@ -80,22 +80,22 @@ function IssuedCertificate({ cert }: { cert: PublicCertificate }) {
               <ShieldCheck className="h-3.5 w-3.5" /> Verified credential
             </span>
           )}
-          <h2 className="mt-4 text-xl font-bold tracking-tighter text-[#10264B]">{cert.typeLabel}</h2>
+          <h2 className="mt-4 text-xl font-bold tracking-tighter text-[#0B2580]">{cert.typeLabel}</h2>
           <ul className="mt-2 space-y-1 text-sm font-medium text-[#172B49]">
             {cert.programmes.map((p) => <li key={p}>{p}</li>)}
           </ul>
           <dl className="mt-5 space-y-2.5 border-t border-[#DCE2EB] pt-4 text-sm">
             <div className="flex justify-between gap-4">
               <dt className="text-[#53647C]">Certificate ID</dt>
-              <dd className="font-mono text-[13px] font-semibold text-[#10264B]">{cert.serial}</dd>
+              <dd className="font-mono text-[13px] font-semibold text-[#0B2580]">{cert.serial}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-[#53647C]">Completed</dt>
-              <dd className="font-semibold text-[#10264B]">{formatCertificateDate(cert.completionDate)}</dd>
+              <dd className="font-semibold text-[#0B2580]">{formatCertificateDate(cert.completionDate)}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-[#53647C]">Verification code</dt>
-              <dd className="font-mono text-[13px] font-semibold text-[#10264B]">{formatVerificationCode(cert.verificationCode)}</dd>
+              <dd className="font-mono text-[13px] font-semibold text-[#0B2580]">{formatVerificationCode(cert.verificationCode)}</dd>
             </div>
           </dl>
           {revoked && (
@@ -122,15 +122,15 @@ function IssuedCertificate({ cert }: { cert: PublicCertificate }) {
               </Button>
             </div>
             <div className="mt-4 space-y-1 border-t border-[#DCE2EB] pt-4">
-              <button type="button" onClick={copy} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#10264B] transition-colors hover:bg-[#F5F7FB]">
-                {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-[#1246C8]" />}
+              <button type="button" onClick={copy} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#0B2580] transition-colors hover:bg-[#F5F7FB]">
+                {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-[#0B43D6]" />}
                 {copied ? "Link copied" : "Copy verification link"}
               </button>
-              <a href={linkedInUrl(cert)} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#10264B] transition-colors hover:bg-[#F5F7FB]">
-                <BriefcaseBusiness className="h-4 w-4 text-[#1246C8]" /> Add to LinkedIn profile
+              <a href={linkedInUrl(cert)} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#0B2580] transition-colors hover:bg-[#F5F7FB]">
+                <BriefcaseBusiness className="h-4 w-4 text-[#0B43D6]" /> Add to LinkedIn profile
               </a>
-              <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#10264B] transition-colors hover:bg-[#F5F7FB]">
-                <ExternalLink className="h-4 w-4 text-[#1246C8]" /> Open public verification page
+              <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#0B2580] transition-colors hover:bg-[#F5F7FB]">
+                <ExternalLink className="h-4 w-4 text-[#0B43D6]" /> Open public verification page
               </a>
             </div>
           </div>
@@ -177,8 +177,8 @@ export function StudentCertificate() {
   const header = (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <span className="eyebrow text-[#1246C8]">Credentials</span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+        <span className="eyebrow text-[#0B43D6]">Credentials</span>
+        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           My Certificate{certificates && certificates.length > 1 ? "s" : ""}
         </h1>
         <p className="mt-2 text-[#53647C]">
@@ -231,7 +231,7 @@ export function StudentCertificate() {
             <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#F5F7FB] ring-1 ring-[#DCE2EB]">
               <Lock className="w-6 h-6 text-[#53647C]" />
             </div>
-            <h2 className="mb-2 text-xl font-bold tracking-tighter text-[#10264B]">
+            <h2 className="mb-2 text-xl font-bold tracking-tighter text-[#0B2580]">
               Certificate Not Available
             </h2>
             <p className="mx-auto max-w-sm text-sm leading-relaxed text-[#53647C]">
@@ -253,31 +253,31 @@ export function StudentCertificate() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className="group relative mx-auto max-w-3xl overflow-hidden rounded-stage bg-[#07152E] p-3 shadow-float sm:p-5"
+        className="group relative mx-auto max-w-3xl overflow-hidden rounded-stage bg-[#051E6E] p-3 shadow-float sm:p-5"
       >
         <div aria-hidden className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
 
         <div className="relative overflow-hidden rounded-[22px] bg-white px-6 py-10 text-center sm:px-14 sm:py-14">
           <div aria-hidden className="absolute inset-3 rounded-2xl border border-[#DCE2EB] pointer-events-none" />
-          <div aria-hidden className="absolute inset-5 rounded-xl border border-dashed border-[#1246C8]/25 pointer-events-none" />
+          <div aria-hidden className="absolute inset-5 rounded-xl border border-dashed border-[#0B43D6]/25 pointer-events-none" />
           <div aria-hidden className="pointer-events-none absolute -left-24 -bottom-24 h-56 w-56 rounded-full bg-[#DCE8FF]/70 blur-3xl" />
 
           <div className="relative z-10 space-y-6">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#10264B] text-white shadow-elevated ring-8 ring-[#DCE8FF] transition-transform duration-300 group-hover:scale-105">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#0B2580] text-white shadow-elevated ring-8 ring-[#DCE8FF] transition-transform duration-300 group-hover:scale-105">
               <GraduationCap className="w-9 h-9 text-white" />
             </div>
 
             <div>
-              <p className="eyebrow justify-center text-[#1246C8]">
+              <p className="eyebrow justify-center text-[#0B43D6]">
                 Alpha Step Links Aviation School
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                 Certificate of Completion
               </h2>
             </div>
 
-            <div aria-hidden className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-[#1246C8] to-transparent" />
+            <div aria-hidden className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-[#0B43D6] to-transparent" />
 
             <div className="space-y-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#53647C]">This certifies that</p>
@@ -322,7 +322,7 @@ export function StudentCertificate() {
                 </Button>
               ) : (
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE2EB] bg-[#F5F7FB] px-4 py-2.5 text-xs font-semibold text-[#53647C]">
-                  <Award className="w-4 h-4 text-[#1246C8]" />
+                  <Award className="w-4 h-4 text-[#0B43D6]" />
                   <span>Certificate loading... Awaiting final administrative registry release.</span>
                 </div>
               )}

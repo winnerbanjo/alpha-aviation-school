@@ -85,8 +85,8 @@ export function AgentEnroll() {
       <div className="w-full">
         <div>
           <div className="mb-10">
-            <span className="eyebrow text-[#1246C8]">Become a partner</span>
-            <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+            <span className="eyebrow text-[#0B43D6]">Become a partner</span>
+            <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
               Agent application
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-[#53647C]">
@@ -108,7 +108,7 @@ export function AgentEnroll() {
                   onChange={handleChange}
                   required
                   placeholder="John"
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                 />
               </div>
               <div>
@@ -123,7 +123,7 @@ export function AgentEnroll() {
                   onChange={handleChange}
                   required
                   placeholder="Doe"
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                 />
               </div>
             </div>
@@ -139,7 +139,7 @@ export function AgentEnroll() {
                 value={form.agencyName}
                 onChange={handleChange}
                 placeholder="Doe Aviation Partners"
-                className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
               />
             </div>
 
@@ -155,7 +155,7 @@ export function AgentEnroll() {
                 onChange={handleChange}
                 required
                 placeholder="john@doeaviation.com"
-                className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
               />
             </div>
 
@@ -170,7 +170,7 @@ export function AgentEnroll() {
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="+234 801 234 5678"
-                className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
               />
             </div>
 
@@ -187,7 +187,7 @@ export function AgentEnroll() {
                   onChange={handleChange}
                   required
                   placeholder="Min. 6 characters"
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                 />
               </div>
               <div>
@@ -202,7 +202,7 @@ export function AgentEnroll() {
                   onChange={handleChange}
                   required
                   placeholder="Repeat password"
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                 />
               </div>
             </div>
@@ -218,7 +218,7 @@ export function AgentEnroll() {
 
           <p className="mt-10 border-t border-[#DCE2EB] pt-6 text-center text-sm text-[#53647C]">
             Already have an account?{" "}
-            <Link to="/agent/login" className="font-semibold text-[#1246C8] underline-offset-4 transition-colors hover:text-[#10264B] hover:underline">
+            <Link to="/agent/login" className="font-semibold text-[#0B43D6] underline-offset-4 transition-colors hover:text-[#0B2580] hover:underline">
               Sign in
             </Link>
           </p>

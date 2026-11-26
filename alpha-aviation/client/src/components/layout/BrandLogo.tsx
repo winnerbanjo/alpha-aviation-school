@@ -50,7 +50,7 @@ export function BrandLogo({ tone, className, subheading = "Aviation School", dec
           fontSize={LOCKUP.fontSize}
           fontWeight={LOCKUP.weight}
           letterSpacing={LOCKUP.tracking * LOCKUP.fontSize}
-          fill={tone === "white" ? "#DCE8FF" : "#10264B"}
+          fill={tone === "white" ? "#DCE8FF" : "#0B2580"}
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           {subheading.toUpperCase()}

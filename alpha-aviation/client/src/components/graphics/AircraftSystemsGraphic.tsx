@@ -45,7 +45,7 @@ export function AircraftSystemsGraphic({
       className={cn(
         "rounded-card border p-6 select-none font-mono transition-all duration-300",
         isDark
-          ? "bg-[#10264B] border-[#172B49] text-white shadow-elevated"
+          ? "bg-[#0B2580] border-[#172B49] text-white shadow-elevated"
           : "bg-[#F5F7FB] border-[#DCE2EB] text-[#172B49] shadow-card",
         className
       )}
@@ -54,14 +54,14 @@ export function AircraftSystemsGraphic({
     >
       <div className="flex items-center justify-between text-[11px] tracking-wider uppercase mb-4 border-b pb-3 border-current/15">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#1246C8] animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-[#0B43D6] animate-pulse" />
           <span className="font-semibold tracking-tight">COMMERCIAL AIRFRAME OPERATIONAL ZONES</span>
         </div>
         <span className="text-[10px] opacity-70">PASSENGER AIRCRAFT · CUTAWAY</span>
       </div>
 
       <div className="relative aspect-[2/1] overflow-hidden rounded-lg"><img src="/images/generated/aircraft-systems.webp" alt="Illustrated cutaway of a passenger aircraft showing the flight deck, cabin and cargo compartments" className="absolute inset-0 h-full w-full object-contain bg-[#efeeeb]" loading="lazy" /></div>
-      <div className="flex flex-wrap gap-2 mt-4">{zones.map((zone, index) => <button key={zone.title} type="button" aria-pressed={activeZone === index} onClick={() => setActiveZone(index)} className={cn("rounded border px-3 py-2 text-xs transition-colors", activeZone === index ? "bg-[#1246C8] text-white border-[#1246C8]" : "border-current/20 hover:border-[#1246C8]")}>{zone.title.split(":")[0]}</button>)}</div>
+      <div className="flex flex-wrap gap-2 mt-4">{zones.map((zone, index) => <button key={zone.title} type="button" aria-pressed={activeZone === index} onClick={() => setActiveZone(index)} className={cn("rounded border px-3 py-2 text-xs transition-colors", activeZone === index ? "bg-[#0B43D6] text-white border-[#0B43D6]" : "border-current/20 hover:border-[#0B43D6]")}>{zone.title.split(":")[0]}</button>)}</div>
 
       {/* Selected Zone Telemetry Box */}
       <div
@@ -71,7 +71,7 @@ export function AircraftSystemsGraphic({
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2 mb-2 border-current/15">
-          <span className="font-bold text-[#1246C8] uppercase tracking-wider">
+          <span className="font-bold text-[#0B43D6] uppercase tracking-wider">
             {zones[activeZone].title}
           </span>
           <span className="text-[10px] text-emerald-500 font-bold">
@@ -81,7 +81,7 @@ export function AircraftSystemsGraphic({
         <p className="text-sm opacity-90 mb-2 leading-relaxed">
           {zones[activeZone].desc}
         </p>
-        <p className="text-[11px] text-[#1246C8] font-bold">
+        <p className="text-[11px] text-[#0B43D6] font-bold">
           Curriculum Alignment: {zones[activeZone].highlight}
         </p>
       </div>

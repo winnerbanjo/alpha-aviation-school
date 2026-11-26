@@ -60,14 +60,14 @@ export function CourseDetail() {
             <div className="space-y-20 lg:col-span-8">
               {/* Overview */}
               <div>
-                <span data-reveal className="eyebrow text-[#1246C8]">Program overview</span>
-                <p data-reveal style={revealDelay(80)} className="mt-6 text-2xl font-semibold leading-[1.4] tracking-tight text-[#10264B] sm:text-[28px]">
+                <span data-reveal className="eyebrow text-[#0B43D6]">Program overview</span>
+                <p data-reveal style={revealDelay(80)} className="mt-6 text-2xl font-semibold leading-[1.4] tracking-tight text-[#0B2580] sm:text-[28px]">
                   {program.description}
                 </p>
                 <ul className="mt-10 grid gap-3 sm:grid-cols-2">
                   {program.highlights.map((h, i) => (
                     <li key={h} data-reveal style={revealDelay(i * 80)} className="flex gap-4 rounded-panel border border-[#DCE2EB] bg-[#F5F7FB] p-5">
-                      <span className="text-sm font-bold tabular-nums text-[#1246C8]">0{i + 1}</span>
+                      <span className="text-sm font-bold tabular-nums text-[#0B43D6]">0{i + 1}</span>
                       <span className="text-sm leading-relaxed text-[#172B49]">{h}</span>
                     </li>
                   ))}
@@ -78,12 +78,12 @@ export function CourseDetail() {
               <div id="syllabus" className="scroll-mt-28">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <span data-reveal className="eyebrow text-[#1246C8]">Syllabus</span>
-                    <h2 data-reveal style={revealDelay(80)} className="mt-4 text-3xl font-bold tracking-tighter text-[#10264B] sm:text-4xl">
+                    <span data-reveal className="eyebrow text-[#0B43D6]">Syllabus</span>
+                    <h2 data-reveal style={revealDelay(80)} className="mt-4 text-3xl font-bold tracking-tighter text-[#0B2580] sm:text-4xl">
                       Your flight path, module by module.
                     </h2>
                   </div>
-                  <span className="rounded-full bg-[#DCE8FF] px-3.5 py-1.5 text-xs font-semibold text-[#1246C8]">
+                  <span className="rounded-full bg-[#DCE8FF] px-3.5 py-1.5 text-xs font-semibold text-[#0B43D6]">
                     {program.outline.length} units · {program.duration}
                   </span>
                 </div>
@@ -95,15 +95,15 @@ export function CourseDetail() {
                       <li key={mod} data-reveal style={revealDelay(idx * 50)} className="group relative pb-4 last:pb-0">
                         <span
                           aria-hidden="true"
-                          className={`absolute -left-[41px] top-4 flex h-5 w-5 items-center justify-center rounded-full border-4 border-white sm:-left-[49px] ${last ? "bg-[#1246C8]" : "bg-[#10264B]"} shadow-subtle transition-transform group-hover:scale-125`}
+                          className={`absolute -left-[41px] top-4 flex h-5 w-5 items-center justify-center rounded-full border-4 border-white sm:-left-[49px] ${last ? "bg-[#0B43D6]" : "bg-[#0B2580]"} shadow-subtle transition-transform group-hover:scale-125`}
                         />
                         <div className="flex items-center justify-between gap-4 rounded-2xl border border-transparent px-5 py-4 transition-all duration-300 group-hover:border-[#DCE2EB] group-hover:bg-[#F5F7FB]">
                           <div className="flex items-center gap-5">
-                            <span className="w-7 text-sm font-bold tabular-nums text-[#1246C8]">{String(idx + 1).padStart(2, "0")}</span>
-                            <span className="text-base font-semibold text-[#10264B]">{mod}</span>
+                            <span className="w-7 text-sm font-bold tabular-nums text-[#0B43D6]">{String(idx + 1).padStart(2, "0")}</span>
+                            <span className="text-base font-semibold text-[#0B2580]">{mod}</span>
                           </div>
                           {last && (
-                            <span className="hidden shrink-0 rounded-full bg-[#1246C8] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white sm:inline">
+                            <span className="hidden shrink-0 rounded-full bg-[#0B43D6] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white sm:inline">
                               Arrival
                             </span>
                           )}
@@ -116,7 +116,7 @@ export function CourseDetail() {
 
               {/* Audience & careers */}
               <div className="grid gap-4 md:grid-cols-2">
-                <div data-reveal className="rounded-stage bg-[#10264B] p-8 text-white">
+                <div data-reveal className="rounded-stage bg-[#0B2580] p-8 text-white">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8EAEFF]">Who should enrol</p>
                   <ul className="mt-6 space-y-4">
                     {program.targetAudience.map((item) => (
@@ -128,10 +128,10 @@ export function CourseDetail() {
                   </ul>
                 </div>
                 <div data-reveal style={revealDelay(100)} className="rounded-stage border border-[#DCE2EB] bg-[#F5F7FB] p-8">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1246C8]">Relevant career paths</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0B43D6]">Relevant career paths</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {program.careerOutcomes.map((item) => (
-                      <li key={item} className="rounded-full border border-[#DCE2EB] bg-white px-3.5 py-2 text-sm font-medium text-[#10264B]">
+                      <li key={item} className="rounded-full border border-[#DCE2EB] bg-white px-3.5 py-2 text-sm font-medium text-[#0B2580]">
                         {item}
                       </li>
                     ))}
@@ -142,7 +142,7 @@ export function CourseDetail() {
 
               {accordionFaqs.length > 0 && (
                 <div>
-                  <h2 data-reveal className="mb-6 text-2xl font-bold tracking-tighter text-[#10264B]">Questions about this program</h2>
+                  <h2 data-reveal className="mb-6 text-2xl font-bold tracking-tighter text-[#0B2580]">Questions about this program</h2>
                   <Accordion items={accordionFaqs} />
                 </div>
               )}
@@ -152,7 +152,7 @@ export function CourseDetail() {
             <aside className="lg:col-span-4">
               <div className="space-y-4 lg:sticky lg:top-28">
                 <div data-reveal="scale" className="overflow-hidden rounded-stage border border-[#DCE2EB] bg-white shadow-float">
-                  <div className="bg-[#1246C8] p-6 text-white">
+                  <div className="bg-[#0B43D6] p-6 text-white">
                     <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
                       <span>Course ticket</span>
                       <span className="flap px-2 py-0.5 text-[11px] text-white">{flightNo}</span>
@@ -170,7 +170,7 @@ export function CourseDetail() {
                     ].map(([k, v]) => (
                       <div key={k} className="flex justify-between py-3">
                         <dt className="text-[#53647C]">{k}</dt>
-                        <dd className="font-semibold text-[#10264B]">{v}</dd>
+                        <dd className="font-semibold text-[#0B2580]">{v}</dd>
                       </div>
                     ))}
                   </dl>
@@ -180,7 +180,7 @@ export function CourseDetail() {
                     </PrimaryButton>
                     <p className="text-center text-xs text-[#53647C]">
                       Or choose 4 courses for the{" "}
-                      <Link to="/enroll" className="font-semibold text-[#1246C8] underline-offset-2 hover:underline">
+                      <Link to="/enroll" className="font-semibold text-[#0B43D6] underline-offset-2 hover:underline">
                         ₦538,000 international track
                       </Link>
                     </p>
@@ -188,7 +188,7 @@ export function CourseDetail() {
                 </div>
 
                 <div data-reveal style={revealDelay(100)} className="rounded-panel border border-[#DCE2EB] bg-[#F5F7FB] p-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1246C8]">Certification</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0B43D6]">Certification</p>
                   <p className="mt-3 text-sm leading-relaxed text-[#53647C]">{program.certificationNote}</p>
                 </div>
               </div>
@@ -201,8 +201,8 @@ export function CourseDetail() {
       <section className="bg-[#F5F7FB] py-20 sm:py-28">
         <Container>
           <div className="mb-10 flex items-end justify-between gap-6">
-            <h2 data-reveal className="text-3xl font-bold tracking-tighter text-[#10264B] sm:text-4xl">Connecting flights</h2>
-            <Link to="/courses" className="hidden text-sm font-semibold text-[#1246C8] hover:text-[#10264B] sm:inline">
+            <h2 data-reveal className="text-3xl font-bold tracking-tighter text-[#0B2580] sm:text-4xl">Connecting flights</h2>
+            <Link to="/courses" className="hidden text-sm font-semibold text-[#0B43D6] hover:text-[#0B2580] sm:inline">
               All programs →
             </Link>
           </div>

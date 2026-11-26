@@ -77,10 +77,10 @@ export function PaymentModal({ isOpen, onClose, amountDue = 0, userEmail = '' }:
       >
         {/* Payment Method Badge */}
         <div className="flex items-center gap-3 rounded-2xl bg-[#F2F6FF] p-3 ring-1 ring-[#DCE8FF]">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
             <DollarSign className="w-4 h-4" />
           </div>
-          <p className="text-sm font-semibold text-[#10264B]">
+          <p className="text-sm font-semibold text-[#0B2580]">
             Payment Method: Bank Transfer
           </p>
         </div>
@@ -89,7 +89,7 @@ export function PaymentModal({ isOpen, onClose, amountDue = 0, userEmail = '' }:
         {amountDue > 0 && (
           <div className="rounded-2xl border border-[#DCE2EB] bg-[#F5F7FB] p-4">
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Amount Due</p>
-            <p className="text-3xl font-bold tracking-tightest text-[#10264B] tabular-nums">
+            <p className="text-3xl font-bold tracking-tightest text-[#0B2580] tabular-nums">
               {formatNaira(amountDue)}
             </p>
           </div>
@@ -103,7 +103,7 @@ export function PaymentModal({ isOpen, onClose, amountDue = 0, userEmail = '' }:
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE2EB]/70 bg-[#F5F7FB] p-3.5">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Account Name</p>
-                <p className="mt-0.5 text-sm font-semibold text-[#10264B]">{bankDetails.accountName}</p>
+                <p className="mt-0.5 text-sm font-semibold text-[#0B2580]">{bankDetails.accountName}</p>
               </div>
               <Button
                 size="sm"
@@ -118,7 +118,7 @@ export function PaymentModal({ isOpen, onClose, amountDue = 0, userEmail = '' }:
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE2EB]/70 bg-[#F5F7FB] p-3.5">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Account Number</p>
-                <p className="mt-0.5 text-sm font-semibold text-[#10264B] tabular-nums">{bankDetails.accountNumber}</p>
+                <p className="mt-0.5 text-sm font-semibold text-[#0B2580] tabular-nums">{bankDetails.accountNumber}</p>
               </div>
               <Button
                 size="sm"
@@ -133,7 +133,7 @@ export function PaymentModal({ isOpen, onClose, amountDue = 0, userEmail = '' }:
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE2EB]/70 bg-[#F5F7FB] p-3.5">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Bank Name</p>
-                <p className="mt-0.5 text-sm font-semibold text-[#10264B]">{bankDetails.bank}</p>
+                <p className="mt-0.5 text-sm font-semibold text-[#0B2580]">{bankDetails.bank}</p>
               </div>
               <Button
                 size="sm"
@@ -148,7 +148,7 @@ export function PaymentModal({ isOpen, onClose, amountDue = 0, userEmail = '' }:
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE2EB]/70 bg-[#F5F7FB] p-3.5">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Reference</p>
-                <p className="mt-0.5 text-sm font-semibold text-[#10264B]">{bankDetails.reference}</p>
+                <p className="mt-0.5 text-sm font-semibold text-[#0B2580]">{bankDetails.reference}</p>
               </div>
               <Button
                 size="sm"
@@ -177,7 +177,7 @@ export function PaymentModal({ isOpen, onClose, amountDue = 0, userEmail = '' }:
                 }
               }}
             />
-            <div className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#1246C8] px-5 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:bg-[#0F3BAA] hover:shadow-glow-lg">
+            <div className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#0B43D6] px-5 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:bg-[#0936B8] hover:shadow-glow-lg">
               <Upload className="w-4 h-4 mr-2" />
               {uploadingReceipt ? 'Uploading Receipt...' : 'Upload Receipt'}
             </div>

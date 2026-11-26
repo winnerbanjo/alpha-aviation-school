@@ -30,11 +30,11 @@ const getGradient = (str: string) => {
     .split("")
     .reduce((acc, char) => char.charCodeAt(0) + ((acc << 5) - acc), 0);
   const gradients = [
-    "from-[#1246C8] to-[#5B86FF]",
-    "from-[#10264B] to-[#1246C8]",
-    "from-[#0F3BAA] to-[#8EAEFF]",
-    "from-[#07152E] to-[#2D3E59]",
-    "from-[#1246C8] to-[#10264B]",
+    "from-[#0B43D6] to-[#5B86FF]",
+    "from-[#0B2580] to-[#0B43D6]",
+    "from-[#0936B8] to-[#8EAEFF]",
+    "from-[#051E6E] to-[#2D3E59]",
+    "from-[#0B43D6] to-[#0B2580]",
     "from-[#2D3E59] to-[#5B86FF]",
   ];
   return gradients[Math.abs(hash) % gradients.length];
@@ -49,7 +49,7 @@ const getStatusSelectStyles = (status?: string) => {
     case "banned":
       return "bg-red-50 text-red-700 border-red-600/15 hover:bg-red-100/70";
     default:
-      return "bg-[#DCE8FF]/70 text-[#1246C8] border-[#1246C8]/15 hover:bg-[#DCE8FF]";
+      return "bg-[#DCE8FF]/70 text-[#0B43D6] border-[#0B43D6]/15 hover:bg-[#DCE8FF]";
   }
 };
 
@@ -99,7 +99,7 @@ export function AdminStudentTable({
                   type="checkbox"
                   checked={allSelected}
                   onChange={onToggleSelectAll}
-                  className="h-4 w-4 cursor-pointer rounded border-[#C3CCDA] accent-[#1246C8] focus:ring-[#1246C8]/30"
+                  className="h-4 w-4 cursor-pointer rounded border-[#C3CCDA] accent-[#0B43D6] focus:ring-[#0B43D6]/30"
                 />
               </TableHead>
             )}
@@ -180,7 +180,7 @@ export function AdminStudentTable({
                         type="checkbox"
                         checked={selectedStudents.has(student._id)}
                         onChange={() => onToggleStudentSelection?.(student._id)}
-                        className="h-4 w-4 cursor-pointer rounded border-[#C3CCDA] accent-[#1246C8] focus:ring-[#1246C8]/30"
+                        className="h-4 w-4 cursor-pointer rounded border-[#C3CCDA] accent-[#0B43D6] focus:ring-[#0B43D6]/30"
                       />
                     </TableCell>
                   )}
@@ -192,7 +192,7 @@ export function AdminStudentTable({
                         {initials}
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="truncate text-sm font-semibold leading-tight tracking-tight text-[#10264B]">
+                        <span className="truncate text-sm font-semibold leading-tight tracking-tight text-[#0B2580]">
                           {student.firstName || student.lastName
                             ? `${student.firstName || ""} ${student.lastName || ""}`
                             : "Unregistered Student"}
@@ -201,7 +201,7 @@ export function AdminStudentTable({
                           {student.email}
                         </span>
                         {student.enrolledByAgent && (
-                          <span className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-[#DCE8FF] px-2 py-0.5 text-[10px] font-semibold text-[#1246C8] ring-1 ring-[#1246C8]/15">
+                          <span className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-[#DCE8FF] px-2 py-0.5 text-[10px] font-semibold text-[#0B43D6] ring-1 ring-[#0B43D6]/15">
                             <Building2 className="w-3 h-3" />
                             {student.enrolledByAgent.agencyName || `${student.enrolledByAgent.firstName || ""} ${student.enrolledByAgent.lastName || ""}`.trim() || "Agent"}
                           </span>
@@ -226,7 +226,7 @@ export function AdminStudentTable({
                         student.paymentStatus === "Paid"
                           ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15"
                           : student.paymentStatus === "Under Review"
-                            ? "bg-[#DCE8FF] text-[#1246C8] ring-1 ring-[#1246C8]/15"
+                            ? "bg-[#DCE8FF] text-[#0B43D6] ring-1 ring-[#0B43D6]/15"
                             : "bg-amber-50 text-amber-700 ring-1 ring-amber-600/15"
                       }`}
                     >
@@ -235,7 +235,7 @@ export function AdminStudentTable({
                           student.paymentStatus === "Paid"
                             ? "bg-emerald-500"
                             : student.paymentStatus === "Under Review"
-                              ? "bg-[#1246C8]"
+                              ? "bg-[#0B43D6]"
                               : "bg-amber-500"
                         }`}
                       />
@@ -256,7 +256,7 @@ export function AdminStudentTable({
                             e.target.value as StudentStatus,
                           )
                         }
-                        className={`w-full cursor-pointer appearance-none rounded-full border py-1.5 pl-3 pr-8 text-xs font-semibold transition-all focus:outline-none focus:ring-4 focus:ring-[#1246C8]/10 disabled:cursor-not-allowed disabled:opacity-50 ${getStatusSelectStyles(student.status)}`}
+                        className={`w-full cursor-pointer appearance-none rounded-full border py-1.5 pl-3 pr-8 text-xs font-semibold transition-all focus:outline-none focus:ring-4 focus:ring-[#0B43D6]/10 disabled:cursor-not-allowed disabled:opacity-50 ${getStatusSelectStyles(student.status)}`}
                       >
                         <option value="active">Active</option>
                         <option value="graduated">Graduated</option>
@@ -273,11 +273,11 @@ export function AdminStudentTable({
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="flex items-center justify-end gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
-                      <Button size="sm" variant="ghost" onClick={() => onView(student)} className="h-9 w-9 rounded-full p-0 text-[#1246C8] hover:bg-[#DCE8FF] hover:text-[#1246C8]" title="View profile">
+                      <Button size="sm" variant="ghost" onClick={() => onView(student)} className="h-9 w-9 rounded-full p-0 text-[#0B43D6] hover:bg-[#DCE8FF] hover:text-[#0B43D6]" title="View profile">
                         <UserRoundSearch className="w-4 h-4" />
                       </Button>
                       {onEdit && (
-                        <Button size="sm" variant="ghost" onClick={() => onEdit(student)} className="h-9 w-9 rounded-full p-0 text-[#10264B] hover:bg-[#F5F7FB] hover:text-[#1246C8]" title="Edit student">
+                        <Button size="sm" variant="ghost" onClick={() => onEdit(student)} className="h-9 w-9 rounded-full p-0 text-[#0B2580] hover:bg-[#F5F7FB] hover:text-[#0B43D6]" title="Edit student">
                           <SquarePen className="w-4 h-4" />
                         </Button>
                       )}

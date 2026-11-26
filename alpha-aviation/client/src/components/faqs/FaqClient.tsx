@@ -39,7 +39,7 @@ export function FaqClient({ faqs }: FaqClientProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search questions by keyword (e.g. tuition, IATA, GDS, online, requirements)..."
-            className="w-full px-4 py-3 pl-10 rounded-xl border border-[#DCE2EB] text-sm text-[#10264B] placeholder-[#53647C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8]"
+            className="w-full px-4 py-3 pl-10 rounded-xl border border-[#DCE2EB] text-sm text-[#0B2580] placeholder-[#53647C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6]"
           />
           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#53647C]">
             <svg
@@ -57,7 +57,7 @@ export function FaqClient({ faqs }: FaqClientProps) {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-[#53647C] hover:text-[#1246C8]"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-[#53647C] hover:text-[#0B43D6]"
             >
               Clear
             </button>
@@ -73,8 +73,8 @@ export function FaqClient({ faqs }: FaqClientProps) {
               className={cn(
                 "px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors select-none",
                 selectedCategory === cat
-                  ? "bg-[#1246C8] text-white"
-                  : "bg-[#F5F7FB] text-[#10264B] hover:bg-[#DCE8FF]/50"
+                  ? "bg-[#0B43D6] text-white"
+                  : "bg-[#F5F7FB] text-[#0B2580] hover:bg-[#DCE8FF]/50"
               )}
             >
               {cat}
@@ -94,7 +94,7 @@ export function FaqClient({ faqs }: FaqClientProps) {
               setSearchQuery("");
               setSelectedCategory("All");
             }}
-            className="text-[#1246C8] hover:underline font-semibold"
+            className="text-[#0B43D6] hover:underline font-semibold"
           >
             Reset Filters
           </button>
@@ -106,7 +106,7 @@ export function FaqClient({ faqs }: FaqClientProps) {
         <Accordion items={filteredFaqs} allowMultiple={false} />
       ) : (
         <div className="py-12 text-center rounded-stage border border-dashed border-[#DCE2EB] bg-[#F5F7FB] p-6">
-          <p className="text-base font-bold text-[#10264B]">
+          <p className="text-base font-bold text-[#0B2580]">
             No matching questions found
           </p>
           <p className="text-xs text-[#53647C] mt-1 mb-4">
@@ -117,7 +117,7 @@ export function FaqClient({ faqs }: FaqClientProps) {
               setSearchQuery("");
               setSelectedCategory("All");
             }}
-            className="px-4 py-2 bg-[#1246C8] text-white rounded-xl text-xs font-semibold uppercase tracking-[0.14em]"
+            className="px-4 py-2 bg-[#0B43D6] text-white rounded-xl text-xs font-semibold uppercase tracking-[0.14em]"
           >
             Reset Search
           </button>

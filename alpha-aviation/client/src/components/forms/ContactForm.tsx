@@ -73,7 +73,7 @@ export function ContactForm() {
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <h3 className="text-xl font-bold text-[#10264B]">
+          <h3 className="text-xl font-bold text-[#0B2580]">
             Message sent
           </h3>
           <p className="text-sm text-[#53647C] max-w-md mx-auto">
@@ -89,7 +89,7 @@ export function ContactForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6" noValidate>
           <div>
-            <span id="contact-desk-label" className="text-xs font-bold uppercase tracking-[0.14em] text-[#1246C8] block mb-1">
+            <span id="contact-desk-label" className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B43D6] block mb-1">
               DESTINATION DESK
             </span>
             <div role="group" aria-labelledby="contact-desk-label" className="grid grid-cols-2 gap-3">
@@ -99,8 +99,8 @@ export function ContactForm() {
                 onClick={() => setOfficeTarget("uk")}
                 className={`p-3 rounded-xl border text-left text-xs transition-all ${
                   officeTarget === "uk"
-                    ? "border-[#1246C8] bg-[#DCE8FF]/40 text-[#1246C8] font-bold"
-                    : "border-[#DCE2EB] text-[#53647C] hover:border-[#1246C8]/40"
+                    ? "border-[#0B43D6] bg-[#DCE8FF]/40 text-[#0B43D6] font-bold"
+                    : "border-[#DCE2EB] text-[#53647C] hover:border-[#0B43D6]/40"
                 }`}
               >
                 UK HEADQUARTERS
@@ -113,8 +113,8 @@ export function ContactForm() {
                 onClick={() => setOfficeTarget("ng")}
                 className={`p-3 rounded-xl border text-left text-xs transition-all ${
                   officeTarget === "ng"
-                    ? "border-[#1246C8] bg-[#DCE8FF]/40 text-[#1246C8] font-bold"
-                    : "border-[#DCE2EB] text-[#53647C] hover:border-[#1246C8]/40"
+                    ? "border-[#0B43D6] bg-[#DCE8FF]/40 text-[#0B43D6] font-bold"
+                    : "border-[#DCE2EB] text-[#53647C] hover:border-[#0B43D6]/40"
                 }`}
               >
                 NIGERIAN CENTER
@@ -125,7 +125,7 @@ export function ContactForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="contact-fullName" className="block text-xs font-semibold text-[#10264B] mb-1 uppercase">
+              <label htmlFor="contact-fullName" className="block text-xs font-semibold text-[#0B2580] mb-1 uppercase">
                 Your Name *
               </label>
               <input
@@ -137,7 +137,7 @@ export function ContactForm() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Full Name"
-                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#10264B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8]"
+                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#0B2580] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6]"
               />
               {errors.fullName && (
                 <p id="contact-fullName-error" className="text-[11px] text-red-600 mt-1">{errors.fullName}</p>
@@ -145,7 +145,7 @@ export function ContactForm() {
             </div>
 
             <div>
-              <label htmlFor="contact-email" className="block text-xs font-semibold text-[#10264B] mb-1 uppercase">
+              <label htmlFor="contact-email" className="block text-xs font-semibold text-[#0B2580] mb-1 uppercase">
                 Email Address *
               </label>
               <input
@@ -157,7 +157,7 @@ export function ContactForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address"
-                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#10264B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8]"
+                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#0B2580] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6]"
               />
               {errors.email && (
                 <p id="contact-email-error" className="text-[11px] text-red-600 mt-1">{errors.email}</p>
@@ -167,7 +167,7 @@ export function ContactForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#10264B] mb-1 uppercase">
+              <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#0B2580] mb-1 uppercase">
                 Telephone Number *
               </label>
               <input
@@ -179,7 +179,7 @@ export function ContactForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+234 ... or +44 ..."
-                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#10264B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8]"
+                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#0B2580] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6]"
               />
               {errors.phone && (
                 <p id="contact-phone-error" className="text-[11px] text-red-600 mt-1">{errors.phone}</p>
@@ -187,14 +187,14 @@ export function ContactForm() {
             </div>
 
             <div>
-              <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#10264B] mb-1 uppercase">
+              <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#0B2580] mb-1 uppercase">
                 Inquiry Topic
               </label>
               <select
                 id="contact-subject"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#10264B] bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8]"
+                className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#0B2580] bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6]"
               >
                 <option value="General Institutional Enquiry">General Institutional Enquiry</option>
                 <option value="Program Enrollment & Cohorts">Program Enrollment & Cohorts</option>
@@ -206,7 +206,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="contact-message" className="block text-xs font-semibold text-[#10264B] mb-1 uppercase">
+            <label htmlFor="contact-message" className="block text-xs font-semibold text-[#0B2580] mb-1 uppercase">
               Message / Inquiries *
             </label>
             <textarea
@@ -217,7 +217,7 @@ export function ContactForm() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="How can our admissions or academic office assist you?"
-              className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#10264B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8]"
+              className="w-full px-4 py-3 rounded-xl border border-[#DCE2EB] bg-[#F5F7FB] transition-colors focus:bg-white text-sm text-[#0B2580] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6]"
             />
             {errors.message && (
               <p id="contact-message-error" className="text-[11px] text-red-600 mt-1">{errors.message}</p>

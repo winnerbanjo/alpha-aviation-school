@@ -124,15 +124,15 @@ export function AdminSidebar({
   return (
     <>
       <aside
-        className={`fixed left-0 top-0 z-40 flex h-full w-64 flex-col justify-between overflow-hidden bg-[#07152E] text-white transition-transform duration-300 ease-out ${
+        className={`fixed left-0 top-0 z-40 flex h-full w-64 flex-col justify-between overflow-hidden bg-[#051E6E] text-white transition-transform duration-300 ease-out ${
           mobileMenuOpen
             ? "translate-x-0"
             : "-translate-x-full lg:translate-x-0"
         }`}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 z-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 z-0 h-72 w-72 rounded-full bg-[#1246C8]/35 blur-[100px]" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-24 z-0 h-64 w-64 rounded-full bg-[#1246C8]/20 blur-[100px]" />
+        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 z-0 h-72 w-72 rounded-full bg-[#0B43D6]/35 blur-[100px]" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-24 z-0 h-64 w-64 rounded-full bg-[#0B43D6]/20 blur-[100px]" />
 
         <div className="relative z-10 flex flex-1 flex-col overflow-y-auto px-4 pt-7 pb-4">
           <div className="mb-9 px-3">
@@ -156,7 +156,7 @@ export function AdminSidebar({
                         className={({ isActive }) =>
                           `flex items-center gap-3 rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors ${
                             isActive
-                              ? "bg-white text-[#10264B] shadow-subtle [&>svg]:text-[#1246C8]"
+                              ? "bg-white text-[#0B2580] shadow-subtle [&>svg]:text-[#0B43D6]"
                               : "text-white/70 hover:bg-white/[0.06] hover:text-white"
                           }`
                         }
@@ -164,7 +164,7 @@ export function AdminSidebar({
                         <Icon className="h-[18px] w-[18px] shrink-0" />
                         <span className="flex-1 truncate">{item.label}</span>
                         {item.badge > 0 && (
-                          <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1246C8] px-1.5 text-[10px] font-bold text-white ring-1 ring-white/20 tabular-nums">
+                          <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0B43D6] px-1.5 text-[10px] font-bold text-white ring-1 ring-white/20 tabular-nums">
                             {item.badge > 9 ? "9+" : item.badge}
                           </span>
                         )}
@@ -180,7 +180,7 @@ export function AdminSidebar({
         <div className="relative z-10 border-t border-white/10 p-4">
           <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-xs font-semibold text-white">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-xs font-semibold text-white">
                 {initials}
               </div>
               <div className="min-w-0">
@@ -218,7 +218,7 @@ export function AdminSidebar({
 
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-30 bg-[#07152E]/60 backdrop-blur-sm transition-opacity"
+          className="lg:hidden fixed inset-0 z-30 bg-[#051E6E]/60 backdrop-blur-sm transition-opacity"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}

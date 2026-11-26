@@ -24,9 +24,9 @@ export function AdminRevenue() {
         onRefresh={() => { fetchStudents(); fetchFinancialStats(); }}
       />
 
-      <section className="relative overflow-hidden rounded-stage bg-[#07152E] text-white shadow-elevated">
+      <section className="relative overflow-hidden rounded-stage bg-[#051E6E] text-white shadow-elevated">
         <div aria-hidden className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
         <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:p-10">
           <div>
             <div className="flex flex-wrap items-center gap-3">
@@ -57,14 +57,14 @@ export function AdminRevenue() {
 
       <AdminPanel>
         <div className="border-b border-[#DCE2EB] px-6 py-5">
-          <h2 className="text-lg font-bold tracking-tighter text-[#10264B]">Payment Status Breakdown</h2>
+          <h2 className="text-lg font-bold tracking-tighter text-[#0B2580]">Payment Status Breakdown</h2>
           <p className="mt-0.5 text-sm text-[#53647C]">A quick view of tuition clearance across the student body.</p>
         </div>
         <div className="grid grid-cols-1 gap-px bg-[#DCE2EB] sm:grid-cols-3">
           {[
             { label: "Paid Students", value: paidStudents, icon: CheckCircle2, className: "bg-emerald-50 text-emerald-600" },
             { label: "Pending Payments", value: pendingStudents, icon: Clock, className: "bg-amber-50 text-amber-600" },
-            { label: "Under Review", value: underReviewStudents, icon: WalletCards, className: "bg-[#DCE8FF] text-[#1246C8]" },
+            { label: "Under Review", value: underReviewStudents, icon: WalletCards, className: "bg-[#DCE8FF] text-[#0B43D6]" },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -75,7 +75,7 @@ export function AdminRevenue() {
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                 </div>
-                <p className="mt-4 text-3xl font-bold tracking-tightest tabular-nums text-[#10264B]">{item.value}</p>
+                <p className="mt-4 text-3xl font-bold tracking-tightest tabular-nums text-[#0B2580]">{item.value}</p>
               </div>
             );
           })}

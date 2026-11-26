@@ -7,9 +7,9 @@ import { revealDelay } from "@/lib/utils";
 
 export function InternationalCorridorSection() {
   return (
-    <section aria-labelledby="international-title" className="relative isolate overflow-hidden bg-[#07152E] py-24 text-white sm:py-32">
+    <section aria-labelledby="international-title" className="relative isolate overflow-hidden bg-[#051E6E] py-24 text-white sm:py-32">
       <BackgroundVideo name="airport-operations-model" tone="deep" showControl={false} className="opacity-50" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[#07152E]/60" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#051E6E]/60" />
 
       <Container className="relative z-10">
         <div className="grid items-center gap-14 lg:grid-cols-12">
@@ -28,7 +28,7 @@ export function InternationalCorridorSection() {
                 "Clear advice on documentation — never visa or job guarantees",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1246C8]">
+                  <span className="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B43D6]">
                     <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
                   </span>
                   {item}

@@ -60,8 +60,8 @@ export function AgentPayments() {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <span className="eyebrow text-[#1246C8]">Agent portal</span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">Payment history</h1>
+        <span className="eyebrow text-[#0B43D6]">Agent portal</span>
+        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">Payment history</h1>
         <p className="mt-2 text-[#53647C]">All payments made on behalf of your students</p>
       </div>
 
@@ -74,11 +74,11 @@ export function AgentPayments() {
           const Icon = card.icon;
           return (
             <div key={card.label} className="rounded-panel border border-[#DCE2EB] bg-white p-5 shadow-subtle sm:p-6">
-              <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <Icon className="h-5 w-5" />
               </div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">{card.label}</p>
-              <p className="mt-2 break-words text-2xl font-bold tracking-tightest text-[#10264B] tabular-nums sm:text-3xl">
+              <p className="mt-2 break-words text-2xl font-bold tracking-tightest text-[#0B2580] tabular-nums sm:text-3xl">
                 {card.isCurrency ? formatNaira(card.value as number) : card.value}
               </p>
             </div>
@@ -93,21 +93,21 @@ export function AgentPayments() {
           placeholder="Search by student or reference..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-full border border-[#DCE2EB] bg-white py-2.5 pl-11 pr-4 text-sm text-[#172B49] shadow-subtle outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+          className="w-full rounded-full border border-[#DCE2EB] bg-white py-2.5 pl-11 pr-4 text-sm text-[#172B49] shadow-subtle outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
         />
       </div>
 
       <div className="overflow-hidden rounded-panel border border-[#DCE2EB] bg-white shadow-subtle">
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1246C8] border-t-transparent" />
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0B43D6] border-t-transparent" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <CreditCard className="h-6 w-6" />
             </span>
-            <p className="font-semibold text-[#10264B]">{search ? "No payments match your search" : "No payments yet"}</p>
+            <p className="font-semibold text-[#0B2580]">{search ? "No payments match your search" : "No payments yet"}</p>
             <p className="mt-1 text-sm text-[#53647C]">Payments you submit for your students will appear here</p>
           </div>
         ) : (
@@ -126,7 +126,7 @@ export function AgentPayments() {
                     <td className="px-5 py-4">
                       {p.student ? (
                         <>
-                          <p className="text-sm font-semibold text-[#10264B]">{p.student.firstName} {p.student.lastName}</p>
+                          <p className="text-sm font-semibold text-[#0B2580]">{p.student.firstName} {p.student.lastName}</p>
                           <p className="mt-0.5 font-mono text-xs text-[#53647C]">{p.student.studentIdNumber}</p>
                         </>
                       ) : (
@@ -137,7 +137,7 @@ export function AgentPayments() {
                       <span className="block max-w-[180px] truncate rounded-md bg-[#F5F7FB] px-2 py-1 font-mono text-xs text-[#2D3E59] ring-1 ring-[#DCE2EB]">{p.reference}</span>
                     </td>
                     <td className="px-5 py-4">
-                      <span className="whitespace-nowrap text-sm font-semibold text-[#10264B] tabular-nums">{formatNaira(p.amount)}</span>
+                      <span className="whitespace-nowrap text-sm font-semibold text-[#0B2580] tabular-nums">{formatNaira(p.amount)}</span>
                     </td>
                     <td className="px-5 py-4">{statusBadge(p.status)}</td>
                     <td className="px-5 py-4">
@@ -147,7 +147,7 @@ export function AgentPayments() {
                     </td>
                     <td className="px-5 py-4">
                       {p.receiptUrl ? (
-                        <a href={p.receiptUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full border border-[#10264B]/15 bg-white px-3 py-1 text-xs font-semibold text-[#10264B] transition-colors hover:border-[#1246C8] hover:text-[#1246C8]">
+                        <a href={p.receiptUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full border border-[#0B2580]/15 bg-white px-3 py-1 text-xs font-semibold text-[#0B2580] transition-colors hover:border-[#0B43D6] hover:text-[#0B43D6]">
                           View
                         </a>
                       ) : (

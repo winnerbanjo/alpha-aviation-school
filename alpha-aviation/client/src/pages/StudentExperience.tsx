@@ -91,7 +91,7 @@ export function StudentExperience() {
                 <div data-reveal style={revealDelay(100)} className="relative col-span-3 aspect-square overflow-hidden rounded-panel">
                   <img src="/images/generated/customer-service.webp" alt="Passenger service trainee assisting a traveller at a counter" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
                 </div>
-                <div data-reveal style={revealDelay(200)} className="col-span-3 flex flex-col justify-between rounded-panel bg-[#1246C8] p-6 text-white">
+                <div data-reveal style={revealDelay(200)} className="col-span-3 flex flex-col justify-between rounded-panel bg-[#0B43D6] p-6 text-white">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">In the lab</span>
                   <p className="text-xl font-bold leading-snug tracking-tight sm:text-2xl">Real commands. Real scenarios. Real confidence.</p>
                 </div>
@@ -102,7 +102,7 @@ export function StudentExperience() {
       </section>
 
       {/* Aviation in motion — film gallery */}
-      <section className="bg-[#07152E] py-24 text-white sm:py-32">
+      <section className="bg-[#051E6E] py-24 text-white sm:py-32">
         <Container>
           <SectionHeading
             eyebrow="Aviation in motion"
@@ -160,12 +160,12 @@ export function StudentExperience() {
                 <article
                   className={cn(
                     "flex h-full flex-col rounded-stage p-8 transition-transform duration-500 ease-out-expo hover:-translate-y-1.5 sm:p-10",
-                    t.featured ? "bg-[#10264B] text-white shadow-float" : "border border-[#DCE2EB] bg-[#F5F7FB] text-[#10264B]"
+                    t.featured ? "bg-[#0B2580] text-white shadow-float" : "border border-[#DCE2EB] bg-[#F5F7FB] text-[#0B2580]"
                   )}
                 >
                   <div className="flex items-center justify-between">
-                    <span className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]", t.featured ? "text-[#8EAEFF]" : "text-[#1246C8]")}>{t.code}</span>
-                    <span className={cn("rounded-full px-3 py-1 text-[11px] font-semibold", t.featured ? "bg-[#1246C8] text-white" : "bg-[#DCE8FF] text-[#1246C8]")}>{t.badge}</span>
+                    <span className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]", t.featured ? "text-[#8EAEFF]" : "text-[#0B43D6]")}>{t.code}</span>
+                    <span className={cn("rounded-full px-3 py-1 text-[11px] font-semibold", t.featured ? "bg-[#0B43D6] text-white" : "bg-[#DCE8FF] text-[#0B43D6]")}>{t.badge}</span>
                   </div>
                   <h3 className="mt-6 text-3xl font-bold tracking-tighter">{t.title}</h3>
                   <dl className={cn("mt-6 divide-y text-sm", t.featured ? "divide-white/10" : "divide-[#DCE2EB]")}>
@@ -194,8 +194,8 @@ export function StudentExperience() {
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span data-reveal className="eyebrow text-[#1246C8]">Graduate pathways</span>
-              <h2 data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#10264B] sm:text-5xl">
+              <span data-reveal className="eyebrow text-[#0B43D6]">Graduate pathways</span>
+              <h2 data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl">
                 A community of <span className="text-gradient-blue">certified graduates.</span>
               </h2>
               <p data-reveal style={revealDelay(160)} className="mt-5 text-base leading-[1.75] text-[#53647C]">

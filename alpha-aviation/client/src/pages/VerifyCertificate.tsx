@@ -75,7 +75,7 @@ const TONE = {
   valid: { ring: "ring-emerald-600/15", bg: "bg-emerald-50", icon: "bg-emerald-600 text-white", text: "text-emerald-800", bar: "bg-emerald-500" },
   warn: { ring: "ring-amber-600/20", bg: "bg-amber-50", icon: "bg-amber-500 text-white", text: "text-amber-900", bar: "bg-amber-500" },
   danger: { ring: "ring-red-600/15", bg: "bg-red-50", icon: "bg-red-600 text-white", text: "text-red-800", bar: "bg-red-500" },
-  neutral: { ring: "ring-[#DCE2EB]", bg: "bg-white", icon: "bg-[#10264B] text-white", text: "text-[#10264B]", bar: "bg-[#8C9AB0]" },
+  neutral: { ring: "ring-[#DCE2EB]", bg: "bg-white", icon: "bg-[#0B2580] text-white", text: "text-[#0B2580]", bar: "bg-[#8C9AB0]" },
 };
 
 const inputClass =
@@ -85,7 +85,7 @@ function DetailRow({ label, children, mono }: { label: string; children: React.R
   return (
     <div className="grid grid-cols-1 gap-1 border-b border-[#DCE2EB]/70 py-3.5 last:border-0 sm:grid-cols-[170px_1fr] sm:gap-4">
       <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C9AB0]">{label}</dt>
-      <dd className={cn("text-[15px] font-semibold text-[#10264B]", mono && "font-mono text-[14px] tracking-wide")}>{children}</dd>
+      <dd className={cn("text-[15px] font-semibold text-[#0B2580]", mono && "font-mono text-[14px] tracking-wide")}>{children}</dd>
     </div>
   );
 }
@@ -180,10 +180,10 @@ export function VerifyCertificate() {
         url={routeCode ? `/verify/${routeCode}` : "/verify"}
       />
 
-      <section className="relative isolate overflow-hidden bg-[#07152E] text-white">
+      <section className="relative isolate overflow-hidden bg-[#051E6E] text-white">
         <div aria-hidden className="absolute inset-0">
           <div className="absolute inset-0 bg-chart-grid mask-fade-b" />
-          <div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#1246C8]/40 blur-[120px]" />
+          <div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#0B43D6]/40 blur-[120px]" />
           <div className="absolute -bottom-48 left-1/4 h-[380px] w-[380px] rounded-full bg-[#AA8546]/15 blur-[110px]" />
         </div>
         <Container className="relative z-10 pb-16 pt-36 sm:pb-20 sm:pt-40">
@@ -215,7 +215,7 @@ export function VerifyCertificate() {
                     }}
                     className={cn(
                       "rounded-full px-3 py-2 text-[13px] font-semibold transition-colors",
-                      mode === m ? "bg-white text-[#10264B] shadow-subtle" : "text-white/70 hover:text-white",
+                      mode === m ? "bg-white text-[#0B2580] shadow-subtle" : "text-white/70 hover:text-white",
                     )}
                   >
                     {m === "code" ? "Verification code" : "Certificate ID"}
@@ -295,10 +295,10 @@ export function VerifyCertificate() {
                 { icon: BadgeCheck, title: "Clear outcome", body: "See at once whether the certificate is valid, replaced or revoked." },
               ].map(({ icon: Icon, title, body }) => (
                 <div key={title} className="rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                     <Icon className="h-[18px] w-[18px]" />
                   </div>
-                  <h2 className="mt-4 text-[15px] font-bold tracking-tight text-[#10264B]">{title}</h2>
+                  <h2 className="mt-4 text-[15px] font-bold tracking-tight text-[#0B2580]">{title}</h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#53647C]">{body}</p>
                 </div>
               ))}
@@ -318,7 +318,7 @@ export function VerifyCertificate() {
                     <p className="mt-1 max-w-3xl text-[15px] leading-relaxed text-[#44546C]">
                       {status.body}
                       {response.result === "superseded" && certificate?.supersededBySerial && (
-                        <> Replacement ID: <strong className="font-mono text-[#10264B]">{certificate.supersededBySerial}</strong>.</>
+                        <> Replacement ID: <strong className="font-mono text-[#0B2580]">{certificate.supersededBySerial}</strong>.</>
                       )}
                       {response.result === "revoked" && certificate?.revokedAt && (
                         <> Revoked on {new Date(certificate.revokedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.</>
@@ -339,7 +339,7 @@ export function VerifyCertificate() {
                 <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
                   <div className="rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle sm:p-7">
                     <span className="eyebrow text-[#AA8546]">{certificate.typeLabel}</span>
-                    <p className="mt-3 text-2xl font-bold tracking-tighter text-[#10264B]">{certificate.recipient.fullName}</p>
+                    <p className="mt-3 text-2xl font-bold tracking-tighter text-[#0B2580]">{certificate.recipient.fullName}</p>
                     <dl className="mt-5">
                       <DetailRow label="Programmes">
                         <ul className="space-y-1">
@@ -365,7 +365,7 @@ export function VerifyCertificate() {
                   </div>
 
                   <div className="space-y-4">
-                    <div className="overflow-hidden rounded-panel shadow-elevated ring-1 ring-[#10264B]/10">
+                    <div className="overflow-hidden rounded-panel shadow-elevated ring-1 ring-[#0B2580]/10">
                       <CertificatePreview data={artwork} />
                     </div>
                     <div className="flex flex-wrap items-center gap-2">

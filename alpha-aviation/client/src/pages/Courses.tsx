@@ -63,10 +63,10 @@ export function Courses() {
                 {standards.map((s, i) => (
                   <div key={s.label} data-reveal style={revealDelay(i * 100)} className="flex flex-row-reverse items-center justify-end gap-6 rounded-panel border border-[#DCE2EB] bg-[#F5F7FB] p-5">
                     <dt>
-                      <span className="block text-sm font-semibold text-[#10264B]">{s.label}</span>
+                      <span className="block text-sm font-semibold text-[#0B2580]">{s.label}</span>
                       <span className="mt-0.5 block text-sm text-[#53647C]">{s.note}</span>
                     </dt>
-                    <dd className="w-32 shrink-0 text-2xl font-bold tracking-tighter text-[#1246C8] sm:w-36 sm:text-3xl">{s.value}</dd>
+                    <dd className="w-32 shrink-0 text-2xl font-bold tracking-tighter text-[#0B43D6] sm:w-36 sm:text-3xl">{s.value}</dd>
                   </div>
                 ))}
               </dl>

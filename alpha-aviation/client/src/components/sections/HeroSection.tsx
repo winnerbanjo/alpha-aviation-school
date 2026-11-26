@@ -72,9 +72,9 @@ function FlightPlanCard() {
 function DeparturesTicker() {
   const items = [...programsData, ...programsData];
   return (
-    <div className="relative z-10 border-y border-white/10 bg-[#07152E]/70 backdrop-blur-md">
+    <div className="relative z-10 border-y border-white/10 bg-[#051E6E]/70 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1600px] items-center">
-        <div className="z-10 hidden shrink-0 items-center gap-2 border-r border-white/10 bg-[#1246C8] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white sm:flex">
+        <div className="z-10 hidden shrink-0 items-center gap-2 border-r border-white/10 bg-[#0B43D6] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white sm:flex">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M2.5 19h19v2h-19v-2Zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85Z" />
           </svg>
@@ -99,7 +99,7 @@ function DeparturesTicker() {
 
 export function HeroSection() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#07152E] text-white">
+    <section aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#051E6E] text-white">
       <BackgroundVideo name="aviation-campus" controlClassName="bottom-20 sm:bottom-24" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-16 pt-36 sm:px-6 sm:pt-40 lg:px-8">

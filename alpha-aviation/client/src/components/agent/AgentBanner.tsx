@@ -19,13 +19,13 @@ export function AgentBanner({ agent, paymentStatus }: AgentBannerProps) {
     <motion.div
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative overflow-hidden rounded-stage bg-[#07152E] p-6 text-white shadow-float sm:p-7"
+      className="relative overflow-hidden rounded-stage bg-[#051E6E] p-6 text-white shadow-float sm:p-7"
     >
       <div aria-hidden="true" className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-      <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+      <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
       <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-white shadow-glow">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-white shadow-glow">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div className="min-w-0">

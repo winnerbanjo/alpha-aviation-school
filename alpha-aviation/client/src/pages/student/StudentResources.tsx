@@ -70,8 +70,8 @@ export function StudentResources() {
       <div className="space-y-8 pb-12">
         {/* Header section */}
         <div>
-          <span className="eyebrow text-[#1246C8]">Library</span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+          <span className="eyebrow text-[#0B43D6]">Library</span>
+          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
             Resource Library
           </h1>
           <p className="mt-2 text-[#53647C]">
@@ -103,7 +103,7 @@ export function StudentResources() {
         {/* Main Section Content */}
         <div className="space-y-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-lg font-bold tracking-tighter text-[#10264B]">
+            <h2 className="text-lg font-bold tracking-tighter text-[#0B2580]">
               Enrolled Programme Materials
             </h2>
             {isPaid ? (
@@ -121,15 +121,15 @@ export function StudentResources() {
 
           {loading ? (
             <div className="rounded-panel border border-[#DCE2EB] bg-white p-12 text-center shadow-subtle">
-              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-[#DCE2EB] border-t-[#1246C8]" />
+              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-[#DCE2EB] border-t-[#0B43D6]" />
               <p className="text-sm font-medium text-[#53647C]">Loading resources...</p>
             </div>
           ) : resourcesByCourse.length === 0 ? (
             <div className="rounded-panel border border-[#DCE2EB] bg-white p-12 text-center shadow-subtle">
-              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <h3 className="mb-1 text-lg font-bold tracking-tighter text-[#10264B]">
+              <h3 className="mb-1 text-lg font-bold tracking-tighter text-[#0B2580]">
                 No Enrolled Programmes Found
               </h3>
               <p className="mx-auto max-w-sm text-sm text-[#53647C]">
@@ -149,11 +149,11 @@ export function StudentResources() {
                   {/* Course Header Bar */}
                   <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] px-5 py-4 sm:px-6 sm:py-5">
                     <div className="flex items-center gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                         <BookOpen className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-base font-bold tracking-tight text-[#10264B] transition-colors group-hover:text-[#1246C8]">
+                        <h3 className="text-base font-bold tracking-tight text-[#0B2580] transition-colors group-hover:text-[#0B43D6]">
                           {courseTitle}
                         </h3>
                         <p className="mt-0.5 text-xs text-[#53647C]">
@@ -181,15 +181,15 @@ export function StudentResources() {
                           >
                             <div className="flex items-center gap-3.5 min-w-0">
                               {/* Document Type Icon Wrapper */}
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F7FB] text-[#1246C8] ring-1 ring-[#DCE2EB]">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F7FB] text-[#0B43D6] ring-1 ring-[#DCE2EB]">
                                 <Icon className="w-[18px] h-[18px]" />
                               </div>
                               <div className="min-w-0">
-                                <p className="truncate text-sm font-semibold text-[#10264B]">
+                                <p className="truncate text-sm font-semibold text-[#0B2580]">
                                   {resource.title}
                                 </p>
                                 <p className="mt-1 flex items-center gap-1.5 text-xs text-[#53647C]">
-                                  <span className="rounded-full bg-[#DCE8FF] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#1246C8]">{resource.type.toUpperCase()}</span>
+                                  <span className="rounded-full bg-[#DCE8FF] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#0B43D6]">{resource.type.toUpperCase()}</span>
                                   {resource.size && (
                                     <>
                                       <span className="text-[#8C9AB0]">·</span>

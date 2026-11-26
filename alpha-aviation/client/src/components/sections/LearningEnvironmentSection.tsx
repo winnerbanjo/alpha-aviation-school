@@ -25,8 +25,8 @@ export function LearningEnvironmentSection() {
       <Container>
         <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <span data-reveal className="eyebrow text-[#1246C8]">Facilities &amp; environment</span>
-            <h2 id="learning-title" data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#10264B] sm:text-5xl lg:text-[56px]">
+            <span data-reveal className="eyebrow text-[#0B43D6]">Facilities &amp; environment</span>
+            <h2 id="learning-title" data-reveal style={revealDelay(80)} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl lg:text-[56px]">
               Where theory meets <span className="text-gradient-blue">the terminal.</span>
             </h2>
           </div>
@@ -46,14 +46,14 @@ export function LearningEnvironmentSection() {
           {capabilities.map((c, i) => (
             <div key={c.title} data-reveal style={revealDelay(i * 100)} className="md:col-span-4">
             <div
-              className="group relative h-full overflow-hidden rounded-panel border border-[#DCE2EB] bg-white p-7 transition-colors duration-500 hover:border-[#1246C8] hover:bg-[#1246C8]"
+              className="group relative h-full overflow-hidden rounded-panel border border-[#DCE2EB] bg-white p-7 transition-colors duration-500 hover:border-[#0B43D6] hover:bg-[#0B43D6]"
             >
-              <span className="text-xs font-semibold tabular-nums text-[#1246C8] transition-colors group-hover:text-white/70">
+              <span className="text-xs font-semibold tabular-nums text-[#0B43D6] transition-colors group-hover:text-white/70">
                 Capability 0{i + 1}
               </span>
-              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#10264B] transition-colors group-hover:text-white">{c.title}</h3>
+              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B2580] transition-colors group-hover:text-white">{c.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-[#53647C] transition-colors group-hover:text-white/80">{c.body}</p>
-              <span aria-hidden="true" className="absolute -bottom-10 -right-10 h-32 w-32 rounded-full border border-[#1246C8]/10 transition-all duration-700 group-hover:scale-150 group-hover:border-white/20" />
+              <span aria-hidden="true" className="absolute -bottom-10 -right-10 h-32 w-32 rounded-full border border-[#0B43D6]/10 transition-all duration-700 group-hover:scale-150 group-hover:border-white/20" />
             </div>
             </div>
           ))}

@@ -88,16 +88,16 @@ export function StatementSection() {
     <section id="statement" className="relative overflow-hidden bg-white py-24 sm:py-36">
       <div aria-hidden="true" className="absolute inset-0 bg-chart-grid-light mask-fade-b opacity-70" />
       <Container className="relative">
-        <span data-reveal className="eyebrow text-[#1246C8]">Who we are</span>
+        <span data-reveal className="eyebrow text-[#0B43D6]">Who we are</span>
         <p
           ref={textRef}
-          className="mt-8 max-w-5xl text-[28px] font-semibold leading-[1.22] tracking-tighter text-[#10264B] sm:text-[44px] lg:text-[56px]"
+          className="mt-8 max-w-5xl text-[28px] font-semibold leading-[1.22] tracking-tighter text-[#0B2580] sm:text-[44px] lg:text-[56px]"
         >
           {statement.split(" ").map((word, i) => (
             <span
               key={i}
               data-word
-              className={highlights.has(word) ? "text-[#1246C8]" : undefined}
+              className={highlights.has(word) ? "text-[#0B43D6]" : undefined}
               style={{ opacity: 0.16, transition: "opacity 0.25s linear" }}
             >
               {word}{" "}
@@ -115,10 +115,10 @@ export function StatementSection() {
           {figures.map((f, i) => (
             <div key={f.label} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }} className="flex flex-col-reverse bg-white p-6 sm:p-8">
               <dt className="mt-3 text-sm text-[#53647C]">{f.label}</dt>
-              <dd className="text-4xl font-bold tracking-tightest text-[#10264B] sm:text-6xl">
+              <dd className="text-4xl font-bold tracking-tightest text-[#0B2580] sm:text-6xl">
                 {f.prefix}
                 <span data-count={f.value}>{f.value}</span>
-                <span className="text-[#1246C8]">{f.suffix}</span>
+                <span className="text-[#0B43D6]">{f.suffix}</span>
               </dd>
             </div>
           ))}

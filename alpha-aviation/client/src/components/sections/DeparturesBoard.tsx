@@ -34,8 +34,8 @@ export function DeparturesBoard() {
       <Container>
         <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <span data-reveal className="eyebrow text-[#1246C8]">Academic portfolio</span>
-            <h2 id="departures-title" data-reveal style={{ ["--d" as string]: "80ms" }} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#10264B] sm:text-5xl lg:text-[56px]">
+            <span data-reveal className="eyebrow text-[#0B43D6]">Academic portfolio</span>
+            <h2 id="departures-title" data-reveal style={{ ["--d" as string]: "80ms" }} className="mt-5 text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl lg:text-[56px]">
               Seven programs. <span className="text-gradient-blue">Choose your departure.</span>
             </h2>
             <p data-reveal style={{ ["--d" as string]: "160ms" }} className="mt-5 max-w-2xl text-base leading-[1.7] text-[#53647C] sm:text-lg">
@@ -52,12 +52,12 @@ export function DeparturesBoard() {
           data-reveal="scale"
           onMouseMove={onMove}
           onMouseLeave={() => setHovered(null)}
-          className="relative rounded-stage bg-[#07152E] p-3 shadow-float sm:p-5"
+          className="relative rounded-stage bg-[#051E6E] p-3 shadow-float sm:p-5"
         >
           {/* Board header */}
           <div className="flex items-center justify-between px-3 pb-4 pt-2 sm:px-4">
             <div className="flex items-center gap-3 text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1246C8]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B43D6]">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M2.5 19h19v2h-19v-2Zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85Z" />
                 </svg>
@@ -92,7 +92,7 @@ export function DeparturesBoard() {
                   onBlur={() => setHovered(null)}
                   className={cn(
                     "group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 rounded-2xl px-4 py-4 text-white transition-colors duration-300 md:grid-cols-[110px_1fr_150px_110px_130px_44px] md:py-5",
-                    hovered === i ? "bg-[#1246C8]" : "hover:bg-white/5"
+                    hovered === i ? "bg-[#0B43D6]" : "hover:bg-white/5"
                   )}
                 >
                   <span className="flex gap-[3px] md:order-none">
@@ -112,7 +112,7 @@ export function DeparturesBoard() {
                   <span className="hidden text-sm font-semibold tabular-nums md:block">{formatNGN(program.priceNGN)}</span>
                   <span
                     aria-hidden="true"
-                    className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#1246C8] md:flex"
+                    className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#0B43D6] md:flex"
                   >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="-rotate-45 transition-transform duration-300 group-hover:rotate-0">
                       <path d="M5 12h14M13 6l6 6-6 6" />
@@ -127,7 +127,7 @@ export function DeparturesBoard() {
           <div ref={previewRef} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-20 hidden w-[280px] lg:block">
             <div
               className={cn(
-                "relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#10264B] shadow-float transition-all duration-300 ease-out-expo",
+                "relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#0B2580] shadow-float transition-all duration-300 ease-out-expo",
                 hovered === null ? "rotate-[-4deg] scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"
               )}
             >
@@ -144,9 +144,9 @@ export function DeparturesBoard() {
           </div>
         </div>
 
-        <div data-reveal className="mt-8 flex flex-col items-start justify-between gap-4 rounded-panel border border-[#1246C8]/15 bg-white p-6 sm:flex-row sm:items-center">
+        <div data-reveal className="mt-8 flex flex-col items-start justify-between gap-4 rounded-panel border border-[#0B43D6]/15 bg-white p-6 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-[#10264B]">International 4-course career track</p>
+            <p className="text-sm font-semibold text-[#0B2580]">International 4-course career track</p>
             <p className="mt-1 text-sm text-[#53647C]">Choose any four programs for ₦538,000 — a saving of ₦62,000 on standard tuition.</p>
           </div>
           <ArrowLink href="/enroll">Calculate bundle savings</ArrowLink>

@@ -21,10 +21,10 @@ export function SiteFooter() {
   const offices = [siteConfig.offices.uk, siteConfig.offices.nigeria];
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#07152E] text-white">
+    <footer className="relative isolate overflow-hidden bg-[#051E6E] text-white">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div className="absolute -left-40 top-0 h-[420px] w-[420px] rounded-full bg-[#1246C8]/30 blur-[120px]" />
+        <div className="absolute -left-40 top-0 h-[420px] w-[420px] rounded-full bg-[#0B43D6]/30 blur-[120px]" />
       </div>
 
       {/* Closing statement */}
@@ -63,7 +63,7 @@ export function SiteFooter() {
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-white hover:bg-white hover:text-[#07152E]"
+                  className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-white hover:bg-white hover:text-[#051E6E]"
                 >
                   {social.platform}
                 </a>

@@ -272,12 +272,12 @@ export function VerifyOtp() {
             transition={{ duration: 0.6 }}
           >
             <div className="mb-10">
-              <span className="eyebrow text-[#1246C8]">One-time code</span>
-              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+              <span className="eyebrow text-[#0B43D6]">One-time code</span>
+              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                 Enter verification code
               </h1>
               <p className="mt-3 text-[15px] leading-relaxed text-[#53647C]">
-                We sent a 6-digit code to <span className="font-semibold text-[#10264B]">{email}</span>
+                We sent a 6-digit code to <span className="font-semibold text-[#0B2580]">{email}</span>
               </p>
             </div>
 
@@ -299,7 +299,7 @@ export function VerifyOtp() {
                       value={digit}
                       onChange={(e) => handleOtpChange(index, e.target.value)}
                       onKeyDown={(e) => handleKeyDown(index, e)}
-                      className="h-14 w-12 rounded-xl border border-[#DCE2EB] bg-white text-center text-xl font-bold text-[#10264B] outline-none transition focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10 sm:w-14"
+                      className="h-14 w-12 rounded-xl border border-[#DCE2EB] bg-white text-center text-xl font-bold text-[#0B2580] outline-none transition focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10 sm:w-14"
                       autoFocus={index === 0}
                     />
                   ))}
@@ -311,7 +311,7 @@ export function VerifyOtp() {
                 {!isExpired ? (
                   <p className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F7FB] px-3.5 py-1.5 text-[13px] text-[#53647C]">
                     Code expires in{" "}
-                    <span className="font-semibold tabular-nums text-[#10264B]">
+                    <span className="font-semibold tabular-nums text-[#0B2580]">
                       {formatTime(timeLeft)}
                     </span>
                   </p>
@@ -347,7 +347,7 @@ export function VerifyOtp() {
                 type="button"
                 onClick={handleResend}
                 disabled={resending}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#1246C8] transition-colors hover:text-[#10264B] disabled:opacity-50"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B43D6] transition-colors hover:text-[#0B2580] disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 ${resending ? "animate-spin" : ""}`} />
                 {resending ? "Sending..." : "Resend Code"}
@@ -363,7 +363,7 @@ export function VerifyOtp() {
                     replace: true,
                   })
                 }
-                className="text-sm font-medium text-[#53647C] underline-offset-4 transition-colors hover:text-[#10264B] hover:underline"
+                className="text-sm font-medium text-[#53647C] underline-offset-4 transition-colors hover:text-[#0B2580] hover:underline"
               >
                 ← Back to {purpose === "admin_login" ? "Login" : "Enrollment"}
               </button>

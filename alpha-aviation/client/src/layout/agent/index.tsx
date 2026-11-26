@@ -9,7 +9,7 @@ import { Logo } from "@/components/Logo";
 
 const OutletLoader = () => (
   <div className="flex items-center justify-center h-[50vh] w-full">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1246C8] border-t-transparent" />
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0B43D6] border-t-transparent" />
   </div>
 );
 
@@ -71,10 +71,10 @@ export default function AgentLayout() {
   return (
     <div className="flex h-screen overflow-hidden bg-[#F5F7FB]">
       {/* Sidebar */}
-      <aside className={`fixed left-0 top-0 z-40 flex h-full w-64 flex-col justify-between overflow-hidden bg-[#07152E] text-white transition-transform duration-300 ease-out ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
+      <aside className={`fixed left-0 top-0 z-40 flex h-full w-64 flex-col justify-between overflow-hidden bg-[#051E6E] text-white transition-transform duration-300 ease-out ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#1246C8]/35 blur-[90px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -right-24 h-64 w-64 rounded-full bg-[#1246C8]/20 blur-[100px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#0B43D6]/35 blur-[90px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -right-24 h-64 w-64 rounded-full bg-[#0B43D6]/20 blur-[100px]" />
 
         <div className="relative flex flex-1 flex-col overflow-y-auto px-4 pb-4 pt-5">
           <div className="mb-7 flex items-center gap-3 px-1">
@@ -100,7 +100,7 @@ export default function AgentLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors ${
                       isActive
-                        ? "bg-white text-[#10264B] shadow-subtle [&_svg]:text-[#1246C8]"
+                        ? "bg-white text-[#0B2580] shadow-subtle [&_svg]:text-[#0B43D6]"
                         : "text-white/70 hover:bg-white/[0.06] hover:text-white"
                     }`
                   }
@@ -116,7 +116,7 @@ export default function AgentLayout() {
         <div className="relative p-4">
           <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-xs font-bold text-white">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-xs font-bold text-white">
                 {initials}
               </div>
               <div className="min-w-0">
@@ -138,7 +138,7 @@ export default function AgentLayout() {
       {/* Mobile overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-30 bg-[#07152E]/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-[#051E6E]/60 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
@@ -149,17 +149,17 @@ export default function AgentLayout() {
         <header className="sticky top-0 z-30 h-[68px] shrink-0 border-b border-[#DCE2EB]/80 bg-white/85 backdrop-blur-xl">
           <div className="flex h-full items-center justify-between px-4 sm:px-6 lg:px-10">
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-[#10264B] transition-colors hover:bg-[#F5F7FB] lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-[#0B2580] transition-colors hover:bg-[#F5F7FB] lg:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <div className="ml-auto flex items-center gap-3">
               <div className="hidden text-right sm:block">
-                <p className="text-sm font-semibold leading-tight text-[#10264B]">{displayName}</p>
+                <p className="text-sm font-semibold leading-tight text-[#0B2580]">{displayName}</p>
                 <p className="mt-0.5 text-xs text-[#53647C]">{user?.agencyName || "Agent Account"}</p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1246C8] text-xs font-bold text-white shadow-glow">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B43D6] text-xs font-bold text-white shadow-glow">
                 {initials}
               </div>
             </div>

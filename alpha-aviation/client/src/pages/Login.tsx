@@ -149,8 +149,8 @@ export function Login() {
             transition={{ duration: 0.6 }}
           >
             <div className="mb-10">
-              <span className="eyebrow text-[#1246C8]">Sign in</span>
-              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+              <span className="eyebrow text-[#0B43D6]">Sign in</span>
+              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                 {loginTitle}
               </h1>
               <p className="mt-3 text-[15px] leading-relaxed text-[#53647C]">
@@ -168,7 +168,7 @@ export function Login() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                   placeholder="name@example.com"
                   required
                   autoComplete="email"
@@ -185,7 +185,7 @@ export function Login() {
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#DCE2EB] bg-white py-3 pl-4 pr-12 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                    className="w-full rounded-xl border border-[#DCE2EB] bg-white py-3 pl-4 pr-12 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                     placeholder="••••••••"
                     required
                     autoComplete="current-password"
@@ -194,7 +194,7 @@ export function Login() {
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#1246C8]"
+                    className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B43D6]"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -220,7 +220,7 @@ export function Login() {
                 {isAgentLogin ? "New partner?" : "New to the school?"}{" "}
                 <Link
                   to={isAgentLogin ? "/agent/register" : "/enroll"}
-                  className="font-semibold text-[#1246C8] underline-offset-4 transition-colors hover:text-[#10264B] hover:underline"
+                  className="font-semibold text-[#0B43D6] underline-offset-4 transition-colors hover:text-[#0B2580] hover:underline"
                 >
                   {isAgentLogin ? "Apply as Agent" : "Start Enrollment"}
                 </Link>
@@ -228,7 +228,7 @@ export function Login() {
               <p className="text-sm text-[#53647C]">
                 <Link
                   to="/forgot-password"
-                  className="font-medium text-[#53647C] underline-offset-4 transition-colors hover:text-[#10264B] hover:underline"
+                  className="font-medium text-[#53647C] underline-offset-4 transition-colors hover:text-[#0B2580] hover:underline"
                 >
                   Forgot your password?
                 </Link>

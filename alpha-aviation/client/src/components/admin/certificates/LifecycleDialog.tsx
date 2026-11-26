@@ -37,7 +37,7 @@ const COPY = {
   },
   email: {
     title: "Email certificate",
-    icon: <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]"><Mail className="h-5 w-5" /></div>,
+    icon: <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]"><Mail className="h-5 w-5" /></div>,
     confirm: "Send email",
     placeholder: "",
   },
@@ -104,12 +104,12 @@ export function LifecycleDialog({ action, certificate, onClose, onDone }: Lifecy
       description={
         action === "revoke" ? (
           <>
-            <strong className="font-semibold text-[#10264B]">{certificate.serial}</strong> for {certificate.recipient.fullName} will
+            <strong className="font-semibold text-[#0B2580]">{certificate.serial}</strong> for {certificate.recipient.fullName} will
             show as revoked to anyone who scans it. You can reinstate it later.
           </>
         ) : action === "reinstate" ? (
           <>
-            <strong className="font-semibold text-[#10264B]">{certificate.serial}</strong> will verify as valid again.
+            <strong className="font-semibold text-[#0B2580]">{certificate.serial}</strong> will verify as valid again.
           </>
         ) : (
           <>Sends {certificate.recipient.fullName} a link to view, download and verify their certificate.</>

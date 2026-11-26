@@ -114,8 +114,8 @@ export function StudentProfile() {
     <div className="space-y-8 pb-12">
       {/* Header section */}
       <div>
-        <span className="eyebrow text-[#1246C8]">Account</span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+        <span className="eyebrow text-[#0B43D6]">Account</span>
+        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           Profile Settings
         </h1>
         <p className="mt-2 text-[#53647C]">
@@ -129,11 +129,11 @@ export function StudentProfile() {
         <div className="overflow-hidden rounded-panel border border-[#DCE2EB] bg-white shadow-subtle">
           <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] px-6 py-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <User className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-base font-bold tracking-tight text-[#10264B]">
+                <h3 className="text-base font-bold tracking-tight text-[#0B2580]">
                   Personal Information
                 </h3>
                 <p className="mt-0.5 text-[13px] text-[#53647C]">
@@ -163,7 +163,7 @@ export function StudentProfile() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   disabled={!editing}
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10 disabled:bg-[#F5F7FB] disabled:text-[#53647C]"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10 disabled:bg-[#F5F7FB] disabled:text-[#53647C]"
                 />
               </div>
               <div>
@@ -175,7 +175,7 @@ export function StudentProfile() {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   disabled={!editing}
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10 disabled:bg-[#F5F7FB] disabled:text-[#53647C]"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10 disabled:bg-[#F5F7FB] disabled:text-[#53647C]"
                 />
               </div>
             </div>
@@ -217,7 +217,7 @@ export function StudentProfile() {
                 onChange={(e) => setBio(e.target.value)}
                 disabled={!editing}
                 rows={3}
-                className="w-full resize-none rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm font-medium leading-relaxed text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10 disabled:bg-[#F5F7FB] disabled:text-[#53647C]"
+                className="w-full resize-none rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm font-medium leading-relaxed text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10 disabled:bg-[#F5F7FB] disabled:text-[#53647C]"
                 placeholder="Tell us about yourself..."
               />
             </div>
@@ -252,11 +252,11 @@ export function StudentProfile() {
         {/* Card 2: Identity Document */}
         <div className="overflow-hidden rounded-panel border border-[#DCE2EB] bg-white shadow-subtle">
           <div className="flex items-center gap-3 border-b border-[#DCE2EB] px-6 py-5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <FileText className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold tracking-tight text-[#10264B]">
+              <h3 className="text-base font-bold tracking-tight text-[#0B2580]">
                 Identity Document
               </h3>
               <p className="mt-0.5 text-[13px] text-[#53647C]">
@@ -292,7 +292,7 @@ export function StudentProfile() {
                       className="hidden"
                       disabled={uploadingDocument}
                     />
-                    <div className="flex w-full cursor-pointer items-center justify-center rounded-full border border-[#10264B]/15 bg-white px-4 py-2.5 text-sm font-semibold text-[#10264B] transition-colors hover:border-[#1246C8] hover:text-[#1246C8]">
+                    <div className="flex w-full cursor-pointer items-center justify-center rounded-full border border-[#0B2580]/15 bg-white px-4 py-2.5 text-sm font-semibold text-[#0B2580] transition-colors hover:border-[#0B43D6] hover:text-[#0B43D6]">
                       <Upload className="w-4 h-4 mr-2" />
                       <span>
                         {uploadingDocument
@@ -304,7 +304,7 @@ export function StudentProfile() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border-2 border-dashed border-[#DCE2EB] bg-[#F5F7FB] p-4 transition-colors hover:border-[#1246C8]">
+              <div className="rounded-2xl border-2 border-dashed border-[#DCE2EB] bg-[#F5F7FB] p-4 transition-colors hover:border-[#0B43D6]">
                 <label className="block">
                   <input
                     type="file"
@@ -317,10 +317,10 @@ export function StudentProfile() {
                     disabled={uploadingDocument}
                   />
                   <div className="group flex cursor-pointer flex-col items-center justify-center py-8">
-                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#1246C8] shadow-subtle ring-1 ring-[#DCE2EB] transition-transform duration-300 group-hover:scale-105">
+                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0B43D6] shadow-subtle ring-1 ring-[#DCE2EB] transition-transform duration-300 group-hover:scale-105">
                       <Upload className="w-5 h-5" />
                     </div>
-                    <p className="mb-1 text-sm font-semibold text-[#10264B]">
+                    <p className="mb-1 text-sm font-semibold text-[#0B2580]">
                       {uploadingDocument
                         ? "Uploading..."
                         : "Upload Identity ID / Passport"}
@@ -339,11 +339,11 @@ export function StudentProfile() {
       {/* Card 3: Security & Credentials */}
       <div className="overflow-hidden rounded-panel border border-[#DCE2EB] bg-white shadow-subtle">
         <div className="flex items-center gap-3 border-b border-[#DCE2EB] px-6 py-5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
             <ShieldAlert className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-base font-bold tracking-tight text-[#10264B]">
+            <h3 className="text-base font-bold tracking-tight text-[#0B2580]">
               Change Password
             </h3>
             <p className="mt-0.5 text-[13px] text-[#53647C]">
@@ -362,13 +362,13 @@ export function StudentProfile() {
                   type={showCurrent ? "text" : "password"}
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 pr-11 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 pr-11 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                   placeholder="Enter current password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowCurrent(!showCurrent)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8C9AB0] transition-colors hover:text-[#1246C8]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8C9AB0] transition-colors hover:text-[#0B43D6]"
                 >
                   {showCurrent ? (
                     <EyeOff className="w-4 h-4" />
@@ -388,14 +388,14 @@ export function StudentProfile() {
                   type={showNew ? "text" : "password"}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 pr-11 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                  className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 pr-11 text-sm font-medium text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                   placeholder="Min. 6 characters"
                   minLength={6}
                 />
                 <button
                   type="button"
                   onClick={() => setShowNew(!showNew)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8C9AB0] transition-colors hover:text-[#1246C8]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8C9AB0] transition-colors hover:text-[#0B43D6]"
                 >
                   {showNew ? (
                     <EyeOff className="w-4 h-4" />

@@ -40,19 +40,19 @@ export function Accordion({ items, className, allowMultiple = false }: Accordion
                 aria-controls={panelId}
                 aria-expanded={isOpen}
                 onClick={() => toggle(item.id)}
-                className="flex w-full items-start gap-5 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8] focus-visible:ring-offset-4"
+                className="flex w-full items-start gap-5 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6] focus-visible:ring-offset-4"
               >
-                <span className={cn("mt-1 w-7 shrink-0 text-xs font-semibold tabular-nums transition-colors", isOpen ? "text-[#1246C8]" : "text-[#53647C]/60")}>
+                <span className={cn("mt-1 w-7 shrink-0 text-xs font-semibold tabular-nums transition-colors", isOpen ? "text-[#0B43D6]" : "text-[#53647C]/60")}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className={cn("flex-1 text-lg font-semibold leading-snug tracking-tight transition-colors sm:text-xl", isOpen ? "text-[#1246C8]" : "text-[#10264B] group-hover:text-[#1246C8]")}>
+                <span className={cn("flex-1 text-lg font-semibold leading-snug tracking-tight transition-colors sm:text-xl", isOpen ? "text-[#0B43D6]" : "text-[#0B2580] group-hover:text-[#0B43D6]")}>
                   {item.question}
                 </span>
                 <span
                   aria-hidden="true"
                   className={cn(
                     "relative mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-out-expo",
-                    isOpen ? "rotate-180 border-[#1246C8] bg-[#1246C8] text-white" : "border-[#DCE2EB] text-[#10264B] group-hover:border-[#1246C8]"
+                    isOpen ? "rotate-180 border-[#0B43D6] bg-[#0B43D6] text-white" : "border-[#DCE2EB] text-[#0B2580] group-hover:border-[#0B43D6]"
                   )}
                 >
                   <span className="absolute h-[2px] w-3 rounded bg-current" />
@@ -71,7 +71,7 @@ export function Accordion({ items, className, allowMultiple = false }: Accordion
               <div>
                 <p className="max-w-2xl text-base leading-[1.75] text-[#53647C]">{item.answer}</p>
                 {item.category && (
-                  <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1246C8]">{item.category}</p>
+                  <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B43D6]">{item.category}</p>
                 )}
               </div>
             </div>

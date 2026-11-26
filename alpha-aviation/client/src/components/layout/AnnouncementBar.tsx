@@ -13,7 +13,7 @@ export function AnnouncementBar({ collapsed = false, onDismiss }: AnnouncementBa
       role="region"
       aria-label="Admissions announcement"
       className={cn(
-        "grid overflow-hidden bg-[#1246C8] text-white transition-[grid-template-rows] duration-500 ease-out-expo",
+        "grid overflow-hidden bg-[#0B43D6] text-white transition-[grid-template-rows] duration-500 ease-out-expo",
         collapsed ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
       )}
     >

@@ -163,7 +163,7 @@ export function AdminResources() {
             <select
               value={courseTitle}
               onChange={(event) => setCourseTitle(event.target.value)}
-              className="w-full cursor-pointer rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+              className="w-full cursor-pointer rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
             >
               {COURSE_CATALOG.map((course) => (
                 <option key={course.title} value={course.title}>
@@ -181,7 +181,7 @@ export function AdminResources() {
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder="e.g. Module 1 Course Notes"
-              className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+              className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
             />
           </div>
 
@@ -194,7 +194,7 @@ export function AdminResources() {
               onChange={(event) => setDescription(event.target.value)}
               rows={3}
               placeholder="Optional note for students"
-              className="w-full resize-none rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+              className="w-full resize-none rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
             />
           </div>
 
@@ -202,13 +202,13 @@ export function AdminResources() {
             <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
               File
             </label>
-            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[#DCE2EB] bg-[#F5F7FB]/60 p-5 transition-colors hover:border-[#1246C8]/50 hover:bg-[#DCE8FF]/30">
+            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[#DCE2EB] bg-[#F5F7FB]/60 p-5 transition-colors hover:border-[#0B43D6]/50 hover:bg-[#DCE8FF]/30">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                   <Upload className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#10264B]">
+                  <p className="truncate text-sm font-semibold text-[#0B2580]">
                     {selectedFile ? selectedFile.name : "Choose resource file"}
                   </p>
                   <p className="mt-0.5 text-xs text-[#53647C]">
@@ -247,7 +247,7 @@ export function AdminResources() {
         {loading ? (
           <Card className="bg-white">
             <CardContent className="flex items-center justify-center gap-3 p-8 text-center text-sm text-[#53647C]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#1246C8]" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#0B43D6]" />
               Loading resources...
             </CardContent>
           </Card>
@@ -256,7 +256,7 @@ export function AdminResources() {
             <AdminPanel key={courseTitle}>
               <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] bg-[#F5F7FB]/60 px-6 py-4">
                 <div className="min-w-0">
-                  <h2 className="text-[15px] font-bold tracking-tight text-[#10264B]">
+                  <h2 className="text-[15px] font-bold tracking-tight text-[#0B2580]">
                     {courseTitle}
                   </h2>
                   <p className="mt-0.5 text-xs tabular-nums text-[#53647C]">
@@ -264,7 +264,7 @@ export function AdminResources() {
                     {resources.length === 1 ? "" : "s"}
                   </p>
                 </div>
-                <Badge variant="secondary" className="shrink-0 border-transparent bg-[#DCE8FF] text-[#1246C8] hover:bg-[#DCE8FF]">
+                <Badge variant="secondary" className="shrink-0 border-transparent bg-[#DCE8FF] text-[#0B43D6] hover:bg-[#DCE8FF]">
                   Programme
                 </Badge>
               </div>
@@ -284,11 +284,11 @@ export function AdminResources() {
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCE8FF] text-[#1246C8]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCE8FF] text-[#0B43D6]">
                           <FileText className="w-[18px] h-[18px]" />
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-[#10264B]">
+                          <p className="truncate text-sm font-semibold text-[#0B2580]">
                             {resource.title}
                           </p>
                           <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#53647C]">

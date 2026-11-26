@@ -47,7 +47,7 @@ export function AdminTopNav({
         <div className="flex min-w-0 items-center gap-3">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#10264B] transition-colors hover:bg-[#F5F7FB]"
+            className="lg:hidden flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#0B2580] transition-colors hover:bg-[#F5F7FB]"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? (
@@ -57,12 +57,12 @@ export function AdminTopNav({
             )}
           </button>
 
-          <span className="lg:hidden text-sm font-semibold tracking-tight text-[#10264B]">
+          <span className="lg:hidden text-sm font-semibold tracking-tight text-[#0B2580]">
             Admin console
           </span>
 
           <div className="hidden min-w-0 lg:block">
-            <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#10264B]">
+            <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#0B2580]">
               {getGreeting()}, {displayName}!
             </h2>
             <p className="mt-0.5 truncate text-[13px] text-[#53647C]">
@@ -75,12 +75,12 @@ export function AdminTopNav({
           <button
             type="button"
             onClick={() => navigate("/admin/dashboard/notifications")}
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B]"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]"
             aria-label="Open notifications"
           >
             <Bell className="h-[18px] w-[18px]" />
             {unreadCount > 0 && (
-              <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#1246C8] ring-2 ring-white" />
+              <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#0B43D6] ring-2 ring-white" />
             )}
           </button>
         </div>

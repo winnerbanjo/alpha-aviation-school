@@ -22,10 +22,10 @@ export function ShowreelSection() {
   const next = useCallback(() => goTo(index + 1), [goTo, index]);
 
   return (
-    <section aria-labelledby="showreel-title" className="relative overflow-hidden bg-[#07152E] py-24 text-white sm:py-32">
+    <section aria-labelledby="showreel-title" className="relative overflow-hidden bg-[#051E6E] py-24 text-white sm:py-32">
       <div aria-hidden="true" className="absolute inset-0">
         <div className="absolute inset-0 bg-chart-grid opacity-60" />
-        <div className="absolute left-1/2 top-1/3 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[#1246C8]/25 blur-[140px]" />
+        <div className="absolute left-1/2 top-1/3 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[#0B43D6]/25 blur-[140px]" />
       </div>
 
       <Container className="relative">
@@ -47,7 +47,7 @@ export function ShowreelSection() {
                 type="button"
                 onClick={() => goTo(index - 1)}
                 aria-label="Previous scene"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-[#07152E]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-[#051E6E]"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
               </button>
@@ -55,7 +55,7 @@ export function ShowreelSection() {
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={playing ? "Pause showreel" : "Play showreel"}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#07152E] transition-colors hover:bg-[#DCE8FF]"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#051E6E] transition-colors hover:bg-[#DCE8FF]"
               >
                 {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
               </button>
@@ -63,7 +63,7 @@ export function ShowreelSection() {
                 type="button"
                 onClick={next}
                 aria-label="Next scene"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-[#07152E]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-[#051E6E]"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </button>
@@ -72,7 +72,7 @@ export function ShowreelSection() {
         </div>
 
         {/* Stage */}
-        <div data-reveal="mask" className="relative aspect-[4/5] overflow-hidden rounded-stage bg-[#0B1C3A] shadow-float sm:aspect-[16/9]">
+        <div data-reveal="mask" className="relative aspect-[4/5] overflow-hidden rounded-stage bg-[#061F72] shadow-float sm:aspect-[16/9]">
           {clip.orientation === "portrait" && (
             <div aria-hidden="true" className="absolute inset-0 hidden sm:block">
                             <img src={posterSrc(clip.name)} alt="" className="h-full w-full scale-110 object-cover opacity-50 blur-2xl" />
@@ -108,7 +108,7 @@ export function ShowreelSection() {
             )}
           />
 
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#07152E]/90 via-transparent to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#051E6E]/90 via-transparent to-transparent" />
 
           <div key={`cap-${clip.name}`} className="absolute inset-x-0 bottom-0 p-6 sm:p-10" aria-live="polite">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8EAEFF] motion-safe:animate-[riseIn_0.8s_cubic-bezier(.16,1,.3,1)_both]">
@@ -140,7 +140,7 @@ export function ShowreelSection() {
                     isActive ? "border-white/30 bg-white/10" : "border-white/10 hover:border-white/25 hover:bg-white/5"
                   )}
                 >
-                  <span className="relative block aspect-video overflow-hidden rounded-xl bg-[#0B1C3A]">
+                  <span className="relative block aspect-video overflow-hidden rounded-xl bg-[#061F72]">
                                         <img
                       src={posterSrc(name)}
                       alt=""

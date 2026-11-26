@@ -23,7 +23,7 @@ export function Terms() {
         <Container size="narrow">
           <div className="space-y-8 text-sm text-[#53647C] leading-relaxed">
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 1. Scope of Agreement
               </h2>
               <p>
@@ -32,7 +32,7 @@ export function Terms() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 2. Tuition & Payment Policy
               </h2>
               <p>
@@ -41,7 +41,7 @@ export function Terms() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 3. Attendance & Practical Evaluation
               </h2>
               <p>
@@ -50,7 +50,7 @@ export function Terms() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 4. Certification Issuance
               </h2>
               <p>
@@ -59,7 +59,7 @@ export function Terms() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#10264B] mb-2 uppercase">
+              <h2 className="text-xl font-bold text-[#0B2580] mb-2 uppercase">
                 5. Ethical Representation & Non-Guarantee
               </h2>
               <p>

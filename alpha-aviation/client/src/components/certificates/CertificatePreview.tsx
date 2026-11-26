@@ -34,7 +34,7 @@ export function CertificatePreviewWithLayout({
 
   return (
     <div
-      className={cn("relative w-full overflow-hidden bg-[#0A1A38]", className)}
+      className={cn("relative w-full overflow-hidden bg-[#051D6A]", className)}
       style={{ aspectRatio: `${CANVAS.width} / ${CANVAS.height}` }}
     >
       {layout ? (

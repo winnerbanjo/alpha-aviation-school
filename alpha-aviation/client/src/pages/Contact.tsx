@@ -35,8 +35,8 @@ export function Contact() {
         <Container>
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-5">
-              <span data-reveal className="eyebrow text-[#1246C8]">Our locations</span>
-              <h2 data-reveal style={revealDelay(80)} className="text-[34px] font-bold leading-[1.05] tracking-tightest text-[#10264B] sm:text-5xl">
+              <span data-reveal className="eyebrow text-[#0B43D6]">Our locations</span>
+              <h2 data-reveal style={revealDelay(80)} className="text-[34px] font-bold leading-[1.05] tracking-tightest text-[#0B2580] sm:text-5xl">
                 Two desks, <span className="text-gradient-blue">one standard.</span>
               </h2>
 
@@ -47,7 +47,7 @@ export function Contact() {
                   style={revealDelay(160 + i * 100)}
                   className="overflow-hidden rounded-stage border border-[#DCE2EB] bg-white shadow-subtle"
                 >
-                  <div className="flex items-center justify-between bg-[#10264B] px-6 py-5 text-white">
+                  <div className="flex items-center justify-between bg-[#0B2580] px-6 py-5 text-white">
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8EAEFF]">{office.badge}</p>
                       <h3 className="mt-1 text-xl font-bold tracking-tight">{title}</h3>
@@ -66,7 +66,7 @@ export function Contact() {
                     <div className="space-y-3">
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Telephone</p>
-                        <a href={`tel:${office.phoneRaw}`} className="mt-1 block font-semibold text-[#1246C8] hover:underline">
+                        <a href={`tel:${office.phoneRaw}`} className="mt-1 block font-semibold text-[#0B43D6] hover:underline">
                           {office.phone}
                         </a>
                       </div>
@@ -80,14 +80,14 @@ export function Contact() {
                     <span className="tabular-nums">
                       {office.coordinates.lat}, {office.coordinates.lng}
                     </span>
-                    <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1246C8] hover:underline">
+                    <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0B43D6] hover:underline">
                       Open in Google Maps ↗
                     </a>
                   </div>
                 </article>
               ))}
 
-              <div data-reveal className="rounded-stage bg-[#1246C8] p-6 text-white">
+              <div data-reveal className="rounded-stage bg-[#0B43D6] p-6 text-white">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">Central admissions mailbox</p>
                 <a href={`mailto:${siteConfig.primaryEmail}`} className="mt-2 block break-all text-xl font-bold hover:underline">
                   {siteConfig.primaryEmail}

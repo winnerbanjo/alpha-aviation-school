@@ -106,11 +106,11 @@ export const DELIVERY_MODES: DeliveryMode[] = ["online", "in_person", "hybrid"];
 
 /** Brand palette used inside the artwork (kept literal: the SVG is exported standalone). */
 export const CERT_COLORS = {
-  navy: "#10264B",
-  night: "#0A1A38",
+  navy: "#0B2580",
+  night: "#051D6A",
   ink: "#172B49",
   muted: "#53647C",
-  blue: "#1246C8",
+  blue: "#0B43D6",
   sky: "#DCE8FF",
   paper: "#FFFEFA",
   panel: "#F4F7FC",

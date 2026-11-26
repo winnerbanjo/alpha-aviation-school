@@ -7,7 +7,7 @@ import { AdminTopNav } from "./AdminTopNav";
 
 const OutletLoader = () => (
   <div className="flex items-center justify-center h-[50vh] w-full">
-    <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-[#DCE8FF] border-t-[#1246C8]" />
+    <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-[#DCE8FF] border-t-[#0B43D6]" />
   </div>
 );
 

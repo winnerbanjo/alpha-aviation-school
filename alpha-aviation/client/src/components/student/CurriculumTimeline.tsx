@@ -68,8 +68,8 @@ export function CurriculumTimeline({ course }: CurriculumTimelineProps) {
     <>
       <div className="space-y-5">
         <div>
-          <span className="eyebrow text-[#1246C8]">Flight path</span>
-          <h3 className="mt-2 text-xl font-bold tracking-tighter text-[#10264B]">
+          <span className="eyebrow text-[#0B43D6]">Flight path</span>
+          <h3 className="mt-2 text-xl font-bold tracking-tighter text-[#0B2580]">
             Course Journey
           </h3>
         </div>
@@ -92,7 +92,7 @@ export function CurriculumTimeline({ course }: CurriculumTimelineProps) {
                 <div
                   aria-hidden
                   className={`absolute left-[19px] top-10 -bottom-6 border-l-2 group-last/row:hidden ${
-                    module.completed ? "border-[#1246C8]" : "border-transparent"
+                    module.completed ? "border-[#0B43D6]" : "border-transparent"
                   }`}
                 />
 
@@ -100,8 +100,8 @@ export function CurriculumTimeline({ course }: CurriculumTimelineProps) {
                 <div
                   className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-white transition-transform group-hover:scale-110 ${
                     module.completed
-                      ? "bg-[#1246C8] shadow-glow"
-                      : "bg-[#F5F7FB] ring-1 ring-[#DCE2EB] group-hover:ring-[#1246C8]/40"
+                      ? "bg-[#0B43D6] shadow-glow"
+                      : "bg-[#F5F7FB] ring-1 ring-[#DCE2EB] group-hover:ring-[#0B43D6]/40"
                   }`}
                 >
                   {module.completed ? (
@@ -114,8 +114,8 @@ export function CurriculumTimeline({ course }: CurriculumTimelineProps) {
                 {/* Content */}
                 <div className="flex-1 pt-2">
                   <p
-                    className={`text-sm font-semibold transition-colors group-hover:text-[#1246C8] ${
-                      module.completed ? "text-[#10264B]" : "text-[#53647C]"
+                    className={`text-sm font-semibold transition-colors group-hover:text-[#0B43D6] ${
+                      module.completed ? "text-[#0B2580]" : "text-[#53647C]"
                     }`}
                   >
                     {module.name}
@@ -123,7 +123,7 @@ export function CurriculumTimeline({ course }: CurriculumTimelineProps) {
                   {module.completed && (
                     <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700">Completed</p>
                   )}
-                  <p className="mt-1 text-xs font-medium text-[#1246C8] opacity-0 transition-opacity group-hover:opacity-100">
+                  <p className="mt-1 text-xs font-medium text-[#0B43D6] opacity-0 transition-opacity group-hover:opacity-100">
                     Click for details →
                   </p>
                 </div>

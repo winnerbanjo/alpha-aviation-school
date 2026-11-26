@@ -53,14 +53,14 @@ export function SiteHeader() {
             "transition-all duration-500 ease-out-expo",
             solid
               ? "border-b border-[#DCE2EB]/80 bg-white/85 shadow-[0_8px_30px_-12px_rgba(16,38,75,0.18)] backdrop-blur-xl"
-              : "border-b border-white/10 bg-gradient-to-b from-[#07152E]/60 to-transparent"
+              : "border-b border-white/10 bg-gradient-to-b from-[#051E6E]/60 to-transparent"
           )}
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className={cn("flex items-center justify-between gap-6 transition-all duration-500", solid ? "h-[68px]" : "h-20")}>
               <Link
                 to="/"
-                className="relative flex shrink-0 items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8]"
+                className="relative flex shrink-0 items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6]"
                 aria-label="Alpha Step Links Aviation School home"
               >
                 <span className="relative block w-[212px] sm:w-[248px]">
@@ -87,10 +87,10 @@ export function SiteHeader() {
                             "relative block whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors duration-300 xl:px-4",
                             solid
                               ? isActive
-                                ? "bg-white text-[#1246C8] shadow-subtle"
-                                : "text-[#172B49] hover:text-[#1246C8]"
+                                ? "bg-white text-[#0B43D6] shadow-subtle"
+                                : "text-[#172B49] hover:text-[#0B43D6]"
                               : isActive
-                                ? "bg-white text-[#10264B]"
+                                ? "bg-white text-[#0B2580]"
                                 : "text-white/85 hover:bg-white/10 hover:text-white"
                           )}
                         >
@@ -109,7 +109,7 @@ export function SiteHeader() {
                     onClick={logout}
                     className={cn(
                       "hidden rounded-full px-4 py-2 text-[13px] font-medium transition-colors md:inline-flex",
-                      solid ? "text-[#172B49] hover:text-[#1246C8]" : "text-white/85 hover:bg-white/10 hover:text-white"
+                      solid ? "text-[#172B49] hover:text-[#0B43D6]" : "text-white/85 hover:bg-white/10 hover:text-white"
                     )}
                   >
                     Log out
@@ -119,7 +119,7 @@ export function SiteHeader() {
                     to="/login"
                     className={cn(
                       "hidden rounded-full px-4 py-2 text-[13px] font-medium transition-colors md:inline-flex",
-                      solid ? "text-[#172B49] hover:text-[#1246C8]" : "text-white/85 hover:bg-white/10 hover:text-white"
+                      solid ? "text-[#172B49] hover:text-[#0B43D6]" : "text-white/85 hover:bg-white/10 hover:text-white"
                     )}
                   >
                     Log in
@@ -142,7 +142,7 @@ export function SiteHeader() {
                   aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                   className={cn(
                     "relative flex h-11 w-11 items-center justify-center rounded-full transition-colors xl:hidden",
-                    solid ? "bg-[#10264B] text-white" : "border border-white/25 bg-white/10 text-white backdrop-blur-md"
+                    solid ? "bg-[#0B2580] text-white" : "border border-white/25 bg-white/10 text-white backdrop-blur-md"
                   )}
                 >
                   <span aria-hidden="true" className="relative block h-3 w-5">

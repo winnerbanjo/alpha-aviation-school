@@ -59,9 +59,9 @@ export function AgentOverview() {
 
   return (
     <div className="space-y-8 pb-12">
-      <section className="relative overflow-hidden rounded-stage bg-[#07152E] p-6 text-white shadow-float sm:p-8 lg:p-10">
+      <section className="relative overflow-hidden rounded-stage bg-[#051E6E] p-6 text-white shadow-float sm:p-8 lg:p-10">
         <div aria-hidden="true" className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+        <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="eyebrow text-[#8EAEFF]">Agent portal</span>
@@ -78,7 +78,7 @@ export function AgentOverview() {
           </div>
           <button
             onClick={() => navigate("/agent/dashboard/students")}
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#1246C8] px-5 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:bg-[#0F3BAA] hover:shadow-glow-lg md:self-auto"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#0B43D6] px-5 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:bg-[#0936B8] hover:shadow-glow-lg md:self-auto"
           >
             Register Student
             <ArrowRight className="h-4 w-4" />
@@ -91,11 +91,11 @@ export function AgentOverview() {
           const Icon = card.icon;
           return (
             <div key={card.label} className="rounded-panel border border-[#DCE2EB] bg-white p-5 shadow-subtle sm:p-6">
-              <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <Icon className="h-5 w-5" />
               </div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">{card.label}</p>
-              <p className="mt-2 break-words text-2xl font-bold tracking-tightest text-[#10264B] tabular-nums sm:text-3xl">
+              <p className="mt-2 break-words text-2xl font-bold tracking-tightest text-[#0B2580] tabular-nums sm:text-3xl">
                 {loading ? (
                   <span className="inline-block h-8 w-16 animate-pulse rounded-lg bg-[#EEF2F8]" />
                 ) : card.isCurrency ? formatNaira(card.value as number) : card.value}
@@ -108,33 +108,33 @@ export function AgentOverview() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div
           onClick={() => navigate("/agent/dashboard/students")}
-          className="group cursor-pointer rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1246C8]/30 hover:shadow-elevated"
+          className="group cursor-pointer rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0B43D6]/30 hover:shadow-elevated"
         >
           <div className="mb-5 flex items-center justify-between">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <Users className="h-5 w-5" />
             </div>
-            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#10264B]/10 text-[#10264B] transition-all duration-300 group-hover:border-[#1246C8] group-hover:bg-[#1246C8] group-hover:text-white">
+            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0B2580]/10 text-[#0B2580] transition-all duration-300 group-hover:border-[#0B43D6] group-hover:bg-[#0B43D6] group-hover:text-white">
               <ArrowRight className="h-4 w-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
             </span>
           </div>
-          <h3 className="text-lg font-bold tracking-tighter text-[#10264B]">Manage students</h3>
+          <h3 className="text-lg font-bold tracking-tighter text-[#0B2580]">Manage students</h3>
           <p className="mt-1.5 text-sm text-[#53647C]">View, manage and pay for your enrolled students</p>
         </div>
 
         <div
           onClick={() => navigate("/agent/dashboard/payments")}
-          className="group cursor-pointer rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1246C8]/30 hover:shadow-elevated"
+          className="group cursor-pointer rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0B43D6]/30 hover:shadow-elevated"
         >
           <div className="mb-5 flex items-center justify-between">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <CreditCard className="h-5 w-5" />
             </div>
-            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#10264B]/10 text-[#10264B] transition-all duration-300 group-hover:border-[#1246C8] group-hover:bg-[#1246C8] group-hover:text-white">
+            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0B2580]/10 text-[#0B2580] transition-all duration-300 group-hover:border-[#0B43D6] group-hover:bg-[#0B43D6] group-hover:text-white">
               <ArrowRight className="h-4 w-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
             </span>
           </div>
-          <h3 className="text-lg font-bold tracking-tighter text-[#10264B]">Payment history</h3>
+          <h3 className="text-lg font-bold tracking-tighter text-[#0B2580]">Payment history</h3>
           <p className="mt-1.5 text-sm text-[#53647C]">Track all payments made on behalf of your students</p>
         </div>
       </div>
@@ -154,7 +154,7 @@ export function AgentOverview() {
             <p className="text-2xl font-bold tracking-tighter text-amber-900 tabular-nums">{formatNaira(stats.totalPending)}</p>
             <button
               onClick={() => navigate("/agent/dashboard/students")}
-              className="rounded-full bg-[#1246C8] px-4 py-2 text-xs font-semibold text-white shadow-glow transition-all hover:bg-[#0F3BAA] hover:shadow-glow-lg"
+              className="rounded-full bg-[#0B43D6] px-4 py-2 text-xs font-semibold text-white shadow-glow transition-all hover:bg-[#0936B8] hover:shadow-glow-lg"
             >
               Pay Now
             </button>

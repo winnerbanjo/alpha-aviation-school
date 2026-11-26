@@ -175,7 +175,7 @@ export function PaymentSteps({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[9999] bg-[#07152E]/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[9999] bg-[#051E6E]/60 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
@@ -186,7 +186,7 @@ export function PaymentSteps({
           >
             <button
               onClick={closeModal}
-              className="absolute top-5 right-5 z-20 flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B]"
+              className="absolute top-5 right-5 z-20 flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -198,7 +198,7 @@ export function PaymentSteps({
                     paymentStep === "manual" ? "selection" : "prompt",
                   )
                 }
-                className="absolute top-5 left-5 z-20 flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B]"
+                className="absolute top-5 left-5 z-20 flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]"
               >
                 <ChevronRight className="w-5 h-5 rotate-180" />
               </button>
@@ -207,23 +207,23 @@ export function PaymentSteps({
             {/* Numbered waypoints for the payment flow */}
             <div aria-hidden className="absolute left-1/2 top-6 z-10 flex -translate-x-1/2 items-center gap-1.5">
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${paymentStep === "prompt" ? "bg-[#1246C8] text-white shadow-glow" : "bg-[#10264B] text-white"}`}
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${paymentStep === "prompt" ? "bg-[#0B43D6] text-white shadow-glow" : "bg-[#0B2580] text-white"}`}
               >
                 01
               </span>
               <span
-                className={`w-6 border-t-2 ${paymentStep !== "prompt" ? "border-solid border-[#1246C8]" : "border-dashed border-[#DCE2EB]"}`}
+                className={`w-6 border-t-2 ${paymentStep !== "prompt" ? "border-solid border-[#0B43D6]" : "border-dashed border-[#DCE2EB]"}`}
               />
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${paymentStep === "selection" ? "bg-[#1246C8] text-white shadow-glow" : paymentStep === "manual" ? "bg-[#10264B] text-white" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB]"}`}
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${paymentStep === "selection" ? "bg-[#0B43D6] text-white shadow-glow" : paymentStep === "manual" ? "bg-[#0B2580] text-white" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB]"}`}
               >
                 02
               </span>
               <span
-                className={`w-6 border-t-2 ${paymentStep === "manual" ? "border-solid border-[#1246C8]" : "border-dashed border-[#DCE2EB]"}`}
+                className={`w-6 border-t-2 ${paymentStep === "manual" ? "border-solid border-[#0B43D6]" : "border-dashed border-[#DCE2EB]"}`}
               />
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${paymentStep === "manual" ? "bg-[#1246C8] text-white shadow-glow" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB]"}`}
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${paymentStep === "manual" ? "bg-[#0B43D6] text-white shadow-glow" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB]"}`}
               >
                 03
               </span>
@@ -240,7 +240,7 @@ export function PaymentSteps({
                     <CheckCircle2 className="w-10 h-10 text-emerald-600" />
                   </div>
                   <div className="space-y-2">
-                    <h2 className="text-2xl font-bold tracking-tighter text-[#10264B]">
+                    <h2 className="text-2xl font-bold tracking-tighter text-[#0B2580]">
                       {method === "paystack"
                         ? "Payment Successful!"
                         : "Receipt Uploaded Successfully!"}
@@ -263,8 +263,8 @@ export function PaymentSteps({
                   animate={{ opacity: 1 }}
                   className="space-y-6 w-full py-12 flex flex-col items-center"
                 >
-                  <div className="mb-4 h-16 w-16 animate-spin rounded-full border-4 border-[#DCE2EB] border-t-[#1246C8]" />
-                  <h2 className="text-2xl font-bold tracking-tighter text-[#10264B]">
+                  <div className="mb-4 h-16 w-16 animate-spin rounded-full border-4 border-[#DCE2EB] border-t-[#0B43D6]" />
+                  <h2 className="text-2xl font-bold tracking-tighter text-[#0B2580]">
                     Processing...
                   </h2>
                   <p className="text-[#53647C]">
@@ -282,14 +282,14 @@ export function PaymentSteps({
                     >
                       <div className="relative">
                         <div className="relative z-10 mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#DCE8FF]">
-                          <CreditCard className="w-11 h-11 text-[#1246C8]" />
+                          <CreditCard className="w-11 h-11 text-[#0B43D6]" />
                         </div>
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-24 bg-[#DCE8FF] rounded-full animate-ping opacity-30" />
                       </div>
 
                       <div className="space-y-2">
-                        <span className="eyebrow justify-center text-[#1246C8]">Tuition</span>
-                        <h2 className="text-2xl font-bold tracking-tighter text-[#10264B]">
+                        <span className="eyebrow justify-center text-[#0B43D6]">Tuition</span>
+                        <h2 className="text-2xl font-bold tracking-tighter text-[#0B2580]">
                           Pay your tuition fee now
                         </h2>
                         <p className="leading-relaxed text-[#53647C]">
@@ -300,7 +300,7 @@ export function PaymentSteps({
 
                       <button
                         onClick={() => setPaymentStep("selection")}
-                        className="w-full rounded-full bg-[#1246C8] py-4 font-semibold text-white shadow-glow transition-all hover:bg-[#0F3BAA] hover:shadow-glow-lg active:scale-[0.98]"
+                        className="w-full rounded-full bg-[#0B43D6] py-4 font-semibold text-white shadow-glow transition-all hover:bg-[#0936B8] hover:shadow-glow-lg active:scale-[0.98]"
                       >
                         Pay Now
                       </button>
@@ -314,7 +314,7 @@ export function PaymentSteps({
                       className="space-y-6 w-full"
                     >
                       <div className="text-left mb-6">
-                        <h2 className="text-xl font-bold tracking-tighter text-[#10264B]">
+                        <h2 className="text-xl font-bold tracking-tighter text-[#0B2580]">
                           Select Payment Method
                         </h2>
                         <p className="mt-1 text-sm text-[#53647C]">
@@ -325,20 +325,20 @@ export function PaymentSteps({
                       <div className="grid gap-3">
                         <button
                           onClick={() => setPaymentStep("manual")}
-                          className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#1246C8] hover:shadow-elevated"
+                          className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#0B43D6] hover:shadow-elevated"
                         >
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5F7FB] transition-colors group-hover:bg-[#DCE8FF]">
-                            <Landmark className="w-5 h-5 text-[#53647C] group-hover:text-[#1246C8]" />
+                            <Landmark className="w-5 h-5 text-[#53647C] group-hover:text-[#0B43D6]" />
                           </div>
                           <div>
-                            <p className="font-semibold text-[#10264B]">
+                            <p className="font-semibold text-[#0B2580]">
                               Bank Transfer
                             </p>
                             <p className="text-xs text-[#53647C]">
                               Upload your receipt after transfer
                             </p>
                           </div>
-                          <ChevronRight className="w-5 h-5 text-[#8C9AB0] ml-auto transition-transform group-hover:translate-x-0.5 group-hover:text-[#1246C8]" />
+                          <ChevronRight className="w-5 h-5 text-[#8C9AB0] ml-auto transition-transform group-hover:translate-x-0.5 group-hover:text-[#0B43D6]" />
                         </button>
 
                         <button
@@ -346,13 +346,13 @@ export function PaymentSteps({
                             initializePayment({ onSuccess });
                           }}
                           disabled={uploading}
-                          className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#1246C8] hover:shadow-elevated disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#0B43D6] hover:shadow-elevated disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5F7FB] transition-colors group-hover:bg-[#DCE8FF]">
-                            <CreditCard className="w-5 h-5 text-[#53647C] group-hover:text-[#1246C8]" />
+                            <CreditCard className="w-5 h-5 text-[#53647C] group-hover:text-[#0B43D6]" />
                           </div>
                           <div>
-                            <p className="font-semibold text-[#10264B]">
+                            <p className="font-semibold text-[#0B2580]">
                               Pay with Paystack
                             </p>
                             <p className="text-xs text-[#53647C]">
@@ -361,7 +361,7 @@ export function PaymentSteps({
                                 : "Fast and secure online payment"}
                             </p>
                           </div>
-                          <ChevronRight className="w-5 h-5 text-[#8C9AB0] ml-auto transition-transform group-hover:translate-x-0.5 group-hover:text-[#1246C8]" />
+                          <ChevronRight className="w-5 h-5 text-[#8C9AB0] ml-auto transition-transform group-hover:translate-x-0.5 group-hover:text-[#0B43D6]" />
                         </button>
                       </div>
                     </motion.div>
@@ -374,7 +374,7 @@ export function PaymentSteps({
                       className="space-y-6 w-full text-left"
                     >
                       <div>
-                        <h2 className="text-xl font-bold tracking-tighter text-[#10264B]">
+                        <h2 className="text-xl font-bold tracking-tighter text-[#0B2580]">
                           Bank Details
                         </h2>
                         <p className="mt-1 text-sm text-[#53647C]">
@@ -415,7 +415,7 @@ export function PaymentSteps({
                                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
                                     {item.label}
                                   </p>
-                                  <p className="mt-0.5 truncate text-sm font-semibold text-[#10264B]">
+                                  <p className="mt-0.5 truncate text-sm font-semibold text-[#0B2580]">
                                     {item.value}
                                   </p>
                                 </div>
@@ -444,7 +444,7 @@ export function PaymentSteps({
                             {selectedFile.startsWith("data:application/pdf") ? (
                               <div className="w-full h-full flex flex-col items-center justify-center gap-3">
                                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-subtle ring-1 ring-[#DCE2EB]">
-                                  <FileText className="w-7 h-7 text-[#1246C8]" />
+                                  <FileText className="w-7 h-7 text-[#0B43D6]" />
                                 </div>
                                 <span className="text-sm font-medium text-[#53647C]">
                                   PDF Document Selected
@@ -482,7 +482,7 @@ export function PaymentSteps({
                                 onChange={handleFileSelect}
                                 disabled={uploading}
                               />
-                              <div className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#10264B] py-4 font-semibold text-white transition-colors hover:bg-[#07152E]">
+                              <div className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0B2580] py-4 font-semibold text-white transition-colors hover:bg-[#051E6E]">
                                 <Upload className="w-5 h-5" />
                                 {uploading ? "Uploading..." : "Upload Receipt"}
                               </div>
@@ -492,7 +492,7 @@ export function PaymentSteps({
                           <button
                             onClick={confirmAndUpload}
                             disabled={uploading}
-                            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1246C8] py-4 font-semibold text-white shadow-glow transition-all hover:bg-[#0F3BAA] hover:shadow-glow-lg disabled:opacity-50"
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0B43D6] py-4 font-semibold text-white shadow-glow transition-all hover:bg-[#0936B8] hover:shadow-glow-lg disabled:opacity-50"
                           >
                             {uploading ? (
                               <>

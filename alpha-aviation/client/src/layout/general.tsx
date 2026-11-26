@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
 const OutletLoader = () => (
-  <div className="flex h-full min-h-[60vh] w-full items-center justify-center bg-[#07152E]">
+  <div className="flex h-full min-h-[60vh] w-full items-center justify-center bg-[#051E6E]">
     <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#5B86FF] border-t-transparent" />
   </div>
 );

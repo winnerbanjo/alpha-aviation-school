@@ -240,14 +240,14 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
       onClose={close}
       busy={step === "issuing" || !!pdfProgress}
       size="xl"
-      icon={<div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]"><FileStack className="h-5 w-5" /></div>}
+      icon={<div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]"><FileStack className="h-5 w-5" /></div>}
       title="Bulk issue certificates"
       description={
         <ol className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold">
           {["Upload list", "Review", "Results"].map((label, i) => (
             <li key={label} className="flex items-center gap-2">
-              <span className={cn("flex h-5 w-5 items-center justify-center rounded-full text-[10px]", i <= stepIndex ? "bg-[#1246C8] text-white" : "bg-[#EEF2F8] text-[#8C9AB0]")}>{i + 1}</span>
-              <span className={i <= stepIndex ? "text-[#10264B]" : "text-[#8C9AB0]"}>{label}</span>
+              <span className={cn("flex h-5 w-5 items-center justify-center rounded-full text-[10px]", i <= stepIndex ? "bg-[#0B43D6] text-white" : "bg-[#EEF2F8] text-[#8C9AB0]")}>{i + 1}</span>
+              <span className={i <= stepIndex ? "text-[#0B2580]" : "text-[#8C9AB0]"}>{label}</span>
               {i < 2 && <span className="mx-1 h-px w-6 bg-[#DCE2EB]" />}
             </li>
           ))}
@@ -295,13 +295,13 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && fileInput.current?.click()}
               className={cn(
                 "flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center transition-colors",
-                dragging ? "border-[#1246C8] bg-[#DCE8FF]/40" : "border-[#DCE2EB] bg-[#F5F7FB]/60 hover:border-[#1246C8]/50 hover:bg-[#DCE8FF]/20",
+                dragging ? "border-[#0B43D6] bg-[#DCE8FF]/40" : "border-[#DCE2EB] bg-[#F5F7FB]/60 hover:border-[#0B43D6]/50 hover:bg-[#DCE8FF]/20",
               )}
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 {fileName && rows.length ? <FileSpreadsheet className="h-6 w-6" /> : <Upload className="h-6 w-6" />}
               </span>
-              <p className="mt-4 text-sm font-semibold text-[#10264B]">{fileName ?? "Drop a CSV here or click to choose"}</p>
+              <p className="mt-4 text-sm font-semibold text-[#0B2580]">{fileName ?? "Drop a CSV here or click to choose"}</p>
               <p className="mt-1 text-xs text-[#53647C]">
                 {rows.length ? `${rows.length} recipient${rows.length === 1 ? "" : "s"} found` : `Up to ${CERTIFICATE_LIMITS.bulkMax} rows · Excel/Sheets → Download as CSV`}
               </p>
@@ -327,25 +327,25 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
             )}
             <div className="rounded-2xl border border-[#DCE2EB] p-4">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-[#10264B]">Columns</p>
-                <button type="button" onClick={() => saveText(CSV_TEMPLATE, "asl-certificates-template.csv")} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1246C8] hover:underline">
+                <p className="text-sm font-semibold text-[#0B2580]">Columns</p>
+                <button type="button" onClick={() => saveText(CSV_TEMPLATE, "asl-certificates-template.csv")} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B43D6] hover:underline">
                   <Download className="h-3.5 w-3.5" /> Template
                 </button>
               </div>
               <ul className="mt-2 grid gap-1 text-[13px] text-[#53647C] sm:grid-cols-2">
-                <li><code className="text-[#10264B]">full_name</code> — required</li>
-                <li><code className="text-[#10264B]">email</code> — links students &amp; sends</li>
-                <li><code className="text-[#10264B]">programmes</code> — separate with ;</li>
-                <li><code className="text-[#10264B]">completion_date</code> — 2026-08-28 or 28/08/2026</li>
-                <li><code className="text-[#10264B]">mode</code> — online, in-person, hybrid</li>
-                <li><code className="text-[#10264B]">type</code> — completion, achievement…</li>
+                <li><code className="text-[#0B2580]">full_name</code> — required</li>
+                <li><code className="text-[#0B2580]">email</code> — links students &amp; sends</li>
+                <li><code className="text-[#0B2580]">programmes</code> — separate with ;</li>
+                <li><code className="text-[#0B2580]">completion_date</code> — 2026-08-28 or 28/08/2026</li>
+                <li><code className="text-[#0B2580]">mode</code> — online, in-person, hybrid</li>
+                <li><code className="text-[#0B2580]">type</code> — completion, achievement…</li>
               </ul>
             </div>
           </div>
 
           <div className="space-y-4 rounded-2xl bg-[#F5F7FB] p-4 ring-1 ring-[#DCE2EB]">
             <div>
-              <p className="text-sm font-semibold text-[#10264B]">Defaults for blank cells</p>
+              <p className="text-sm font-semibold text-[#0B2580]">Defaults for blank cells</p>
               <p className="mt-0.5 text-xs text-[#53647C]">Applied to every row that leaves a column empty.</p>
             </div>
             <div>
@@ -404,7 +404,7 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
                     <tr key={r.line} className={cn("border-t border-[#DCE2EB]/70 align-top", bad && "bg-red-50/40", dup && "bg-amber-50/40")}>
                       <td className="px-4 py-3 tabular-nums text-[#8C9AB0]">{r.line}</td>
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#10264B]">{r.resolved.fullName || <span className="italic text-[#8C9AB0]">missing</span>}</p>
+                        <p className="font-semibold text-[#0B2580]">{r.resolved.fullName || <span className="italic text-[#8C9AB0]">missing</span>}</p>
                         {r.resolved.email && <p className="text-xs text-[#53647C]">{r.resolved.email}</p>}
                       </td>
                       <td className="px-4 py-3 text-[13px] text-[#172B49]">
@@ -430,12 +430,12 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
 
           <div className="grid gap-3 rounded-2xl bg-[#F5F7FB] p-4 ring-1 ring-[#DCE2EB] sm:grid-cols-2">
             <label className="flex cursor-pointer items-start gap-3 text-sm">
-              <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1246C8]" />
-              <span><span className="font-semibold text-[#10264B]">Email recipients</span><span className="block text-xs text-[#53647C]">Rows with an email get their link after issuing.</span></span>
+              <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#0B43D6]" />
+              <span><span className="font-semibold text-[#0B2580]">Email recipients</span><span className="block text-xs text-[#53647C]">Rows with an email get their link after issuing.</span></span>
             </label>
             <label className="flex cursor-pointer items-start gap-3 text-sm">
-              <input type="checkbox" checked={markGraduated} onChange={(e) => setMarkGraduated(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1246C8]" />
-              <span><span className="font-semibold text-[#10264B]">Mark matched students as graduated</span><span className="block text-xs text-[#53647C]">Students are matched by email.</span></span>
+              <input type="checkbox" checked={markGraduated} onChange={(e) => setMarkGraduated(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#0B43D6]" />
+              <span><span className="font-semibold text-[#0B2580]">Mark matched students as graduated</span><span className="block text-xs text-[#53647C]">Students are matched by email.</span></span>
             </label>
           </div>
           <p className="text-xs text-[#8C9AB0]">Recipients who already hold an active certificate for the same programme are skipped automatically.</p>
@@ -454,12 +454,12 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
             ].map((s) => (
               <div key={s.label} className="bg-white p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#53647C]">{s.label}</p>
-                <p className={cn("mt-1 text-2xl font-bold tabular-nums", s.value ? s.tone : "text-[#10264B]")}>{s.value}</p>
+                <p className={cn("mt-1 text-2xl font-bold tabular-nums", s.value ? s.tone : "text-[#0B2580]")}>{s.value}</p>
               </div>
             ))}
           </div>
           <p className="text-xs text-[#53647C]">
-            Batch <span className="font-mono text-[#10264B]">{response.batchId}</span>
+            Batch <span className="font-mono text-[#0B2580]">{response.batchId}</span>
             {notify && " · emails are being sent in the background"}
           </p>
           <div className="max-h-[42vh] overflow-auto rounded-2xl border border-[#DCE2EB]">
@@ -474,7 +474,7 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
               <tbody>
                 {response.results.map((r) => (
                   <tr key={r.index} className="border-t border-[#DCE2EB]/70">
-                    <td className="px-4 py-3 font-semibold text-[#10264B]">{r.certificate?.recipient.fullName ?? ready[r.index]?.resolved.fullName}</td>
+                    <td className="px-4 py-3 font-semibold text-[#0B2580]">{r.certificate?.recipient.fullName ?? ready[r.index]?.resolved.fullName}</td>
                     <td className="px-4 py-3 text-[13px]">
                       {r.status === "issued" ? (
                         <span className="inline-flex items-center gap-1 text-emerald-700"><CheckCircle2 className="h-4 w-4" />Issued{r.replayed ? " (earlier attempt)" : ""}</span>
@@ -484,7 +484,7 @@ export function BulkIssueModal({ open, onClose, onIssued }: BulkIssueModalProps)
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[13px] text-[#10264B]">{r.certificate?.serial ?? "—"}</td>
+                    <td className="px-4 py-3 font-mono text-[13px] text-[#0B2580]">{r.certificate?.serial ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>

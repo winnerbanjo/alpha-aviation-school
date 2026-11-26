@@ -52,7 +52,7 @@ export function StudentTopNav({ mobileMenuOpen, setMobileMenuOpen }: StudentTopN
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DCE2EB] bg-white text-[#10264B] transition-colors hover:bg-[#F5F7FB]"
+            className="lg:hidden flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DCE2EB] bg-white text-[#0B2580] transition-colors hover:bg-[#F5F7FB]"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? (
@@ -66,7 +66,7 @@ export function StudentTopNav({ mobileMenuOpen, setMobileMenuOpen }: StudentTopN
 
           {/* Greetings and motivational message (desktop only) */}
           <div className="hidden min-w-0 lg:block">
-            <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#10264B]">
+            <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#0B2580]">
               {getGreeting()}, {displayName}!
             </h2>
             <p className="mt-0.5 truncate text-xs text-[#53647C]">
@@ -81,12 +81,12 @@ export function StudentTopNav({ mobileMenuOpen, setMobileMenuOpen }: StudentTopN
           <button
             type="button"
             onClick={() => navigate("/dashboard/notifications")}
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B]"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]"
             aria-label="Open notifications"
           >
             <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
-              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#1246C8] ring-2 ring-white" />
+              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#0B43D6] ring-2 ring-white" />
             )}
           </button>
         </div>

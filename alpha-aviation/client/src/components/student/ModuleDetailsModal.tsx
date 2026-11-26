@@ -95,7 +95,7 @@ export function ModuleDetailsModal({
               <span>Completed</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#1246C8]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#0B43D6]">
               <Clock className="w-3.5 h-3.5" />
               <span>In Progress</span>
             </span>
@@ -105,7 +105,7 @@ export function ModuleDetailsModal({
         {/* Description */}
         <div>
           <h4 className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
-            <BookOpen className="w-4 h-4 text-[#1246C8]" />
+            <BookOpen className="w-4 h-4 text-[#0B43D6]" />
             Description
           </h4>
           <p className="text-sm leading-relaxed text-[#172B49]">{details.description}</p>
@@ -114,17 +114,17 @@ export function ModuleDetailsModal({
         {/* Duration */}
         <div>
           <h4 className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
-            <Clock className="w-4 h-4 text-[#1246C8]" />
+            <Clock className="w-4 h-4 text-[#0B43D6]" />
             Duration
           </h4>
-          <p className="text-sm font-semibold text-[#10264B]">{details.duration}</p>
+          <p className="text-sm font-semibold text-[#0B2580]">{details.duration}</p>
         </div>
 
         {/* Topics */}
         {details.topics.length > 0 && (
           <div>
             <h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
-              <Award className="w-4 h-4 text-[#1246C8]" />
+              <Award className="w-4 h-4 text-[#0B43D6]" />
               Key Topics
             </h4>
             <div className="grid grid-cols-1 gap-2">
@@ -136,7 +136,7 @@ export function ModuleDetailsModal({
                   transition={{ delay: index * 0.1 }}
                   className="flex items-center gap-2.5 rounded-xl border border-[#DCE2EB]/70 bg-[#F5F7FB] px-3 py-2.5"
                 >
-                  <div className="w-1.5 h-1.5 bg-[#1246C8] rounded-full" />
+                  <div className="w-1.5 h-1.5 bg-[#0B43D6] rounded-full" />
                   <span className="text-sm text-[#172B49]">{topic}</span>
                 </motion.div>
               ))}

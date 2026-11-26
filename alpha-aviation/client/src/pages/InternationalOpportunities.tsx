@@ -93,12 +93,12 @@ export function InternationalOpportunities() {
                 <span aria-hidden="true" className="absolute -right-3 -top-6 text-[120px] font-bold leading-none tracking-tightest text-[#F5F7FB]">
                   {n.code}
                 </span>
-                <span className="relative text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1246C8]">{n.tag}</span>
-                <h3 className="relative mt-10 text-2xl font-bold tracking-tighter text-[#10264B]">{n.title}</h3>
+                <span className="relative text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0B43D6]">{n.tag}</span>
+                <h3 className="relative mt-10 text-2xl font-bold tracking-tighter text-[#0B2580]">{n.title}</h3>
                 <p className="relative mt-2 text-xs leading-relaxed text-[#53647C]">{n.address}</p>
                 <p className="relative mt-5 text-sm leading-relaxed text-[#53647C]">{n.body}</p>
                 <div className="relative mt-auto pt-6">
-                  <p className="border-t border-dashed border-[#DCE2EB] pt-5 text-sm font-semibold text-[#10264B]">{n.footer}</p>
+                  <p className="border-t border-dashed border-[#DCE2EB] pt-5 text-sm font-semibold text-[#0B2580]">{n.footer}</p>
                 </div>
               </article>
             ))}
@@ -107,7 +107,7 @@ export function InternationalOpportunities() {
       </section>
 
       {/* Standards */}
-      <section className="relative overflow-hidden bg-[#07152E] py-24 text-white sm:py-32">
+      <section className="relative overflow-hidden bg-[#051E6E] py-24 text-white sm:py-32">
         <div aria-hidden="true" className="absolute inset-0 bg-chart-grid opacity-60" />
         <Container className="relative">
           <div className="grid items-center gap-14 lg:grid-cols-12">
@@ -136,7 +136,7 @@ export function InternationalOpportunities() {
               <div data-reveal="scale" className="relative aspect-[4/3] overflow-hidden rounded-stage shadow-float">
                 <img src="/images/generated/global-network.webp" alt="Illustrated global flight network connecting continents" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
               </div>
-              <div data-reveal style={revealDelay(150)} className="mt-5 rounded-panel border border-[#5B86FF]/30 bg-[#1246C8]/15 p-6">
+              <div data-reveal style={revealDelay(150)} className="mt-5 rounded-panel border border-[#5B86FF]/30 bg-[#0B43D6]/15 p-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8EAEFF]">Ethical disclosure</p>
                 <p className="mt-3 text-sm leading-relaxed text-white/75">
                   Alpha Step Links Aviation School is an educational institution. We do not provide or guarantee visas, immigration status, work permits or foreign employment. Documentation modules teach verification procedures; visa decisions rest solely with the relevant diplomatic missions.

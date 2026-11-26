@@ -71,9 +71,9 @@ export class ErrorBoundary extends Component<Props, State> {
 
       return (
         <div className="flex min-h-screen items-center justify-center bg-[#F5F7FB] px-4 py-10">
-          <div className="relative w-full max-w-md overflow-hidden rounded-stage bg-[#07152E] text-white shadow-float">
+          <div className="relative w-full max-w-md overflow-hidden rounded-stage bg-[#051E6E] text-white shadow-float">
             <div aria-hidden="true" className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-            <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+            <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
             <div className="relative p-8 text-center sm:p-10">
               <BrandLogo tone="white" className="mx-auto -mt-2 mb-8 w-[188px]" />
               <div className="mb-5 flex justify-center">
@@ -92,7 +92,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <div className="space-y-3">
                 <Button
                   onClick={this.handleReset}
-                  className="w-full rounded-full bg-[#1246C8] text-white shadow-glow hover:bg-[#0F3BAA] hover:shadow-glow-lg"
+                  className="w-full rounded-full bg-[#0B43D6] text-white shadow-glow hover:bg-[#0936B8] hover:shadow-glow-lg"
                 >
                   <RefreshCw className="mr-2 h-4 w-4" />
                   {isChunkLoadError ? 'Reload Page' : 'Try Again'}

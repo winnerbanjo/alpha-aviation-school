@@ -60,11 +60,11 @@ function MetricTile({ label, value, helper, icon: Icon, children }: { label: str
   return (
     <div className="flex items-end justify-between gap-4 bg-white p-6">
       <div className="min-w-0">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
           <Icon className="h-[18px] w-[18px]" />
         </div>
         <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">{label}</p>
-        <p className="mt-1.5 text-3xl font-bold tabular-nums tracking-tightest text-[#10264B]">{value}</p>
+        <p className="mt-1.5 text-3xl font-bold tabular-nums tracking-tightest text-[#0B2580]">{value}</p>
         {helper && <p className="mt-1 truncate text-sm text-[#53647C]">{helper}</p>}
       </div>
       {children}
@@ -197,7 +197,7 @@ export function AdminCertificates() {
             </Button>
             <Link
               to="/admin/dashboard/certificates/new"
-              className="inline-flex h-9 items-center rounded-full bg-[#1246C8] px-4 text-[13px] font-semibold text-white shadow-glow transition-all hover:bg-[#0F3BAA] hover:shadow-glow-lg"
+              className="inline-flex h-9 items-center rounded-full bg-[#0B43D6] px-4 text-[13px] font-semibold text-white shadow-glow transition-all hover:bg-[#0936B8] hover:shadow-glow-lg"
             >
               <Plus className="mr-1.5 h-4 w-4" /> Issue certificate
             </Link>
@@ -226,7 +226,7 @@ export function AdminCertificates() {
               aria-label="Search certificates"
             />
             {searchInput && (
-              <button type="button" onClick={() => setSearchInput("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8C9AB0] hover:text-[#10264B]">
+              <button type="button" onClick={() => setSearchInput("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8C9AB0] hover:text-[#0B2580]">
                 <X className="h-4 w-4" />
               </button>
             )}
@@ -245,20 +245,20 @@ export function AdminCertificates() {
                     onClick={() => update({ status: tab.value })}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors",
-                      selected ? "bg-white text-[#10264B] shadow-subtle" : "text-[#53647C] hover:text-[#10264B]",
+                      selected ? "bg-white text-[#0B2580] shadow-subtle" : "text-[#53647C] hover:text-[#0B2580]",
                     )}
                   >
                     {tab.label}
-                    {count !== null && <span className={cn("tabular-nums", selected ? "text-[#1246C8]" : "text-[#8C9AB0]")}>{count}</span>}
+                    {count !== null && <span className={cn("tabular-nums", selected ? "text-[#0B43D6]" : "text-[#8C9AB0]")}>{count}</span>}
                   </button>
                 );
               })}
             </div>
-            <select value={type} onChange={(e) => update({ type: e.target.value })} aria-label="Certificate type" className="h-9 cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3 text-[12px] font-semibold text-[#10264B] outline-none focus:border-[#1246C8]">
+            <select value={type} onChange={(e) => update({ type: e.target.value })} aria-label="Certificate type" className="h-9 cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3 text-[12px] font-semibold text-[#0B2580] outline-none focus:border-[#0B43D6]">
               <option value="all">All types</option>
               {CERTIFICATE_TYPES.map((t) => <option key={t} value={t}>{TYPE_COPY[t].subtitle.replace("of ", "")}</option>)}
             </select>
-            <select value={sort} onChange={(e) => update({ sort: e.target.value === "newest" ? null : e.target.value })} aria-label="Sort" className="h-9 cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3 text-[12px] font-semibold text-[#10264B] outline-none focus:border-[#1246C8]">
+            <select value={sort} onChange={(e) => update({ sort: e.target.value === "newest" ? null : e.target.value })} aria-label="Sort" className="h-9 cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3 text-[12px] font-semibold text-[#0B2580] outline-none focus:border-[#0B43D6]">
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
               <option value="name">Name A–Z</option>
@@ -309,15 +309,15 @@ export function AdminCertificates() {
                 >
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#10264B] to-[#1246C8] text-[11px] font-bold text-white">{initialsOf(cert.recipient.fullName)}</span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0B2580] to-[#0B43D6] text-[11px] font-bold text-white">{initialsOf(cert.recipient.fullName)}</span>
                       <div className="min-w-0">
-                        <p className="max-w-[200px] truncate text-sm font-semibold text-[#10264B]" title={cert.recipient.fullName}>{cert.recipient.fullName}</p>
+                        <p className="max-w-[200px] truncate text-sm font-semibold text-[#0B2580]" title={cert.recipient.fullName}>{cert.recipient.fullName}</p>
                         <p className="max-w-[200px] truncate text-xs text-[#53647C]">{cert.recipient.email ?? (cert.recipient.studentIdNumber || "No email")}</p>
                       </div>
                     </div>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5">
-                    <p className="font-mono text-[13px] text-[#10264B]">{cert.serial}</p>
+                    <p className="font-mono text-[13px] text-[#0B2580]">{cert.serial}</p>
                     <p className="text-[11px] text-[#8C9AB0]" title={cert.issuedBy?.name ? `Issued by ${cert.issuedBy.name}` : undefined}>Issued {formatShortDate(cert.issueDate)}</p>
                   </td>
                   <td className="px-4 py-3.5">
@@ -334,10 +334,10 @@ export function AdminCertificates() {
                   </td>
                   <td className="px-5 py-3.5" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-end gap-1 opacity-70 transition-opacity group-hover:opacity-100">
-                      <button type="button" onClick={() => copyLink(cert)} title="Copy verification link" aria-label={`Copy verification link for ${cert.serial}`} className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#1246C8]">
+                      <button type="button" onClick={() => copyLink(cert)} title="Copy verification link" aria-label={`Copy verification link for ${cert.serial}`} className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#0B43D6]">
                         {copiedId === cert.id ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
                       </button>
-                      <button type="button" onClick={() => downloadRow(cert)} disabled={!!rowBusy} title="Download PDF" aria-label={`Download ${cert.serial} as PDF`} className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#1246C8] disabled:opacity-40">
+                      <button type="button" onClick={() => downloadRow(cert)} disabled={!!rowBusy} title="Download PDF" aria-label={`Download ${cert.serial} as PDF`} className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#0B43D6] disabled:opacity-40">
                         {rowBusy === cert.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                       </button>
                       <ChevronRight className="h-4 w-4 text-[#C3CCDA]" aria-hidden />
@@ -354,10 +354,10 @@ export function AdminCertificates() {
           {rows.map((cert) => (
             <li key={cert.id}>
               <button type="button" onClick={() => update({ open: cert.id }, false)} className="flex w-full items-start gap-3 px-4 py-4 text-left active:bg-[#F5F7FB]">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#10264B] to-[#1246C8] text-[11px] font-bold text-white">{initialsOf(cert.recipient.fullName)}</span>
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0B2580] to-[#0B43D6] text-[11px] font-bold text-white">{initialsOf(cert.recipient.fullName)}</span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-semibold text-[#10264B]">{cert.recipient.fullName}</span>
+                    <span className="truncate text-sm font-semibold text-[#0B2580]">{cert.recipient.fullName}</span>
                     <CertificateStatusBadge status={cert.status} className="shrink-0" />
                   </span>
                   <span className="mt-0.5 block font-mono text-[12px] text-[#53647C]">{cert.serial}</span>
@@ -371,12 +371,12 @@ export function AdminCertificates() {
 
         {!loading && rows.length === 0 && !error && (
           <div className="flex flex-col items-center px-6 py-16 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <Award className="h-6 w-6" />
             </div>
             {filtersActive ? (
               <>
-                <p className="mt-4 text-[15px] font-bold text-[#10264B]">No certificates match these filters</p>
+                <p className="mt-4 text-[15px] font-bold text-[#0B2580]">No certificates match these filters</p>
                 <p className="mt-1 text-sm text-[#53647C]">Try a different search, or clear the filters.</p>
                 <Button variant="outline" size="sm" className="mt-5" onClick={() => { setSearchInput(""); update({ q: null, status: null, type: null }); }}>
                   Clear filters
@@ -384,10 +384,10 @@ export function AdminCertificates() {
               </>
             ) : (
               <>
-                <p className="mt-4 text-[15px] font-bold text-[#10264B]">No certificates issued yet</p>
+                <p className="mt-4 text-[15px] font-bold text-[#0B2580]">No certificates issued yet</p>
                 <p className="mt-1 max-w-sm text-sm text-[#53647C]">Issue a single certificate in seconds, or upload a CSV to issue a whole cohort at once.</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  <Link to="/admin/dashboard/certificates/new" className="inline-flex h-10 items-center rounded-full bg-[#1246C8] px-5 text-sm font-semibold text-white shadow-glow hover:bg-[#0F3BAA]">
+                  <Link to="/admin/dashboard/certificates/new" className="inline-flex h-10 items-center rounded-full bg-[#0B43D6] px-5 text-sm font-semibold text-white shadow-glow hover:bg-[#0936B8]">
                     <Plus className="mr-1.5 h-4 w-4" /> Issue certificate
                   </Link>
                   <Button variant="outline" onClick={() => update({ bulk: "1" }, false)}><FileStack className="mr-2 h-4 w-4" />Bulk issue</Button>

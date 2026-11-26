@@ -154,8 +154,8 @@ export function StudentPayments() {
     <div className="space-y-8 pb-12">
       {/* Header section */}
       <div>
-        <span className="eyebrow text-[#1246C8]">Billing</span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+        <span className="eyebrow text-[#0B43D6]">Billing</span>
+        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           Payments & Bills
         </h1>
         <p className="mt-2 text-[#53647C]">
@@ -199,11 +199,11 @@ export function StudentPayments() {
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white bg-white/80 px-4 py-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Total Fees</p>
-                <p className="mt-1 text-lg font-bold tracking-tight tabular-nums text-[#10264B]">{formatNaira(user.totalCoursePrice || 0)}</p>
+                <p className="mt-1 text-lg font-bold tracking-tight tabular-nums text-[#0B2580]">{formatNaira(user.totalCoursePrice || 0)}</p>
               </div>
               <div className="rounded-2xl border border-white bg-white/80 px-4 py-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Amount Paid</p>
-                <p className={`mt-1 text-lg font-bold tracking-tight tabular-nums ${user.agentPaymentStatus === "Paid" ? "text-emerald-700" : "text-[#10264B]"}`}>
+                <p className={`mt-1 text-lg font-bold tracking-tight tabular-nums ${user.agentPaymentStatus === "Paid" ? "text-emerald-700" : "text-[#0B2580]"}`}>
                   {formatNaira(user.amountPaid || 0)}
                 </p>
               </div>
@@ -218,26 +218,26 @@ export function StudentPayments() {
             className="rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <h2 className="text-base font-bold tracking-tight text-[#10264B]">Your Enrollment Agent</h2>
+              <h2 className="text-base font-bold tracking-tight text-[#0B2580]">Your Enrollment Agent</h2>
             </div>
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-4 py-3 border-b border-[#DCE2EB]/70">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Agent Name</span>
-                <span className="text-sm font-semibold text-[#10264B]">{user.enrolledByAgent.agentName}</span>
+                <span className="text-sm font-semibold text-[#0B2580]">{user.enrolledByAgent.agentName}</span>
               </div>
               {user.enrolledByAgent.agencyName && (
                 <div className="flex items-center justify-between gap-4 py-3 border-b border-[#DCE2EB]/70">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Agency</span>
-                  <span className="text-sm font-semibold text-[#10264B]">{user.enrolledByAgent.agencyName}</span>
+                  <span className="text-sm font-semibold text-[#0B2580]">{user.enrolledByAgent.agencyName}</span>
                 </div>
               )}
               {user.enrolledByAgent.agentCode && (
                 <div className="flex items-center justify-between gap-4 py-3 border-b border-[#DCE2EB]/70">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Agent Code</span>
-                  <span className="font-mono text-xs font-semibold text-[#1246C8] bg-[#DCE8FF] rounded-full px-2.5 py-1">
+                  <span className="font-mono text-xs font-semibold text-[#0B43D6] bg-[#DCE8FF] rounded-full px-2.5 py-1">
                     {user.enrolledByAgent.agentCode}
                   </span>
                 </div>
@@ -245,7 +245,7 @@ export function StudentPayments() {
               {user.enrolledByAgent.agentEmail && (
                 <div className="flex items-center justify-between gap-4 py-3 border-b border-[#DCE2EB]/70">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Email</span>
-                  <a href={`mailto:${user.enrolledByAgent.agentEmail}`} className="truncate text-sm font-semibold text-[#1246C8] hover:text-[#0F3BAA]">
+                  <a href={`mailto:${user.enrolledByAgent.agentEmail}`} className="truncate text-sm font-semibold text-[#0B43D6] hover:text-[#0936B8]">
                     {user.enrolledByAgent.agentEmail}
                   </a>
                 </div>
@@ -253,7 +253,7 @@ export function StudentPayments() {
               {user.enrolledByAgent.agentPhone && (
                 <div className="flex items-center justify-between gap-4 py-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Phone</span>
-                  <a href={`tel:${user.enrolledByAgent.agentPhone}`} className="text-sm font-semibold text-[#10264B] hover:text-[#1246C8]">
+                  <a href={`tel:${user.enrolledByAgent.agentPhone}`} className="text-sm font-semibold text-[#0B2580] hover:text-[#0B43D6]">
                     {user.enrolledByAgent.agentPhone}
                   </a>
                 </div>
@@ -302,7 +302,7 @@ export function StudentPayments() {
         {/* Card 1: Total Paid */}
         <div className="relative overflow-hidden rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle">
           <div className="flex items-center justify-between">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <Wallet className="h-5 w-5" />
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-600/15">
@@ -313,7 +313,7 @@ export function StudentPayments() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">
               Total Paid
             </p>
-            <h3 className="mt-2 text-3xl font-bold tracking-tightest text-[#10264B] tabular-nums">
+            <h3 className="mt-2 text-3xl font-bold tracking-tightest text-[#0B2580] tabular-nums">
               {formatNaira(amountPaid)}
             </h3>
           </div>
@@ -322,7 +322,7 @@ export function StudentPayments() {
         {/* Card 2: Amount Due */}
         <div className="relative overflow-hidden rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle">
           <div className="flex items-center justify-between">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <Receipt className="h-5 w-5" />
             </div>
             {amountDue > 0 ? (
@@ -339,7 +339,7 @@ export function StudentPayments() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">
               Amount Due
             </p>
-            <h3 className="mt-2 text-3xl font-bold tracking-tightest text-[#10264B] tabular-nums">
+            <h3 className="mt-2 text-3xl font-bold tracking-tightest text-[#0B2580] tabular-nums">
               {formatNaira(amountDue)}
             </h3>
           </div>
@@ -352,7 +352,7 @@ export function StudentPayments() {
         <div className="flex flex-col justify-between overflow-hidden rounded-panel border border-[#DCE2EB] bg-white shadow-subtle">
           <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] p-6">
             <div>
-              <h3 className="text-lg font-bold tracking-tighter text-[#10264B]">
+              <h3 className="text-lg font-bold tracking-tighter text-[#0B2580]">
                 {isPending ? "Payment Gateway Instructions" : "Tuition Status Summary"}
               </h3>
               <p className="mt-1 text-[13px] text-[#53647C]">
@@ -371,7 +371,7 @@ export function StudentPayments() {
                   setPaymentMethod("selection");
                   setSelectedFile(null);
                 }}
-                className="shrink-0 text-[#1246C8]"
+                className="shrink-0 text-[#0B43D6]"
               >
                 Change Method
               </Button>
@@ -395,7 +395,7 @@ export function StudentPayments() {
                   )}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold tracking-tighter text-[#10264B]">
+                  <h3 className="text-lg font-bold tracking-tighter text-[#0B2580]">
                     {isPaid ? "Tuition Fully Cleared" : "Tuition Receipt Verifying"}
                   </h3>
                   <p className="mt-1 max-w-xs mx-auto text-[13px] leading-relaxed text-[#53647C]">
@@ -430,7 +430,7 @@ export function StudentPayments() {
                       <CheckCircle2 className="w-8 h-8 text-emerald-600" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold tracking-tighter text-[#10264B]">
+                      <h3 className="text-lg font-bold tracking-tighter text-[#0B2580]">
                         Payment Successful!
                       </h3>
                       <p className="mt-1 text-[13px] text-[#53647C]">
@@ -448,7 +448,7 @@ export function StudentPayments() {
                     exit={{ opacity: 0 }}
                     className="p-12 flex flex-col items-center text-center space-y-4"
                   >
-                    <div className="h-12 w-12 animate-spin rounded-full border-[3px] border-[#DCE2EB] border-t-[#1246C8]" />
+                    <div className="h-12 w-12 animate-spin rounded-full border-[3px] border-[#DCE2EB] border-t-[#0B43D6]" />
                     <p className="text-[13px] font-semibold text-[#53647C]">
                       Processing payment verification...
                     </p>
@@ -465,7 +465,7 @@ export function StudentPayments() {
                       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">
                         Total Balance Due
                       </p>
-                      <p className="mt-2 text-4xl font-bold tracking-tightest text-[#10264B] tabular-nums">
+                      <p className="mt-2 text-4xl font-bold tracking-tightest text-[#0B2580] tabular-nums">
                         {formatNaira(amountDue)}
                       </p>
                     </div>
@@ -473,38 +473,38 @@ export function StudentPayments() {
                     <div className="grid gap-3">
                       <button
                         onClick={() => initializePayment({ onSuccess: handlePaystackSuccess })}
-                        className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#1246C8] hover:shadow-elevated"
+                        className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#0B43D6] hover:shadow-elevated"
                       >
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5F7FB] transition-colors group-hover:bg-[#DCE8FF]">
-                          <CreditCard className="w-5 h-5 text-[#53647C] group-hover:text-[#1246C8]" />
+                          <CreditCard className="w-5 h-5 text-[#53647C] group-hover:text-[#0B43D6]" />
                         </div>
                         <div className="flex-1">
-                          <p className="text-sm font-semibold text-[#10264B]">
+                          <p className="text-sm font-semibold text-[#0B2580]">
                             Pay Online (Instant)
                           </p>
                           <p className="text-xs text-[#53647C]">
                             Instant verification and active courses via Paystack
                           </p>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-[#8C9AB0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1246C8]" />
+                        <ChevronRight className="w-5 h-5 text-[#8C9AB0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0B43D6]" />
                       </button>
 
                       <button
                         onClick={() => setPaymentMethod("manual")}
-                        className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#1246C8] hover:shadow-elevated"
+                        className="group flex items-center gap-4 rounded-2xl border border-[#DCE2EB] bg-white p-4 text-left transition-all hover:border-[#0B43D6] hover:shadow-elevated"
                       >
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5F7FB] transition-colors group-hover:bg-[#DCE8FF]">
-                          <Landmark className="w-5 h-5 text-[#53647C] group-hover:text-[#1246C8]" />
+                          <Landmark className="w-5 h-5 text-[#53647C] group-hover:text-[#0B43D6]" />
                         </div>
                         <div className="flex-1">
-                          <p className="text-sm font-semibold text-[#10264B]">
+                          <p className="text-sm font-semibold text-[#0B2580]">
                             Manual Bank Transfer
                           </p>
                           <p className="text-xs text-[#53647C]">
                             Make transfer and upload receipt for confirmation
                           </p>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-[#8C9AB0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1246C8]" />
+                        <ChevronRight className="w-5 h-5 text-[#8C9AB0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0B43D6]" />
                       </button>
                     </div>
                   </motion.div>
@@ -533,7 +533,7 @@ export function StudentPayments() {
                           >
                             <div className="min-w-0">
                               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">{item.label}</p>
-                              <p className="mt-0.5 truncate text-sm font-semibold text-[#10264B]">{item.value}</p>
+                              <p className="mt-0.5 truncate text-sm font-semibold text-[#0B2580]">{item.value}</p>
                             </div>
                             <Button
                               size="sm"
@@ -558,17 +558,17 @@ export function StudentPayments() {
                       </p>
 
                       {!selectedFile ? (
-                        <label className="group block cursor-pointer rounded-2xl border-2 border-dashed border-[#DCE2EB] p-8 text-center transition-all hover:border-[#1246C8] hover:bg-[#F5F7FB]">
+                        <label className="group block cursor-pointer rounded-2xl border-2 border-dashed border-[#DCE2EB] p-8 text-center transition-all hover:border-[#0B43D6] hover:bg-[#F5F7FB]">
                           <input
                             type="file"
                             accept="image/*,.pdf"
                             onChange={handleFileSelect}
                             className="hidden"
                           />
-                          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8] transition-transform group-hover:scale-105">
+                          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6] transition-transform group-hover:scale-105">
                             <Upload className="w-5 h-5" />
                           </div>
-                          <p className="text-sm font-semibold text-[#10264B]">
+                          <p className="text-sm font-semibold text-[#0B2580]">
                             Click to upload receipt
                           </p>
                           <p className="mt-1 text-xs text-[#8C9AB0]">
@@ -619,12 +619,12 @@ export function StudentPayments() {
             <div className="p-6">
               <div className="flex items-center justify-between gap-3 border-b border-[#DCE2EB] pb-5">
                 <div>
-                  <span className="eyebrow text-[#1246C8]">Fare summary</span>
-                  <h3 className="mt-2 text-lg font-bold tracking-tighter text-[#10264B]">
+                  <span className="eyebrow text-[#0B43D6]">Fare summary</span>
+                  <h3 className="mt-2 text-lg font-bold tracking-tighter text-[#0B2580]">
                     Billing Breakdown
                   </h3>
                 </div>
-                <span className="rounded-full bg-[#DCE8FF] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#1246C8]">
+                <span className="rounded-full bg-[#DCE8FF] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0B43D6]">
                   Boarding pass
                 </span>
               </div>
@@ -635,12 +635,12 @@ export function StudentPayments() {
                     className="flex items-center justify-between gap-4 rounded-2xl border border-[#DCE2EB]/70 bg-[#F5F7FB] p-3.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="h-2 w-2 shrink-0 rounded-full bg-[#1246C8]" />
+                      <div className="h-2 w-2 shrink-0 rounded-full bg-[#0B43D6]" />
                       <p className="text-sm font-semibold text-[#172B49]">
                         {course.title}
                       </p>
                     </div>
-                    <p className="shrink-0 text-sm font-semibold tabular-nums text-[#10264B]">
+                    <p className="shrink-0 text-sm font-semibold tabular-nums text-[#0B2580]">
                       {formatNaira(course.price)}
                     </p>
                   </div>
@@ -651,7 +651,7 @@ export function StudentPayments() {
             <div className="border-t-2 border-dashed border-[#DCE2EB] bg-[#F5F7FB] p-6">
               <div className="flex items-end justify-between gap-4">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Total Program Cost</p>
-                <p className="text-2xl font-bold tracking-tightest tabular-nums text-[#10264B]">
+                <p className="text-2xl font-bold tracking-tightest tabular-nums text-[#0B2580]">
                   {formatNaira(user?.totalCoursePrice || amountDue)}
                 </p>
               </div>

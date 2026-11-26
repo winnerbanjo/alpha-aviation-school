@@ -42,10 +42,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               transition={{ duration: 0.22, ease: "easeOut" }}
               className={`flex items-start gap-3 px-4 py-3.5 rounded-card shadow-elevated border pointer-events-auto min-w-[300px] max-w-sm ${
                 t.type === "success"
-                  ? "bg-white border-emerald-200 text-[#10264B]"
+                  ? "bg-white border-emerald-200 text-[#0B2580]"
                   : t.type === "error"
-                    ? "bg-white border-red-200 text-[#10264B]"
-                    : "bg-white border-[#DCE2EB] text-[#10264B]"
+                    ? "bg-white border-red-200 text-[#0B2580]"
+                    : "bg-white border-[#DCE2EB] text-[#0B2580]"
               }`}
             >
               <span className="mt-0.5 shrink-0">
@@ -56,7 +56,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   <XCircle className="w-5 h-5 text-red-500" />
                 )}
                 {t.type === "info" && (
-                  <AlertCircle className="w-5 h-5 text-[#1246C8]" />
+                  <AlertCircle className="w-5 h-5 text-[#0B43D6]" />
                 )}
               </span>
               <p className="text-sm font-medium leading-snug flex-1">

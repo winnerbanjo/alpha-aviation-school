@@ -30,7 +30,7 @@ const getNotificationStyles = (type: NotificationItem["type"]) => {
   if (type === "payment_rejected") {
     return "bg-red-50 text-red-600 ring-red-600/15";
   }
-  return "bg-[#DCE8FF] text-[#1246C8] ring-[#1246C8]/10";
+  return "bg-[#DCE8FF] text-[#0B43D6] ring-[#0B43D6]/10";
 };
 
 const formatDate = (value: string) =>
@@ -91,8 +91,8 @@ export function StudentNotifications({
       {/* Header section */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="eyebrow text-[#1246C8]">Updates</span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+          <span className="eyebrow text-[#0B43D6]">Updates</span>
+          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
             Notifications
           </h1>
           <p className="mt-2 text-[#53647C]">
@@ -116,8 +116,8 @@ export function StudentNotifications({
       {/* Inbox Card Container */}
       <div className="overflow-hidden rounded-panel border border-[#DCE2EB] bg-white shadow-subtle">
         <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] px-6 py-5">
-          <h3 className="text-base font-bold tracking-tight text-[#10264B]">Inbox</h3>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#1246C8] tabular-nums">
+          <h3 className="text-base font-bold tracking-tight text-[#0B2580]">Inbox</h3>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#0B43D6] tabular-nums">
             {unreadCount} unread
           </span>
         </div>
@@ -125,15 +125,15 @@ export function StudentNotifications({
         <div>
           {loading ? (
             <div className="p-12 text-center">
-              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-[#DCE2EB] border-t-[#1246C8]" />
+              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-[#DCE2EB] border-t-[#0B43D6]" />
               <p className="text-sm font-medium text-[#53647C]">Loading notifications...</p>
             </div>
           ) : notifications.length === 0 ? (
             <div className="p-12 text-center max-w-sm mx-auto">
-              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <Bell className="w-6 h-6" />
               </div>
-              <h3 className="mb-1 text-base font-bold tracking-tight text-[#10264B]">
+              <h3 className="mb-1 text-base font-bold tracking-tight text-[#0B2580]">
                 No Notifications Yet
               </h3>
               <p className="text-[13px] leading-relaxed text-[#53647C]">
@@ -171,11 +171,11 @@ export function StudentNotifications({
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                              <p className="text-sm font-semibold text-[#10264B]">
+                              <p className="text-sm font-semibold text-[#0B2580]">
                                 {notification.title}
                               </p>
                               {isUnread && (
-                                <span className="w-2 h-2 rounded-full bg-[#1246C8]" />
+                                <span className="w-2 h-2 rounded-full bg-[#0B43D6]" />
                               )}
                             </div>
                             <p className="mt-1.5 text-[13px] leading-relaxed text-[#53647C]">
@@ -194,7 +194,7 @@ export function StudentNotifications({
                         {isUnread && (
                           <button
                             type="button"
-                            className="mt-3 inline-flex items-center gap-1 rounded-full border border-[#10264B]/15 bg-white px-3 py-1 text-xs font-semibold text-[#10264B] transition-colors hover:border-[#1246C8] hover:text-[#1246C8]"
+                            className="mt-3 inline-flex items-center gap-1 rounded-full border border-[#0B2580]/15 bg-white px-3 py-1 text-xs font-semibold text-[#0B2580] transition-colors hover:border-[#0B43D6] hover:text-[#0B43D6]"
                             onClick={() => handleMarkRead(notification._id)}
                           >
                             <span>Mark as read</span>

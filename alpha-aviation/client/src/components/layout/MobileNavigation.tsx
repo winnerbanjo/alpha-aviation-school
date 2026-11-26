@@ -42,7 +42,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
       aria-label="Site navigation"
       aria-hidden={!isOpen}
       className={cn(
-        "fixed inset-0 z-40 overflow-y-auto bg-[#07152E] text-white transition-[clip-path,visibility] duration-700 ease-out-expo xl:hidden",
+        "fixed inset-0 z-40 overflow-y-auto bg-[#051E6E] text-white transition-[clip-path,visibility] duration-700 ease-out-expo xl:hidden",
         isOpen ? "visible [clip-path:circle(150%_at_calc(100%-2.5rem)_2.5rem)]" : "invisible [clip-path:circle(0%_at_calc(100%-2.5rem)_2.5rem)]"
       )}
     >
@@ -55,7 +55,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
             isOpen ? "scale-100" : "scale-110"
           )}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07152E] via-[#07152E]/85 to-[#07152E]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#051E6E] via-[#051E6E]/85 to-[#051E6E]" />
         <div className="absolute inset-0 bg-chart-grid opacity-60" />
       </div>
 

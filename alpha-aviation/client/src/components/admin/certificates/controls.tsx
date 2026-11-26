@@ -34,7 +34,7 @@ export function Segmented<T extends string>({ value, onChange, options, ariaLabe
             onClick={() => onChange(option.value)}
             className={cn(
               "truncate rounded-xl px-3 py-2 text-[13px] font-semibold transition-all disabled:cursor-not-allowed",
-              selected ? "bg-white text-[#10264B] shadow-subtle ring-1 ring-[#DCE2EB]" : "text-[#53647C] hover:text-[#10264B]",
+              selected ? "bg-white text-[#0B2580] shadow-subtle ring-1 ring-[#DCE2EB]" : "text-[#53647C] hover:text-[#0B2580]",
             )}
           >
             {option.label}
@@ -108,13 +108,13 @@ export function ProgrammePicker({ value, onChange, enrolled = [], invalid, compa
               <span
                 className={cn(
                   "flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-bold tabular-nums transition-colors",
-                  selected ? "bg-[#1246C8] text-white" : "border border-[#C3CCDA] bg-white text-transparent",
+                  selected ? "bg-[#0B43D6] text-white" : "border border-[#C3CCDA] bg-white text-transparent",
                 )}
                 aria-hidden
               >
                 {selected ? (value.length > 1 ? order + 1 : <Check className="h-3.5 w-3.5" />) : ""}
               </span>
-              <span className={cn("min-w-0 flex-1 text-sm", selected ? "font-semibold text-[#10264B]" : "text-[#172B49]")}>{title}</span>
+              <span className={cn("min-w-0 flex-1 text-sm", selected ? "font-semibold text-[#0B2580]" : "text-[#172B49]")}>{title}</span>
               {fromEnrolment && (
                 <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
                   Enrolled
@@ -128,7 +128,7 @@ export function ProgrammePicker({ value, onChange, enrolled = [], invalid, compa
       {extras.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {extras.map((title) => (
-            <span key={title} className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#10264B] py-1.5 pl-3 pr-1.5 text-[12px] font-semibold text-white">
+            <span key={title} className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#0B2580] py-1.5 pl-3 pr-1.5 text-[12px] font-semibold text-white">
               <span className="rounded-full bg-white/15 px-1.5 text-[10px] tabular-nums">{lower.indexOf(title.toLowerCase()) + 1}</span>
               <span className="truncate">{title}</span>
               <button
@@ -158,7 +158,7 @@ export function ProgrammePicker({ value, onChange, enrolled = [], invalid, compa
           type="button"
           onClick={addCustom}
           disabled={!custom.trim() || full}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#DCE2EB] bg-white px-3.5 text-[13px] font-semibold text-[#10264B] transition-colors hover:border-[#1246C8] hover:text-[#1246C8] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#DCE2EB] bg-white px-3.5 text-[13px] font-semibold text-[#0B2580] transition-colors hover:border-[#0B43D6] hover:text-[#0B43D6] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus className="h-4 w-4" /> Add
         </button>

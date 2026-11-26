@@ -105,8 +105,8 @@ export function ProfileDashboard() {
       className="p-6 lg:p-8 space-y-8"
     >
       <div>
-        <span className="eyebrow text-[#1246C8]">Account</span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+        <span className="eyebrow text-[#0B43D6]">Account</span>
+        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
           Profile Settings
         </h1>
         <p className="mt-2 text-[#53647C]">
@@ -116,7 +116,7 @@ export function ProfileDashboard() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <User className="w-5 h-5" />
             </div>
             <div>
@@ -184,7 +184,7 @@ export function ProfileDashboard() {
           {/* Phone */}
           <div>
             <label className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
-              <Phone className="w-4 h-4 text-[#1246C8]" />
+              <Phone className="w-4 h-4 text-[#0B43D6]" />
               Phone Number
             </label>
             <input
@@ -192,14 +192,14 @@ export function ProfileDashboard() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+234 XXX XXX XXXX"
-              className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+              className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
             />
           </div>
 
           {/* Emergency Contact */}
           <div>
             <label className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
-              <AlertCircle className="w-4 h-4 text-[#1246C8]" />
+              <AlertCircle className="w-4 h-4 text-[#0B43D6]" />
               Emergency Contact
             </label>
             <input
@@ -207,7 +207,7 @@ export function ProfileDashboard() {
               value={emergencyContact}
               onChange={(e) => setEmergencyContact(e.target.value)}
               placeholder="+234 XXX XXX XXXX"
-              className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+              className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
             />
             <p className="mt-1.5 text-xs text-[#8C9AB0]">
               Contact person in case of emergency
@@ -217,7 +217,7 @@ export function ProfileDashboard() {
           {/* Bio */}
           <div>
             <label className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">
-              <FileText className="w-4 h-4 text-[#1246C8]" />
+              <FileText className="w-4 h-4 text-[#0B43D6]" />
               Bio
             </label>
             <textarea
@@ -226,7 +226,7 @@ export function ProfileDashboard() {
               placeholder="Tell us about yourself..."
               rows={4}
               maxLength={500}
-              className="w-full resize-none rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+              className="w-full resize-none rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
             />
             <p className="mt-1.5 text-xs text-[#8C9AB0] tabular-nums">
               {bio.length}/500 characters

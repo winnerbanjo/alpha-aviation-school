@@ -240,7 +240,7 @@ export function Enroll() {
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 rounded-full border-2 border-[#07152E] bg-[#1246C8] p-1">
+                  <div className="absolute -bottom-1 -right-1 rounded-full border-2 border-[#051E6E] bg-[#0B43D6] p-1">
                     <Check className="h-3 w-3 text-white" />
                   </div>
                 </div>
@@ -295,9 +295,9 @@ export function Enroll() {
                 {step > 1 && (
                   <button
                     onClick={() => setStep(step - 1)}
-                    className="group flex items-center gap-2.5 text-[#53647C] transition-colors hover:text-[#10264B]"
+                    className="group flex items-center gap-2.5 text-[#53647C] transition-colors hover:text-[#0B2580]"
                   >
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE2EB] transition-all group-hover:border-[#10264B] group-hover:bg-[#10264B] group-hover:text-white">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE2EB] transition-all group-hover:border-[#0B2580] group-hover:bg-[#0B2580] group-hover:text-white">
                       <ArrowLeft className="h-4 w-4" />
                     </div>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">
@@ -313,9 +313,9 @@ export function Enroll() {
                     key={s}
                     className={`h-1.5 rounded-full transition-all duration-500 ease-out ${
                       step === s
-                        ? "w-10 bg-[#1246C8]"
+                        ? "w-10 bg-[#0B43D6]"
                         : step > s
-                          ? "w-4 bg-[#1246C8]/30"
+                          ? "w-4 bg-[#0B43D6]/30"
                           : "w-4 bg-[#DCE2EB]"
                     }`}
                   />
@@ -325,11 +325,11 @@ export function Enroll() {
 
             {/* Step label */}
             <div className="mb-10">
-              <span className="eyebrow text-[#1246C8]">
+              <span className="eyebrow text-[#0B43D6]">
                 Step {step} of 2 —{" "}
                 {step === 1 ? "Create Account" : "Choose Courses"}
               </span>
-              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+              <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                 {step === 1 ? "Begin your journey" : "Select your programme"}
               </h1>
               <p className="mt-3 text-[15px] leading-relaxed text-[#53647C]">
@@ -338,7 +338,7 @@ export function Enroll() {
                     Already have an account?{" "}
                     <Link
                       to="/login"
-                      className="font-semibold text-[#1246C8] underline-offset-4 transition-colors hover:text-[#10264B] hover:underline"
+                      className="font-semibold text-[#0B43D6] underline-offset-4 transition-colors hover:text-[#0B2580] hover:underline"
                     >
                       Sign in
                     </Link>
@@ -376,7 +376,7 @@ export function Enroll() {
                               firstName: e.target.value,
                             })
                           }
-                          className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                          className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                           placeholder="Your first name"
                           required
                         />
@@ -396,7 +396,7 @@ export function Enroll() {
                               lastName: e.target.value,
                             })
                           }
-                          className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                          className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                           placeholder="Your last name"
                           required
                         />
@@ -415,7 +415,7 @@ export function Enroll() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                        className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                         placeholder="you@example.com"
                         required
                       />
@@ -452,7 +452,7 @@ export function Enroll() {
                               password: e.target.value,
                             })
                           }
-                          className="w-full rounded-xl border border-[#DCE2EB] bg-white py-3 pl-4 pr-12 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                          className="w-full rounded-xl border border-[#DCE2EB] bg-white py-3 pl-4 pr-12 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                           placeholder="Min. 6 characters"
                           minLength={6}
                           required
@@ -466,7 +466,7 @@ export function Enroll() {
                             })
                           }
                           aria-label={formData.showPassword ? "Hide password" : "Show password"}
-                          className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#1246C8]"
+                          className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B43D6]"
                         >
                           {formData.showPassword ? (
                             <EyeOff className="h-4 w-4" />
@@ -498,17 +498,17 @@ export function Enroll() {
                     className="space-y-6"
                   >
                     {/* International internship callout */}
-                    <div className="flex items-start gap-4 rounded-2xl border border-[#1246C8]/15 bg-[#DCE8FF]/50 p-4 sm:p-5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1246C8]">
+                    <div className="flex items-start gap-4 rounded-2xl border border-[#0B43D6]/15 bg-[#DCE8FF]/50 p-4 sm:p-5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B43D6]">
                         <Award className="h-4 w-4 text-white" />
                       </div>
                       <div>
-                        <p className="mb-1 text-sm font-semibold text-[#10264B]">
+                        <p className="mb-1 text-sm font-semibold text-[#0B2580]">
                           International Internship Programme
                         </p>
                         <p className="text-[13px] leading-relaxed text-[#53647C]">
                           For international internships,{" "}
-                          <span className="font-semibold text-[#1246C8]">
+                          <span className="font-semibold text-[#0B43D6]">
                             4 courses are required — ₦538,000
                           </span>{" "}
                           (bundled discount, saves ₦62,000).
@@ -523,7 +523,7 @@ export function Enroll() {
                           Available Programmes
                         </label>
                         {count > 0 && (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#1246C8]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#0B43D6]">
                             {count}/4 selected
                           </span>
                         )}
@@ -544,16 +544,16 @@ export function Enroll() {
                               aria-pressed={isSelected}
                               className={`group flex items-center justify-between gap-3 rounded-2xl border p-4 transition-all duration-200 ${
                                 isSelected
-                                  ? "border-[#1246C8] bg-[#DCE8FF]/40 shadow-subtle ring-4 ring-[#1246C8]/10"
-                                  : "border-[#DCE2EB] bg-white hover:border-[#1246C8]/40 hover:shadow-subtle"
+                                  ? "border-[#0B43D6] bg-[#DCE8FF]/40 shadow-subtle ring-4 ring-[#0B43D6]/10"
+                                  : "border-[#DCE2EB] bg-white hover:border-[#0B43D6]/40 hover:shadow-subtle"
                               }`}
                             >
                               <div className="flex items-center gap-3 text-left">
                                 <div
                                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all ${
                                     isSelected
-                                      ? "bg-[#1246C8] text-white"
-                                      : "bg-[#F5F7FB] text-[#53647C] group-hover:bg-[#DCE8FF] group-hover:text-[#1246C8]"
+                                      ? "bg-[#0B43D6] text-white"
+                                      : "bg-[#F5F7FB] text-[#53647C] group-hover:bg-[#DCE8FF] group-hover:text-[#0B43D6]"
                                   }`}
                                 >
                                   {isSelected ? (
@@ -566,7 +566,7 @@ export function Enroll() {
                                   <span
                                     className={`block text-sm font-semibold leading-snug ${
                                       isSelected
-                                        ? "text-[#10264B]"
+                                        ? "text-[#0B2580]"
                                         : "text-[#172B49]"
                                     }`}
                                   >
@@ -578,7 +578,7 @@ export function Enroll() {
                                 </div>
                               </div>
                               {isSelected && (
-                                <Check className="h-4 w-4 shrink-0 text-[#1246C8]" />
+                                <Check className="h-4 w-4 shrink-0 text-[#0B43D6]" />
                               )}
                             </button>
                           );
@@ -617,7 +617,7 @@ export function Enroll() {
                             </p>
                             <p
                               className={`mt-1 text-2xl font-bold tracking-tightest tabular-nums sm:text-3xl ${
-                                isBundle ? "text-emerald-700" : "text-[#10264B]"
+                                isBundle ? "text-emerald-700" : "text-[#0B2580]"
                               }`}
                             >
                               ₦{enrollmentPrice.toLocaleString("en-NG")}

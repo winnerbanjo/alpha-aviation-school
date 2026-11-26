@@ -73,7 +73,7 @@ export function AgentPending() {
             <StatusIcon className={`h-7 w-7 ${isDeclined ? "text-red-600" : "text-amber-600"}`} />
           </div>
 
-          <h1 className="mb-3 text-2xl font-bold tracking-tightest text-[#10264B] sm:text-3xl">{statusTitle}</h1>
+          <h1 className="mb-3 text-2xl font-bold tracking-tightest text-[#0B2580] sm:text-3xl">{statusTitle}</h1>
 
           <p className="mb-6 text-sm leading-relaxed text-[#53647C]">
             {isRejected
@@ -93,10 +93,10 @@ export function AgentPending() {
 
           <div className="mb-6 rounded-2xl border border-[#DCE2EB] bg-[#F5F7FB] p-4 text-left">
             <div className="mb-2 flex items-center gap-2">
-              <Mail className="h-4 w-4 text-[#1246C8]" />
+              <Mail className="h-4 w-4 text-[#0B43D6]" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Notification Email</span>
             </div>
-            <p className="text-sm font-semibold text-[#10264B]">{user?.email}</p>
+            <p className="text-sm font-semibold text-[#0B2580]">{user?.email}</p>
             <p className="mt-1 text-xs text-[#53647C]">
               {isDeclined
                 ? "Contact our support team for assistance."
@@ -106,7 +106,7 @@ export function AgentPending() {
 
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-full border border-[#10264B]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#10264B] transition-colors hover:border-[#1246C8] hover:text-[#1246C8]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#0B2580]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B2580] transition-colors hover:border-[#0B43D6] hover:text-[#0B43D6]"
           >
             <LogOut className="h-4 w-4" />
             Sign Out

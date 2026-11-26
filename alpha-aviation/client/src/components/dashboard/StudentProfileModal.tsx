@@ -167,11 +167,11 @@ export function StudentProfileModal({
         {/* Student Info */}
         <div className="space-y-4">
           <div className="flex items-center gap-4 pb-5 border-b border-[#DCE2EB]">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <User className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-xl font-bold tracking-tighter text-[#10264B]">
+              <h3 className="text-xl font-bold tracking-tighter text-[#0B2580]">
                 {student.firstName || ""} {student.lastName || ""}
                 {!student.firstName && !student.lastName && "N/A"}
               </h3>
@@ -184,7 +184,7 @@ export function StudentProfileModal({
               <Mail className="w-5 h-5 text-[#8C9AB0]" />
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#53647C]">Email</p>
-                <p className="text-sm font-medium text-[#10264B]">{student.email}</p>
+                <p className="text-sm font-medium text-[#0B2580]">{student.email}</p>
               </div>
             </div>
 
@@ -192,7 +192,7 @@ export function StudentProfileModal({
               <Phone className="w-5 h-5 text-[#8C9AB0]" />
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#53647C]">Phone</p>
-                <p className={`text-sm font-medium ${student.phone ? "text-[#10264B]" : "text-amber-700"}`}>
+                <p className={`text-sm font-medium ${student.phone ? "text-[#0B2580]" : "text-amber-700"}`}>
                   {student.phone || "Not added yet"}
                 </p>
               </div>
@@ -203,7 +203,7 @@ export function StudentProfileModal({
                 <BookOpen className="w-5 h-5 text-[#8C9AB0]" />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#53647C]">Enrolled Course</p>
-                  <p className="text-sm font-medium text-[#10264B]">{student.enrolledCourse}</p>
+                  <p className="text-sm font-medium text-[#0B2580]">{student.enrolledCourse}</p>
                 </div>
               </div>
             )}
@@ -213,7 +213,7 @@ export function StudentProfileModal({
                 <Calendar className="w-5 h-5 text-[#8C9AB0]" />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#53647C]">Enrollment Date</p>
-                  <p className="text-sm font-medium text-[#10264B]">
+                  <p className="text-sm font-medium text-[#0B2580]">
                     {new Date(student.enrollmentDate).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
                   </p>
                 </div>
@@ -232,7 +232,7 @@ export function StudentProfileModal({
                     {effectivePaymentStatus}
                   </Badge>
                   {effectivePaymentStatus === "Pending" && (
-                    <span className="text-sm font-medium tabular-nums text-[#10264B]">{formatNaira(student.amountDue)} due</span>
+                    <span className="text-sm font-medium tabular-nums text-[#0B2580]">{formatNaira(student.amountDue)} due</span>
                   )}
                   {effectivePaymentStatus === "Paid" && student.amountPaid && (
                     <span className="text-sm font-medium tabular-nums text-emerald-700">{formatNaira(student.amountPaid)} paid</span>
@@ -251,17 +251,17 @@ export function StudentProfileModal({
               className="flex items-center justify-between w-full text-left group"
             >
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#1246C8]" />
-                <span className="text-sm font-bold tracking-tight text-[#10264B]">
+                <BookOpen className="w-4 h-4 text-[#0B43D6]" />
+                <span className="text-sm font-bold tracking-tight text-[#0B2580]">
                   Course Tracking
                 </span>
                 {tracks.length > 0 && (
-                  <span className="text-[11px] font-semibold bg-[#DCE8FF] text-[#1246C8] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold bg-[#DCE8FF] text-[#0B43D6] px-2.5 py-0.5 rounded-full">
                     {tracks.length} track{tracks.length !== 1 ? "s" : ""}
                   </span>
                 )}
               </div>
-              {trackExpanded ? <ChevronUp className="w-4 h-4 text-[#8C9AB0] group-hover:text-[#1246C8]" /> : <ChevronDown className="w-4 h-4 text-[#8C9AB0] group-hover:text-[#1246C8]" />}
+              {trackExpanded ? <ChevronUp className="w-4 h-4 text-[#8C9AB0] group-hover:text-[#0B43D6]" /> : <ChevronDown className="w-4 h-4 text-[#8C9AB0] group-hover:text-[#0B43D6]" />}
             </button>
 
             <AnimatePresence>
@@ -289,11 +289,11 @@ export function StudentProfileModal({
                           <div key={track._id} className="rounded-2xl border border-[#DCE2EB] p-4 space-y-3 bg-[#F5F7FB]">
                             {/* Track header */}
                             <div className="flex items-start justify-between gap-2">
-                              <p className="text-sm font-semibold text-[#10264B] leading-tight">{track.courseTitle}</p>
+                              <p className="text-sm font-semibold text-[#0B2580] leading-tight">{track.courseTitle}</p>
                               <span className={`shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ring-1 ${
                                 track.status === "completed" ? "bg-emerald-50 text-emerald-700 ring-emerald-600/15"
                                 : track.status === "expired" ? "bg-red-50 text-red-700 ring-red-600/15"
-                                : "bg-[#DCE8FF] text-[#1246C8] ring-[#1246C8]/10"
+                                : "bg-[#DCE8FF] text-[#0B43D6] ring-[#0B43D6]/10"
                               }`}>
                                 {track.status === "active" ? `Wk ${track.currentWeek}/4` : track.status}
                               </span>
@@ -303,11 +303,11 @@ export function StudentProfileModal({
                             <div>
                               <div className="flex justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#53647C] mb-1.5">
                                 <span>Overall Progress</span>
-                                <span className="text-[#1246C8] tabular-nums">{track.overallProgress}%</span>
+                                <span className="text-[#0B43D6] tabular-nums">{track.overallProgress}%</span>
                               </div>
                               <div className="w-full h-2 bg-[#DCE2EB] rounded-full overflow-hidden">
                                 <div
-                                  className="h-full bg-gradient-to-r from-[#1246C8] to-[#5B86FF] rounded-full transition-all duration-700"
+                                  className="h-full bg-gradient-to-r from-[#0B43D6] to-[#5B86FF] rounded-full transition-all duration-700"
                                   style={{ width: `${track.overallProgress}%` }}
                                 />
                               </div>
@@ -324,7 +324,7 @@ export function StudentProfileModal({
                                 <p className="text-[10px] font-semibold text-[#53647C] uppercase tracking-[0.16em]">Admin: Set Weekly Progress</p>
                                 {(["w1", "w2", "w3", "w4"] as const).map((key, wi) => (
                                   <div key={key} className="flex items-center gap-3">
-                                    <span className={`text-[11px] font-semibold w-12 shrink-0 ${wi + 1 === track.currentWeek ? "text-[#1246C8]" : "text-[#8C9AB0]"}`}>
+                                    <span className={`text-[11px] font-semibold w-12 shrink-0 ${wi + 1 === track.currentWeek ? "text-[#0B43D6]" : "text-[#8C9AB0]"}`}>
                                       Wk {wi + 1}
                                     </span>
                                     <input
@@ -339,9 +339,9 @@ export function StudentProfileModal({
                                           [track._id]: { ...edit, [key]: Number(e.target.value) },
                                         }))
                                       }
-                                      className="flex-1 h-1.5 accent-[#1246C8] cursor-pointer"
+                                      className="flex-1 h-1.5 accent-[#0B43D6] cursor-pointer"
                                     />
-                                    <span className="text-[11px] font-semibold text-[#10264B] w-8 text-right tabular-nums">{edit[key]}%</span>
+                                    <span className="text-[11px] font-semibold text-[#0B2580] w-8 text-right tabular-nums">{edit[key]}%</span>
                                   </div>
                                 ))}
                                 <Button
@@ -369,16 +369,16 @@ export function StudentProfileModal({
         <div className="pt-4 border-t border-[#DCE2EB]">
           <Link
             to={`/admin/dashboard/certificates/new?student=${student._id}`}
-            className="group flex items-center gap-3 rounded-2xl border border-[#1246C8]/20 bg-[#F2F6FF] p-3.5 transition-colors hover:border-[#1246C8]/50"
+            className="group flex items-center gap-3 rounded-2xl border border-[#0B43D6]/20 bg-[#F2F6FF] p-3.5 transition-colors hover:border-[#0B43D6]/50"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-white">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-white">
               <BadgeCheck className="w-5 h-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-[#10264B]">Generate verifiable certificate</span>
+              <span className="block text-sm font-semibold text-[#0B2580]">Generate verifiable certificate</span>
               <span className="block truncate text-xs text-[#53647C]">Prefilled with this student's name and programmes · QR verified</span>
             </span>
-            <ChevronRight className="w-4 h-4 shrink-0 text-[#1246C8] transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight className="w-4 h-4 shrink-0 text-[#0B43D6] transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -389,10 +389,10 @@ export function StudentProfileModal({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Award className="w-4 h-4 text-emerald-600" />
-                  <span className="text-sm font-bold tracking-tight text-[#10264B]">Certificate</span>
+                  <span className="text-sm font-bold tracking-tight text-[#0B2580]">Certificate</span>
                 </div>
                 {localCertUrl && !showReplace && (
-                  <button onClick={() => setShowReplace(true)} className="flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#1246C8] transition-colors">
+                  <button onClick={() => setShowReplace(true)} className="flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#0B43D6] transition-colors">
                     <RefreshCw className="w-3 h-3" /> Replace
                   </button>
                 )}
@@ -406,7 +406,7 @@ export function StudentProfileModal({
                         <p className="text-sm font-semibold text-emerald-900 truncate">Certificate (PDF)</p>
                         <p className="text-xs text-emerald-700 truncate">{localCertUrl}</p>
                       </div>
-                      <a href={localCertUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#1246C8] hover:bg-[#0F3BAA] rounded-full transition-colors shrink-0">
+                      <a href={localCertUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#0B43D6] hover:bg-[#0936B8] rounded-full transition-colors shrink-0">
                         <ExternalLink className="w-3 h-3" /> View
                       </a>
                     </div>
@@ -417,7 +417,7 @@ export function StudentProfileModal({
                       </div>
                       <div className="flex items-center justify-between p-3">
                         <p className="text-xs text-emerald-700 font-semibold">✓ Certificate uploaded</p>
-                        <a href={localCertUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#1246C8] hover:bg-[#0F3BAA] rounded-full transition-colors">
+                        <a href={localCertUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#0B43D6] hover:bg-[#0936B8] rounded-full transition-colors">
                           <ExternalLink className="w-3 h-3" /> View Full
                         </a>
                       </div>
@@ -429,10 +429,10 @@ export function StudentProfileModal({
                   {!localCertUrl && <p className="text-xs text-[#53647C]">No certificate uploaded yet</p>}
                   <div className="flex flex-col gap-2">
                     <input type="file" id="certificateFile" accept="image/*,.pdf" className="hidden" disabled={isUploading} onChange={handleFileChange} />
-                    <label htmlFor="certificateFile" className={`flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-full transition-all cursor-pointer select-none ${isUploading ? "bg-[#1246C8]/60 cursor-not-allowed" : "bg-[#1246C8] shadow-glow hover:bg-[#0F3BAA] hover:shadow-glow-lg"}`}>
+                    <label htmlFor="certificateFile" className={`flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-full transition-all cursor-pointer select-none ${isUploading ? "bg-[#0B43D6]/60 cursor-not-allowed" : "bg-[#0B43D6] shadow-glow hover:bg-[#0936B8] hover:shadow-glow-lg"}`}>
                       {isUploading ? <><Loader2 className="w-4 h-4 animate-spin" />Uploading…</> : <><Upload className="w-4 h-4" />{showReplace ? "Upload New Certificate" : "Upload Certificate"}</>}
                     </label>
-                    {showReplace && <button onClick={() => setShowReplace(false)} className="text-xs font-semibold text-[#53647C] hover:text-[#10264B] transition-colors text-center">Cancel</button>}
+                    {showReplace && <button onClick={() => setShowReplace(false)} className="text-xs font-semibold text-[#53647C] hover:text-[#0B2580] transition-colors text-center">Cancel</button>}
                     <p className="text-xs text-[#8C9AB0]">Accepts PNG, JPG, or PDF — saved automatically to Cloudinary</p>
                   </div>
                 </>

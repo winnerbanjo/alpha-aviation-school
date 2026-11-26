@@ -80,11 +80,11 @@ export function PhoneNumberPrompt() {
     >
       <div className="space-y-5">
         <div className="flex gap-3.5 rounded-2xl border border-[#DCE8FF] bg-[#F2F6FF] p-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-white shadow-glow">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-white shadow-glow">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#10264B]">
+            <p className="text-sm font-semibold text-[#0B2580]">
               Keep your enrollment reachable
             </p>
             <p className="mt-1 text-sm leading-6 text-[#53647C]">

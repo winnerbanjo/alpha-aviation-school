@@ -54,8 +54,8 @@ export function ForgotPassword() {
             {!sent ? (
               <>
                 <div className="mb-10">
-                  <span className="eyebrow text-[#1246C8]">Password reset</span>
-                  <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+                  <span className="eyebrow text-[#0B43D6]">Password reset</span>
+                  <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                     Forgot password
                   </h1>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#53647C]">
@@ -74,7 +74,7 @@ export function ForgotPassword() {
                       autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10"
+                      className="w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10"
                       placeholder="name@example.com"
                       required
                     />
@@ -95,7 +95,7 @@ export function ForgotPassword() {
                     Remember your password?{" "}
                     <Link
                       to="/login"
-                      className="font-semibold text-[#1246C8] underline-offset-4 transition-colors hover:text-[#10264B] hover:underline"
+                      className="font-semibold text-[#0B43D6] underline-offset-4 transition-colors hover:text-[#0B2580] hover:underline"
                     >
                       Sign In
                     </Link>
@@ -112,12 +112,12 @@ export function ForgotPassword() {
                   <Mail className="h-7 w-7 text-emerald-600" />
                 </div>
                 <div>
-                  <span className="eyebrow text-[#1246C8]">Link sent</span>
-                  <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+                  <span className="eyebrow text-[#0B43D6]">Link sent</span>
+                  <h1 className="mt-4 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
                     Check your inbox
                   </h1>
                   <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-[#53647C]">
-                    If <span className="font-semibold text-[#10264B]">{email}</span>{" "}
+                    If <span className="font-semibold text-[#0B2580]">{email}</span>{" "}
                     is registered, a password reset link has been sent. It
                     expires in 1 hour.
                   </p>

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export const fieldLabel = "mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]";
 export const fieldInput =
-  "w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10 disabled:cursor-not-allowed disabled:bg-[#F5F7FB]";
+  "w-full rounded-xl border border-[#DCE2EB] bg-white px-4 py-3 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10 disabled:cursor-not-allowed disabled:bg-[#F5F7FB]";
 export const fieldInputError = "border-red-300 focus:border-red-500 focus:ring-red-500/10";
 
 export function FieldError({ children, id }: { children?: ReactNode; id?: string }) {
@@ -94,7 +94,7 @@ export function CertDialog({ open, onClose, title, description, icon, children, 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6">
           <motion.div
-            className="absolute inset-0 bg-[#07152E]/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#051E6E]/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -118,7 +118,7 @@ export function CertDialog({ open, onClose, title, description, icon, children, 
             <div className="flex items-start gap-4 border-b border-[#DCE2EB] px-6 py-5">
               {icon && <div className="mt-0.5 shrink-0">{icon}</div>}
               <div className="min-w-0 flex-1">
-                <h2 id={titleId} className="text-lg font-bold tracking-tighter text-[#10264B]">
+                <h2 id={titleId} className="text-lg font-bold tracking-tighter text-[#0B2580]">
                   {title}
                 </h2>
                 {description && <div className="mt-1 text-sm leading-relaxed text-[#53647C]">{description}</div>}
@@ -128,7 +128,7 @@ export function CertDialog({ open, onClose, title, description, icon, children, 
                 onClick={onClose}
                 disabled={busy}
                 aria-label="Close"
-                className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B] disabled:opacity-40"
+                className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580] disabled:opacity-40"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -184,8 +184,8 @@ export function IssuanceSparkline({ series }: { series: CertificateStats["monthl
             <g key={s.month} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               {/* Hit target taller than the mark */}
               <rect x={x} y={0} width={barW} height={H} fill="transparent" />
-              {d && <path d={d} fill={isLast ? "#1246C8" : hover === i ? "#5B86FF" : "#BFD2FF"} />}
-              <text x={x + barW / 2} y={H + 13} textAnchor="middle" fontSize={9} fontWeight={600} fill={isLast ? "#10264B" : "#8C9AB0"}>
+              {d && <path d={d} fill={isLast ? "#0B43D6" : hover === i ? "#5B86FF" : "#BFD2FF"} />}
+              <text x={x + barW / 2} y={H + 13} textAnchor="middle" fontSize={9} fontWeight={600} fill={isLast ? "#0B2580" : "#8C9AB0"}>
                 {monthLabel(s.month)[0]}
               </text>
             </g>
@@ -194,7 +194,7 @@ export function IssuanceSparkline({ series }: { series: CertificateStats["monthl
       </svg>
       {hover !== null && (
         <div
-          className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg bg-[#10264B] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-elevated"
+          className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg bg-[#0B2580] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-elevated"
           style={{ left: `${((hover + 0.5) / series.length) * 100}%`, transform: "translateX(-50%)" }}
         >
           {monthLabel(series[hover].month, "long")} · {series[hover].count} issued

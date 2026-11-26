@@ -9,12 +9,12 @@ const brandBlue = {
   200: "#BFD2FF",
   300: "#8EAEFF",
   400: "#5B86FF",
-  500: "#1246C8",
-  600: "#1246C8",
-  700: "#0F3BAA",
-  800: "#10264B",
-  900: "#10264B",
-  950: "#07152E",
+  500: "#0B43D6",
+  600: "#0B43D6",
+  700: "#0936B8",
+  800: "#0B2580",
+  900: "#0B2580",
+  950: "#051E6E",
 };
 
 const brandNeutral = {
@@ -27,8 +27,8 @@ const brandNeutral = {
   600: "#44546C",
   700: "#2D3E59",
   800: "#172B49",
-  900: "#10264B",
-  950: "#07152E",
+  900: "#0B2580",
+  950: "#051E6E",
 };
 
 export default {
@@ -79,10 +79,10 @@ export default {
           foreground: "rgb(var(--card-foreground) / <alpha-value>)",
         },
         brand: {
-          blue: "#1246C8",
+          blue: "#0B43D6",
           signal: "#5B86FF",
-          navy: "#10264B",
-          night: "#07152E",
+          navy: "#0B2580",
+          night: "#051E6E",
           sky: "#DCE8FF",
           light: "#DCE8FF",
           paper: "#F5F7FB",
@@ -90,6 +90,8 @@ export default {
           muted: "#53647C",
           line: "#DCE2EB",
           gold: "#AA8546",
+          // Call-to-action red, taken with the sharper royal blue from the client reference
+          red: "#E20B2F",
         },
       },
       letterSpacing: {
@@ -104,8 +106,10 @@ export default {
         card: "0 4px 20px -2px rgba(16, 38, 75, 0.06), 0 2px 6px -1px rgba(16, 38, 75, 0.04)",
         elevated: "0 12px 36px -4px rgba(16, 38, 75, 0.1), 0 4px 12px -2px rgba(16, 38, 75, 0.06)",
         float: "0 30px 80px -20px rgba(7, 21, 46, 0.45), 0 12px 30px -12px rgba(7, 21, 46, 0.3)",
-        glow: "0 0 24px -2px rgba(18, 70, 200, 0.25)",
-        "glow-lg": "0 20px 60px -10px rgba(18, 70, 200, 0.55)",
+        glow: "0 0 24px -2px rgba(11, 67, 214, 0.25)",
+        "glow-lg": "0 20px 60px -10px rgba(11, 67, 214, 0.55)",
+        "glow-red": "0 0 24px -2px rgba(226, 11, 47, 0.35)",
+        "glow-red-lg": "0 20px 60px -10px rgba(226, 11, 47, 0.55)",
       },
       borderRadius: {
         lg: "var(--radius)",

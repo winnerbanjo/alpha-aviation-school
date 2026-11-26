@@ -32,7 +32,7 @@ export function SectionHeading({
   return (
     <div className={cn("mb-12 flex max-w-3xl flex-col sm:mb-16", alignClasses[align], className)}>
       {eyebrow && (
-        <span data-reveal className={cn("eyebrow mb-5", isDark ? "text-[#8EAEFF]" : "text-[#1246C8]")}>
+        <span data-reveal className={cn("eyebrow mb-5", isDark ? "text-[#8EAEFF]" : "text-[#0B43D6]")}>
           {eyebrow}
         </span>
       )}
@@ -41,7 +41,7 @@ export function SectionHeading({
         style={{ ["--d" as string]: "80ms" }}
         className={cn(
           "text-[34px] font-bold leading-[1.06] tracking-tightest sm:text-5xl lg:text-[56px]",
-          isDark ? "text-white" : "text-[#10264B]"
+          isDark ? "text-white" : "text-[#0B2580]"
         )}
       >
         {title}

@@ -54,7 +54,7 @@ export function ProgramFilter({ programs }: ProgramFilterProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search GDS, ticketing, visa…"
-              className="w-full rounded-full border border-transparent bg-[#F5F7FB] py-3 pl-11 pr-4 text-sm text-[#10264B] placeholder-[#53647C] transition-colors focus:border-[#1246C8] focus:bg-white focus:outline-none"
+              className="w-full rounded-full border border-transparent bg-[#F5F7FB] py-3 pl-11 pr-4 text-sm text-[#0B2580] placeholder-[#53647C] transition-colors focus:border-[#0B43D6] focus:bg-white focus:outline-none"
             />
           </label>
 
@@ -69,11 +69,11 @@ export function ProgramFilter({ programs }: ProgramFilterProps) {
                   aria-pressed={active}
                   className={cn(
                     "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-semibold transition-all duration-300",
-                    active ? "bg-[#10264B] text-white shadow-subtle" : "text-[#172B49] hover:bg-[#F5F7FB]"
+                    active ? "bg-[#0B2580] text-white shadow-subtle" : "text-[#172B49] hover:bg-[#F5F7FB]"
                   )}
                 >
                   {cat === "All" ? "All programs" : cat}
-                  <span className={cn("rounded-full px-1.5 text-[10px] tabular-nums", active ? "bg-white/15" : "bg-[#DCE8FF] text-[#1246C8]")}>
+                  <span className={cn("rounded-full px-1.5 text-[10px] tabular-nums", active ? "bg-white/15" : "bg-[#DCE8FF] text-[#0B43D6]")}>
                     {counts[cat]}
                   </span>
                 </button>
@@ -85,10 +85,10 @@ export function ProgramFilter({ programs }: ProgramFilterProps) {
 
       <div className="flex items-center justify-between px-1 text-sm text-[#53647C]" aria-live="polite">
         <span>
-          Showing <strong className="text-[#10264B]">{filteredPrograms.length}</strong> of {programs.length} programs
+          Showing <strong className="text-[#0B2580]">{filteredPrograms.length}</strong> of {programs.length} programs
         </span>
         {(searchQuery || selectedCategory !== "All") && (
-          <button type="button" onClick={reset} className="font-semibold text-[#1246C8] hover:underline">
+          <button type="button" onClick={reset} className="font-semibold text-[#0B43D6] hover:underline">
             Reset filters
           </button>
         )}
@@ -104,17 +104,17 @@ export function ProgramFilter({ programs }: ProgramFilterProps) {
         </div>
       ) : (
         <div className="rounded-stage border border-dashed border-[#DCE2EB] bg-white p-12 text-center">
-          <p className="text-lg font-bold text-[#10264B]">No programs match “{searchQuery}”</p>
+          <p className="text-lg font-bold text-[#0B2580]">No programs match “{searchQuery}”</p>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#53647C]">Try another keyword or reset the filters to see all seven programs.</p>
-          <button type="button" onClick={reset} className="mt-6 rounded-full bg-[#1246C8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#10264B]">
+          <button type="button" onClick={reset} className="mt-6 rounded-full bg-[#0B43D6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2580]">
             Reset all filters
           </button>
         </div>
       )}
 
       {/* Bundle offer */}
-      <div className="relative overflow-hidden rounded-stage bg-[#10264B] p-8 text-white sm:p-10">
-        <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#1246C8]/60 blur-[90px]" />
+      <div className="relative overflow-hidden rounded-stage bg-[#0B2580] p-8 text-white sm:p-10">
+        <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#0B43D6]/60 blur-[90px]" />
         <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-xl">
             <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
@@ -127,7 +127,7 @@ export function ProgramFilter({ programs }: ProgramFilterProps) {
           </div>
           <Link
             to="/enroll"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#10264B] transition-colors hover:bg-[#DCE8FF] md:self-auto"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#0B2580] transition-colors hover:bg-[#DCE8FF] md:self-auto"
           >
             Calculate bundle savings
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

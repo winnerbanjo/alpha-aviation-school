@@ -36,19 +36,19 @@ export function PageHero({
   const hasMedia = Boolean(video || image);
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#07152E] text-white">
+    <section className="relative isolate overflow-hidden bg-[#051E6E] text-white">
       {video && <BackgroundVideo name={video} tone="medium" controlClassName="bottom-5" />}
       {image && (
         <div aria-hidden="true" className="absolute inset-0">
           <img src={image.src} alt="" className="absolute inset-0 h-full w-full object-cover object-[70%_center]" loading="lazy" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07152E] via-[#07152E]/75 to-[#10264B]/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07152E] via-transparent to-[#07152E]/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#051E6E] via-[#051E6E]/75 to-[#0B2580]/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#051E6E] via-transparent to-[#051E6E]/55" />
         </div>
       )}
       {!hasMedia && (
         <div aria-hidden="true" className="absolute inset-0">
           <div className="absolute inset-0 bg-chart-grid mask-fade-b" />
-          <div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#1246C8]/40 blur-[120px]" />
+          <div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#0B43D6]/40 blur-[120px]" />
           <div className="absolute -bottom-40 left-1/4 h-[380px] w-[380px] rounded-full bg-[#5B86FF]/15 blur-[100px]" />
         </div>
       )}

@@ -58,7 +58,7 @@ export function AdminStudents() {
               placeholder="Search by name or email..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-full border border-transparent bg-[#F5F7FB] py-2.5 pl-11 pr-4 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#1246C8] focus:bg-white focus:ring-4 focus:ring-[#1246C8]/10"
+              className="w-full rounded-full border border-transparent bg-[#F5F7FB] py-2.5 pl-11 pr-4 text-sm text-[#172B49] outline-none transition placeholder:text-[#8C9AB0] focus:border-[#0B43D6] focus:bg-white focus:ring-4 focus:ring-[#0B43D6]/10"
             />
           </div>
 
@@ -66,22 +66,22 @@ export function AdminStudents() {
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Payment</span>
               <div className="flex gap-1 rounded-full border border-[#DCE2EB] bg-[#F5F7FB] p-1">
-                <button onClick={() => setPaymentFilter("all")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${paymentFilter === "all" ? "bg-[#10264B] text-white shadow-subtle" : "text-[#53647C] hover:text-[#10264B]"}`}>All</button>
-                <button onClick={() => setPaymentFilter("Pending")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${paymentFilter === "Pending" ? "bg-amber-100 text-amber-800 shadow-subtle" : "text-[#53647C] hover:text-[#10264B]"}`}>Pending</button>
-                <button onClick={() => setPaymentFilter("Paid")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${paymentFilter === "Paid" ? "bg-emerald-100 text-emerald-800 shadow-subtle" : "text-[#53647C] hover:text-[#10264B]"}`}>Paid</button>
+                <button onClick={() => setPaymentFilter("all")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${paymentFilter === "all" ? "bg-[#0B2580] text-white shadow-subtle" : "text-[#53647C] hover:text-[#0B2580]"}`}>All</button>
+                <button onClick={() => setPaymentFilter("Pending")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${paymentFilter === "Pending" ? "bg-amber-100 text-amber-800 shadow-subtle" : "text-[#53647C] hover:text-[#0B2580]"}`}>Pending</button>
+                <button onClick={() => setPaymentFilter("Paid")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${paymentFilter === "Paid" ? "bg-emerald-100 text-emerald-800 shadow-subtle" : "text-[#53647C] hover:text-[#0B2580]"}`}>Paid</button>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Enrolled</span>
               <div className="flex gap-1 rounded-full border border-[#DCE2EB] bg-[#F5F7FB] p-1">
-                <button onClick={() => setEnrollmentFilter("all")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${enrollmentFilter === "all" ? "bg-[#10264B] text-white shadow-subtle" : "text-[#53647C] hover:text-[#10264B]"}`}>All</button>
-                <button onClick={() => setEnrollmentFilter("self")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${enrollmentFilter === "self" ? "bg-[#1246C8] text-white shadow-subtle" : "text-[#53647C] hover:text-[#10264B]"}`}>Self</button>
-                <button onClick={() => setEnrollmentFilter("agent")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${enrollmentFilter === "agent" ? "bg-[#1246C8] text-white shadow-subtle" : "text-[#53647C] hover:text-[#10264B]"}`}>Agent</button>
+                <button onClick={() => setEnrollmentFilter("all")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${enrollmentFilter === "all" ? "bg-[#0B2580] text-white shadow-subtle" : "text-[#53647C] hover:text-[#0B2580]"}`}>All</button>
+                <button onClick={() => setEnrollmentFilter("self")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${enrollmentFilter === "self" ? "bg-[#0B43D6] text-white shadow-subtle" : "text-[#53647C] hover:text-[#0B2580]"}`}>Self</button>
+                <button onClick={() => setEnrollmentFilter("agent")} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${enrollmentFilter === "agent" ? "bg-[#0B43D6] text-white shadow-subtle" : "text-[#53647C] hover:text-[#0B2580]"}`}>Agent</button>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Status</span>
-              <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }} className="cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#172B49] outline-none transition focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10">
+              <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }} className="cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#172B49] outline-none transition focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10">
                 <option value="all">All</option>
                 <option value="active">Active</option>
                 <option value="graduated">Graduated</option>
@@ -91,7 +91,7 @@ export function AdminStudents() {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#53647C]">Show</span>
-              <select value={itemsPerPage} onChange={(e) => { setItemsPerPage(Number(e.target.value)); setCurrentPage(1); }} className="cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#172B49] outline-none transition focus:border-[#1246C8] focus:ring-4 focus:ring-[#1246C8]/10">
+              <select value={itemsPerPage} onChange={(e) => { setItemsPerPage(Number(e.target.value)); setCurrentPage(1); }} className="cursor-pointer rounded-full border border-[#DCE2EB] bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#172B49] outline-none transition focus:border-[#0B43D6] focus:ring-4 focus:ring-[#0B43D6]/10">
                 <option value="10">10</option>
                 <option value="25">25</option>
                 <option value="50">50</option>
@@ -135,10 +135,10 @@ export function AdminStudents() {
       <AdminPanel>
         <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] px-6 py-5">
           <div>
-            <h2 className="text-lg font-bold tracking-tighter text-[#10264B]">Student Directory</h2>
+            <h2 className="text-lg font-bold tracking-tighter text-[#0B2580]">Student Directory</h2>
             <p className="mt-0.5 text-sm text-[#53647C]">Manage student records, payment status, and account status.</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#1246C8]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#0B43D6]">
             {filteredStudents.length} records
           </span>
         </div>
@@ -168,7 +168,7 @@ export function AdminStudents() {
                 <ChevronLeft className="w-4 h-4 mr-1" />
                 Previous
               </Button>
-              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold tabular-nums text-[#10264B] ring-1 ring-[#DCE2EB]">Page {currentPage} of {totalPages}</span>
+              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold tabular-nums text-[#0B2580] ring-1 ring-[#DCE2EB]">Page {currentPage} of {totalPages}</span>
               <Button variant="outline" size="sm" disabled={currentPage >= totalPages} onClick={() => setCurrentPage((p) => p + 1)} className="bg-white text-xs">
                 Next
                 <ChevronRight className="w-4 h-4 ml-1" />
@@ -193,7 +193,7 @@ export function AdminStudents() {
       {/* Delete Confirmation Modal */}
       <Modal isOpen={deleteModalOpen} onClose={() => { setDeleteModalOpen(false); setStudentToDelete(null); }} title="Delete Student">
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to delete <span className="font-semibold text-[#10264B]">{studentToDelete?.firstName || studentToDelete?.email}</span>? This action cannot be undone.</p>
+          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to delete <span className="font-semibold text-[#0B2580]">{studentToDelete?.firstName || studentToDelete?.email}</span>? This action cannot be undone.</p>
           <div className="flex gap-3 justify-end">
             <Button variant="outline" onClick={() => { setDeleteModalOpen(false); setStudentToDelete(null); }}>Cancel</Button>
             <Button className="bg-red-600 text-white !shadow-none hover:bg-red-700" onClick={confirmDeleteStudent} disabled={deletingInProgress}>
@@ -206,7 +206,7 @@ export function AdminStudents() {
       {/* Bulk Delete Confirmation Modal */}
       <Modal isOpen={bulkDeleteModalOpen} onClose={() => setBulkDeleteModalOpen(false)} title="Delete Multiple Users">
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to delete <span className="font-semibold text-[#10264B]">{selectedStudents.size} user(s)</span>? This action cannot be undone.</p>
+          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to delete <span className="font-semibold text-[#0B2580]">{selectedStudents.size} user(s)</span>? This action cannot be undone.</p>
           <div className="flex gap-3 justify-end">
             <Button variant="outline" onClick={() => setBulkDeleteModalOpen(false)}>Cancel</Button>
             <Button className="bg-red-600 text-white !shadow-none hover:bg-red-700" onClick={handleBulkDelete} disabled={deletingInProgress}>
@@ -219,7 +219,7 @@ export function AdminStudents() {
       {/* Bulk Suspend Confirmation Modal */}
       <Modal isOpen={bulkSuspendModalOpen} onClose={() => setBulkSuspendModalOpen(false)} title="Suspend Multiple Users">
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to suspend <span className="font-semibold text-[#10264B]">{selectedStudents.size} user(s)</span>? They will lose access to their accounts.</p>
+          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to suspend <span className="font-semibold text-[#0B2580]">{selectedStudents.size} user(s)</span>? They will lose access to their accounts.</p>
           <div className="flex gap-3 justify-end">
             <Button variant="outline" onClick={() => setBulkSuspendModalOpen(false)}>Cancel</Button>
             <Button className="bg-amber-600 text-white !shadow-none hover:bg-amber-700" onClick={handleBulkSuspend}>Suspend All</Button>
@@ -240,14 +240,14 @@ export function AdminStudents() {
       <Modal isOpen={csvModalOpen} onClose={() => { setCsvModalOpen(false); setCsvFile(null); setCsvPreview([]); }} title="Import Users via CSV">
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-[#53647C]">Upload a CSV file with columns: email, password, firstName, lastName, phone, role, status</p>
-          <div className="rounded-2xl border-2 border-dashed border-[#DCE2EB] bg-[#F5F7FB] p-6 transition-colors hover:border-[#1246C8]/50 hover:bg-[#DCE8FF]/30">
+          <div className="rounded-2xl border-2 border-dashed border-[#DCE2EB] bg-[#F5F7FB] p-6 transition-colors hover:border-[#0B43D6]/50 hover:bg-[#DCE8FF]/30">
             <label className="block cursor-pointer">
               <input type="file" accept=".csv" onChange={handleCsvFileChange} className="hidden" />
               <div className="flex flex-col items-center justify-center py-4">
-                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                   <Upload className="w-5 h-5" />
                 </span>
-                <p className="mb-1 text-sm font-semibold text-[#10264B]">{csvFile ? csvFile.name : "Click to select CSV file"}</p>
+                <p className="mb-1 text-sm font-semibold text-[#0B2580]">{csvFile ? csvFile.name : "Click to select CSV file"}</p>
                 <p className="text-xs text-[#53647C]">CSV files only</p>
               </div>
             </label>

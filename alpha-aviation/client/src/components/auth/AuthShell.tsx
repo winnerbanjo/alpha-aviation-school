@@ -48,7 +48,7 @@ export function AuthBackLink({
   className?: string;
 }) {
   const classes = cn(
-    "group/back inline-flex shrink-0 items-center gap-2 rounded text-[13px] font-semibold text-[#1246C8] transition-colors hover:text-[#10264B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8] focus-visible:ring-offset-4 sm:text-sm",
+    "group/back inline-flex shrink-0 items-center gap-2 rounded text-[13px] font-semibold text-[#0B43D6] transition-colors hover:text-[#0B2580] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6] focus-visible:ring-offset-4 sm:text-sm",
     className
   );
   const content = (
@@ -110,16 +110,16 @@ export function AuthShell({
   return (
     <div className="flex min-h-screen flex-col bg-white lg:flex-row">
       {/* Film panel (desktop) */}
-      <aside className="relative isolate hidden overflow-hidden bg-[#07152E] text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[46%] lg:shrink-0 lg:self-start xl:w-1/2">
+      <aside className="relative isolate hidden overflow-hidden bg-[#051E6E] text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[46%] lg:shrink-0 lg:self-start xl:w-1/2">
         <BackgroundVideo name={video} tone="deep" showControl={false} />
         <div aria-hidden="true" className="absolute inset-0 bg-chart-grid mask-fade-b opacity-60" />
-        <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+        <div aria-hidden="true" className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
 
         <div className="relative z-10 flex h-full w-full flex-col px-10 py-10 xl:px-14 xl:py-12">
           <Link
             to="/"
             aria-label={homeLabel}
-            className="w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#07152E]"
+            className="w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#051E6E]"
           >
             <BrandLogo tone="white" className="w-[232px]" decorative />
           </Link>
@@ -178,7 +178,7 @@ export function AuthShell({
           <Link
             to="/"
             aria-label={homeLabel}
-            className="shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1246C8] lg:hidden"
+            className="shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43D6] lg:hidden"
           >
             <BrandLogo tone="blue" className="w-[156px] sm:w-[184px]" decorative />
           </Link>

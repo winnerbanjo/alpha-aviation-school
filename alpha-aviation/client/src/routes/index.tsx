@@ -71,7 +71,7 @@ const AgentProfile = lazy(() => import("../pages/agent/AgentProfile").then((m) =
 // Global loading fallback
 const PageLoader = () => (
   <div className="flex min-h-screen items-center justify-center bg-[#F5F7FB]">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1246C8] border-t-transparent" />
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0B43D6] border-t-transparent" />
   </div>
 );
 

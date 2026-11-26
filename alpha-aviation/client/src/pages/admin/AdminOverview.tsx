@@ -38,15 +38,15 @@ export function AdminOverview() {
 
       {safeStudents.length === 0 && !loading && (
         <div className="rounded-panel border border-dashed border-[#C3CCDA] bg-white/70 p-5 text-[#172B49]">
-          <p className="text-sm font-semibold text-[#10264B]">No students registered yet.</p>
+          <p className="text-sm font-semibold text-[#0B2580]">No students registered yet.</p>
           <p className="mt-1 text-sm text-[#53647C]">New enrollments will appear in this command center automatically.</p>
         </div>
       )}
 
       {/* ── Financial KPI Row ─────────────────────────────── */}
-      <section className="relative overflow-hidden rounded-stage bg-[#07152E] text-white shadow-elevated">
+      <section className="relative overflow-hidden rounded-stage bg-[#051E6E] text-white shadow-elevated">
         <div aria-hidden className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
         <div className="relative p-6 sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -62,7 +62,7 @@ export function AdminOverview() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-panel border border-white/10 bg-white/10 md:grid-cols-3">
-            <div className="flex flex-col bg-[#07152E]/90 p-6 sm:p-7">
+            <div className="flex flex-col bg-[#051E6E]/90 p-6 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#8EAEFF]">
                   <Users className="h-[18px] w-[18px]" />
@@ -72,7 +72,7 @@ export function AdminOverview() {
               <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-white sm:text-4xl">{enrolledStudents}</p>
               <p className="mt-2 text-sm text-white/60">Total student accounts in the system</p>
             </div>
-            <div className="flex flex-col bg-[#07152E]/90 p-6 sm:p-7">
+            <div className="flex flex-col bg-[#051E6E]/90 p-6 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/10 text-amber-300">
                   <DollarSign className="h-[18px] w-[18px]" />
@@ -83,7 +83,7 @@ export function AdminOverview() {
               <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-white sm:text-4xl">{formatNaira(displayPendingRevenue)}</p>
               <p className="mt-2 text-sm text-white/60">Expected from pending tuition records</p>
             </div>
-            <div className="flex flex-col bg-[#07152E]/90 p-6 sm:p-7">
+            <div className="flex flex-col bg-[#051E6E]/90 p-6 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-400/10 text-emerald-300">
                   <CheckCircle2 className="h-[18px] w-[18px]" />
@@ -101,7 +101,7 @@ export function AdminOverview() {
       {/* ── Course Tracking KPI Row ───────────────────────── */}
       <div>
         <div className="mb-4 flex items-center gap-4">
-          <span className="eyebrow text-[#1246C8]">Course tracking</span>
+          <span className="eyebrow text-[#0B43D6]">Course tracking</span>
           <div className="h-px flex-1 bg-[#DCE2EB]" />
         </div>
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-[#DCE2EB] bg-[#DCE2EB] shadow-subtle md:grid-cols-4">
@@ -109,16 +109,16 @@ export function AdminOverview() {
           {/* Active Tracks */}
           <div className="flex flex-col bg-white p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#1246C8]">Live</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#0B43D6]">Live</span>
             </div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Active Tracks</p>
-            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#10264B]">{courseTrackStats.activeTracks}</p>
+            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#0B2580]">{courseTrackStats.activeTracks}</p>
             <p className="mt-1.5 text-xs text-[#53647C]">Running 4-week programmes</p>
           </div>
 
@@ -133,7 +133,7 @@ export function AdminOverview() {
               </div>
             </div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Completed</p>
-            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#10264B]">{courseTrackStats.completedTracks}</p>
+            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#0B2580]">{courseTrackStats.completedTracks}</p>
             <p className="mt-1.5 text-xs text-[#53647C]">Courses at 100% progress</p>
           </div>
 
@@ -152,14 +152,14 @@ export function AdminOverview() {
               )}
             </div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Expiring This Week</p>
-            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#10264B]">{courseTrackStats.expiringThisWeek}</p>
+            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#0B2580]">{courseTrackStats.expiringThisWeek}</p>
             <p className="mt-1.5 text-xs text-[#53647C]">Tracks ending within 7 days</p>
           </div>
 
           {/* Avg Progress */}
           <div className="flex flex-col bg-white p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="18" y1="20" x2="18" y2="10" strokeLinecap="round" />
                   <line x1="12" y1="20" x2="12" y2="4" strokeLinecap="round" />
@@ -168,12 +168,12 @@ export function AdminOverview() {
               </div>
             </div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">Avg. Progress</p>
-            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#10264B]">{courseTrackStats.avgProgressAll}%</p>
+            <p className="mt-2 text-3xl font-bold tracking-tightest tabular-nums text-[#0B2580]">{courseTrackStats.avgProgressAll}%</p>
             <p className="mt-1.5 text-xs text-[#53647C]">All active course tracks</p>
             {courseTrackStats.activeTracks > 0 && (
               <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF2F8]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#1246C8] to-[#5B86FF] transition-all duration-700"
+                  className="h-full rounded-full bg-gradient-to-r from-[#0B43D6] to-[#5B86FF] transition-all duration-700"
                   style={{ width: `${courseTrackStats.avgProgressAll}%` }}
                 />
               </div>
@@ -186,10 +186,10 @@ export function AdminOverview() {
         <AdminPanel>
           <div className="flex items-center justify-between gap-4 border-b border-[#DCE2EB] px-6 py-5">
             <div>
-              <h2 className="text-lg font-bold tracking-tighter text-[#10264B]">Recent Students</h2>
+              <h2 className="text-lg font-bold tracking-tighter text-[#0B2580]">Recent Students</h2>
               <p className="mt-0.5 text-sm text-[#53647C]">Latest enrolled students and account status.</p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#1246C8]">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#0B43D6]">
               {recentStudents.length} shown
             </span>
           </div>
@@ -219,7 +219,7 @@ export function AdminOverview() {
 
       <Modal isOpen={deleteModalOpen} onClose={() => { setDeleteModalOpen(false); setStudentToDelete(null); }} title="Delete Student">
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to delete <span className="font-semibold text-[#10264B]">{studentToDelete?.firstName || studentToDelete?.email}</span>? This action cannot be undone.</p>
+          <p className="text-sm leading-relaxed text-[#53647C]">Are you sure you want to delete <span className="font-semibold text-[#0B2580]">{studentToDelete?.firstName || studentToDelete?.email}</span>? This action cannot be undone.</p>
           <div className="flex gap-3 justify-end">
             <Button variant="outline" onClick={() => { setDeleteModalOpen(false); setStudentToDelete(null); }}>Cancel</Button>
             <Button className="bg-red-600 text-white !shadow-none hover:bg-red-700" onClick={confirmDeleteStudent} disabled={deletingInProgress}>

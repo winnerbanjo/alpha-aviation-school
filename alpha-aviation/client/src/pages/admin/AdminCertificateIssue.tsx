@@ -130,9 +130,9 @@ function Section({ step, title, description, children, aside }: { step: number; 
   return (
     <AdminPanel>
       <div className="flex items-start gap-4 border-b border-[#DCE2EB] px-5 py-4 sm:px-6">
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#10264B] text-[12px] font-bold text-white tabular-nums">{step}</span>
+        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0B2580] text-[12px] font-bold text-white tabular-nums">{step}</span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-[15px] font-bold tracking-tight text-[#10264B]">{title}</h2>
+          <h2 className="text-[15px] font-bold tracking-tight text-[#0B2580]">{title}</h2>
           {description && <p className="mt-0.5 text-[13px] text-[#53647C]">{description}</p>}
         </div>
         {aside}
@@ -153,14 +153,14 @@ function Toggle({ checked, onChange, label, description, disabled }: { checked: 
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cn(
-          "relative mt-0.5 inline-flex h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1246C8]/20",
-          checked ? "bg-[#1246C8]" : "bg-[#C3CCDA]",
+          "relative mt-0.5 inline-flex h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0B43D6]/20",
+          checked ? "bg-[#0B43D6]" : "bg-[#C3CCDA]",
         )}
       >
         <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-subtle transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
       </button>
       <span className="min-w-0">
-        <span className="block text-sm font-semibold text-[#10264B]">{label}</span>
+        <span className="block text-sm font-semibold text-[#0B2580]">{label}</span>
         {description && <span className="mt-0.5 block text-[13px] text-[#53647C]">{description}</span>}
       </span>
     </label>
@@ -239,7 +239,7 @@ function StudentPicker({ students, loading, onPick }: { students: Student[]; loa
         <div id="student-results" role="listbox" className="absolute left-0 right-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-[#DCE2EB] bg-white p-1.5 shadow-elevated">
           {loading && (
             <p className="flex items-center gap-2 px-3 py-3 text-sm text-[#53647C]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#1246C8]" /> Loading students…
+              <Loader2 className="h-4 w-4 animate-spin text-[#0B43D6]" /> Loading students…
             </p>
           )}
           {!loading && results.length === 0 && <p className="px-3 py-3 text-sm text-[#8C9AB0]">No matching students. You can still type a name below.</p>}
@@ -253,11 +253,11 @@ function StudentPicker({ students, loading, onPick }: { students: Student[]; loa
               onClick={() => pick(s)}
               className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left", i === active ? "bg-[#F2F6FF]" : "")}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1246C8] to-[#5B86FF] text-[11px] font-bold text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0B43D6] to-[#5B86FF] text-[11px] font-bold text-white">
                 {`${s.firstName?.[0] ?? ""}${s.lastName?.[0] ?? ""}`.toUpperCase() || "S"}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-[#10264B]">{studentName(s) || s.email}</span>
+                <span className="block truncate text-sm font-semibold text-[#0B2580]">{studentName(s) || s.email}</span>
                 <span className="block truncate text-xs text-[#53647C]">
                   {s.email}
                   {s.studentIdNumber && ` · ${s.studentIdNumber}`}
@@ -428,7 +428,7 @@ export function AdminCertificateIssue() {
         tone: "warn",
         text: "Name is typed in a single case. It prints in capitals, but the verification page and email show it as typed.",
         action: (
-          <button type="button" onClick={() => set("fullName", smartCapitalise(form.fullName))} className="inline-flex items-center gap-1 font-semibold text-[#1246C8] hover:underline">
+          <button type="button" onClick={() => set("fullName", smartCapitalise(form.fullName))} className="inline-flex items-center gap-1 font-semibold text-[#0B43D6] hover:underline">
             <WandSparkles className="h-3.5 w-3.5" /> Fix capitalisation
           </button>
         ),
@@ -553,8 +553,8 @@ export function AdminCertificateIssue() {
       <AdminPageShell>
         <AdminPanel className="p-8 text-center">
           <AlertTriangle className="mx-auto h-8 w-8 text-amber-500" />
-          <p className="mt-3 font-semibold text-[#10264B]">{originalError}</p>
-          <Link to="/admin/dashboard/certificates" className="mt-4 inline-block text-sm font-semibold text-[#1246C8] hover:underline">Back to registry</Link>
+          <p className="mt-3 font-semibold text-[#0B2580]">{originalError}</p>
+          <Link to="/admin/dashboard/certificates" className="mt-4 inline-block text-sm font-semibold text-[#0B43D6] hover:underline">Back to registry</Link>
         </AdminPanel>
       </AdminPageShell>
     );
@@ -565,13 +565,13 @@ export function AdminCertificateIssue() {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[12px] font-semibold text-[#8C9AB0]">
-            <Link to="/admin/dashboard/certificates" className="inline-flex items-center gap-1 hover:text-[#1246C8]">
+            <Link to="/admin/dashboard/certificates" className="inline-flex items-center gap-1 hover:text-[#0B43D6]">
               <ArrowLeft className="h-3.5 w-3.5" /> Certificates
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <span className="text-[#53647C]">{reissueId ? "Correct & reissue" : "Issue"}</span>
           </nav>
-          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580] sm:text-4xl">
             {reissueId ? "Correct & reissue" : "Issue certificate"}
           </h1>
           <p className="mt-2 max-w-2xl text-[#53647C]">
@@ -583,7 +583,7 @@ export function AdminCertificateIssue() {
         {!reissueId && (
           <Link
             to="/admin/dashboard/certificates?bulk=1"
-            className="inline-flex h-9 shrink-0 items-center gap-2 self-start rounded-full border border-[#10264B]/15 bg-white px-4 text-[13px] font-semibold text-[#10264B] shadow-subtle transition-colors hover:border-[#1246C8] hover:text-[#1246C8] sm:self-auto"
+            className="inline-flex h-9 shrink-0 items-center gap-2 self-start rounded-full border border-[#0B2580]/15 bg-white px-4 text-[13px] font-semibold text-[#0B2580] shadow-subtle transition-colors hover:border-[#0B43D6] hover:text-[#0B43D6] sm:self-auto"
           >
             <FileStack className="h-4 w-4" /> Bulk issue from CSV
           </Link>
@@ -597,7 +597,7 @@ export function AdminCertificateIssue() {
             {phase === "done" && issued && issuedArt ? (
               <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
                 <AdminPanel>
-                  <div className="relative overflow-hidden bg-[#07152E] px-6 py-7 text-white">
+                  <div className="relative overflow-hidden bg-[#051E6E] px-6 py-7 text-white">
                     <div aria-hidden className="absolute inset-0 bg-chart-grid mask-fade-b opacity-60" />
                     <div aria-hidden className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-emerald-400/20 blur-3xl" />
                     <div className="relative flex items-start gap-4">
@@ -622,7 +622,7 @@ export function AdminCertificateIssue() {
                     <div className="rounded-2xl border border-[#DCE2EB] bg-[#F5F7FB] p-4">
                       <p className={fieldLabel}>Verification link</p>
                       <div className="flex items-center gap-2">
-                        <code className="min-w-0 flex-1 truncate text-[13px] text-[#10264B]">{issued.verifyUrl}</code>
+                        <code className="min-w-0 flex-1 truncate text-[13px] text-[#0B2580]">{issued.verifyUrl}</code>
                         <button
                           type="button"
                           onClick={async () => {
@@ -631,12 +631,12 @@ export function AdminCertificateIssue() {
                               setTimeout(() => setCopied(false), 1600);
                             }
                           }}
-                          className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#1246C8]"
+                          className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#0B43D6]"
                           aria-label="Copy verification link"
                         >
                           {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
                         </button>
-                        <a href={issued.verifyUrl} target="_blank" rel="noreferrer" className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#1246C8]" aria-label="Open verification page">
+                        <a href={issued.verifyUrl} target="_blank" rel="noreferrer" className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#0B43D6]" aria-label="Open verification page">
                           <ExternalLink className="h-4 w-4" />
                         </a>
                       </div>
@@ -697,17 +697,17 @@ export function AdminCertificateIssue() {
                   {!reissueId && (
                     <div>
                       {linked ? (
-                        <div className="flex items-center gap-3 rounded-2xl border border-[#1246C8]/20 bg-[#F2F6FF] p-3.5">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-white">
+                        <div className="flex items-center gap-3 rounded-2xl border border-[#0B43D6]/20 bg-[#F2F6FF] p-3.5">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-white">
                             <UserRound className="h-5 w-5" />
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-semibold text-[#10264B]">{studentName(linked) || linked.email}</p>
+                            <p className="truncate text-sm font-semibold text-[#0B2580]">{studentName(linked) || linked.email}</p>
                             <p className="truncate text-xs text-[#53647C]">
                               Linked account{linked.studentIdNumber ? ` · ${linked.studentIdNumber}` : ""} · appears in their portal
                             </p>
                           </div>
-                          <button type="button" onClick={() => setLinked(null)} className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#10264B]" aria-label="Unlink student">
+                          <button type="button" onClick={() => setLinked(null)} className="rounded-full p-2 text-[#53647C] hover:bg-white hover:text-[#0B2580]" aria-label="Unlink student">
                             <X className="h-4 w-4" />
                           </button>
                         </div>
@@ -755,7 +755,7 @@ export function AdminCertificateIssue() {
                             onClick={() => set("fullName", option)}
                             className={cn(
                               "rounded-full px-2.5 py-1 font-semibold transition-colors",
-                              normalizePersonName(form.fullName) === option ? "bg-[#10264B] text-white" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB] hover:text-[#10264B]",
+                              normalizePersonName(form.fullName) === option ? "bg-[#0B2580] text-white" : "bg-[#F5F7FB] text-[#53647C] ring-1 ring-[#DCE2EB] hover:text-[#0B2580]",
                             )}
                           >
                             {option}
@@ -899,9 +899,9 @@ export function AdminCertificateIssue() {
 
         {/* ─── Preview column ───────────────────────────────────────────────── */}
         <div className="min-w-0 xl:sticky xl:top-[92px] xl:self-start">
-          <div className="relative overflow-hidden rounded-stage bg-[#07152E] p-3 shadow-float sm:p-5">
+          <div className="relative overflow-hidden rounded-stage bg-[#051E6E] p-3 shadow-float sm:p-5">
             <div aria-hidden className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-            <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#1246C8]/40 blur-[100px]" />
+            <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#0B43D6]/40 blur-[100px]" />
             <div className="relative mb-3 flex items-center justify-between gap-3 px-1">
               <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8EAEFF]">
                 <span className={cn("h-1.5 w-1.5 rounded-full", phase === "done" ? "bg-emerald-400" : "animate-pulse bg-[#5B86FF]")} />
@@ -932,7 +932,7 @@ export function AdminCertificateIssue() {
                 {checks.map((check, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-[13px] text-[#172B49]">
                     {check.tone === "ok" && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />}
-                    {check.tone === "info" && <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1246C8]" />}
+                    {check.tone === "info" && <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0B43D6]" />}
                     {check.tone === "warn" && <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />}
                     <span className="min-w-0">
                       {check.text}
@@ -952,7 +952,7 @@ export function AdminCertificateIssue() {
         onClose={() => setPhase("edit")}
         busy={phase === "issuing"}
         size="sm"
-        icon={<div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]"><BadgeCheck className="h-5 w-5" /></div>}
+        icon={<div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]"><BadgeCheck className="h-5 w-5" /></div>}
         title={reissueId ? "Issue the corrected certificate?" : "Issue this certificate?"}
         description="It becomes a permanent registry record with its own ID and QR code."
         footer={
@@ -968,7 +968,7 @@ export function AdminCertificateIssue() {
         <div className="space-y-3 rounded-2xl border border-[#DCE2EB] bg-[#F5F7FB] p-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C9AB0]">Printed name</p>
-            <p className="mt-0.5 break-words text-[15px] font-bold tracking-wide text-[#10264B]">{printedName(form.fullName)}</p>
+            <p className="mt-0.5 break-words text-[15px] font-bold tracking-wide text-[#0B2580]">{printedName(form.fullName)}</p>
           </div>
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C9AB0]">{TYPE_COPY[form.type].label}</p>
@@ -1012,13 +1012,13 @@ export function AdminCertificateIssue() {
           {duplicates.map((d) => (
             <li key={d.id} className="flex items-center gap-3 rounded-2xl border border-[#DCE2EB] p-3.5">
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[13px] font-semibold text-[#10264B]">{d.serial}</p>
+                <p className="font-mono text-[13px] font-semibold text-[#0B2580]">{d.serial}</p>
                 <p className="truncate text-sm text-[#172B49]">{d.fullName}</p>
                 <p className="truncate text-xs text-[#53647C]">{d.programmes.join(" · ")} · completed {formatCertificateDate(d.completionDate)}</p>
               </div>
               <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
-                <Link to={`/admin/dashboard/certificates?open=${d.id}`} className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[#1246C8] hover:bg-[#F2F6FF]">View</Link>
-                <Link to={`/admin/dashboard/certificates/new?reissue=${d.id}`} className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[#10264B] ring-1 ring-[#DCE2EB] hover:ring-[#1246C8]">Reissue</Link>
+                <Link to={`/admin/dashboard/certificates?open=${d.id}`} className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[#0B43D6] hover:bg-[#F2F6FF]">View</Link>
+                <Link to={`/admin/dashboard/certificates/new?reissue=${d.id}`} className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[#0B2580] ring-1 ring-[#DCE2EB] hover:ring-[#0B43D6]">Reissue</Link>
               </div>
             </li>
           ))}
@@ -1027,7 +1027,7 @@ export function AdminCertificateIssue() {
 
       {/* ─── Expanded preview ────────────────────────────────────────────────── */}
       <CertDialog open={expanded} onClose={() => setExpanded(false)} size="xl" title={phase === "done" && issued ? issued.serial : "Certificate preview"} description={phase === "done" ? undefined : "SPECIMEN watermark and QR placeholder are replaced when the certificate is issued."}>
-        <div className="overflow-hidden rounded-xl shadow-elevated ring-1 ring-[#10264B]/10">
+        <div className="overflow-hidden rounded-xl shadow-elevated ring-1 ring-[#0B2580]/10">
           <CertificatePreviewWithLayout data={previewData} layout={layout} />
         </div>
       </CertDialog>

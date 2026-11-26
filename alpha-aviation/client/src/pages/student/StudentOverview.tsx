@@ -141,8 +141,8 @@ export function StudentOverview() {
 
       {/* Mobile Greeting (visible on mobile only) */}
       <div className="block lg:hidden">
-        <span className="eyebrow text-[#1246C8]">Student dashboard</span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#10264B]">
+        <span className="eyebrow text-[#0B43D6]">Student dashboard</span>
+        <h1 className="mt-3 text-3xl font-bold tracking-tightest text-[#0B2580]">
           {getGreeting()}, {displayName}!
         </h1>
         <p className="mt-2 text-[#53647C]">
@@ -151,9 +151,9 @@ export function StudentOverview() {
       </div>
 
       {/* Flight progress — merged course progress, ground courses and boarding pass */}
-      <section className="relative overflow-hidden rounded-stage bg-[#07152E] text-white shadow-float">
+      <section className="relative overflow-hidden rounded-stage bg-[#051E6E] text-white shadow-float">
         <div aria-hidden className="absolute inset-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#1246C8]/40 blur-[110px]" />
+        <div aria-hidden className="absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[#0B43D6]/40 blur-[110px]" />
 
         <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="p-6 sm:p-8 lg:p-10">
@@ -224,7 +224,7 @@ export function StudentOverview() {
                     {registeredCourses.map((course, idx) => {
                       const track = courseTracks.find((t) => t.courseTitle === course.title);
                       const progressValue = track ? track.overallProgress : (user?.adminClearance ? 100 : isUnderReview ? 35 : 0);
-                      const colorGradient = idx % 2 === 0 ? "from-[#1246C8] to-[#8EAEFF]" : "from-[#5B86FF] to-[#DCE8FF]";
+                      const colorGradient = idx % 2 === 0 ? "from-[#0B43D6] to-[#8EAEFF]" : "from-[#5B86FF] to-[#DCE8FF]";
                       return (
                         <div key={course.title} className="space-y-2">
                           <div className="flex justify-between items-center gap-3 text-sm font-semibold">
@@ -336,10 +336,10 @@ export function StudentOverview() {
           className="group relative cursor-pointer overflow-hidden rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated"
         >
           <div className="flex items-center justify-between">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <GraduationCap className="h-5 w-5" />
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#1246C8]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#0B43D6]">
               Ground school
             </span>
           </div>
@@ -347,7 +347,7 @@ export function StudentOverview() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">
               Enrolled Courses
             </p>
-            <h3 className="mt-2 text-3xl font-bold tracking-tightest text-[#10264B] tabular-nums">
+            <h3 className="mt-2 text-3xl font-bold tracking-tightest text-[#0B2580] tabular-nums">
               {registeredCourses.length}
             </h3>
           </div>
@@ -359,7 +359,7 @@ export function StudentOverview() {
           className="group relative cursor-pointer overflow-hidden rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated"
         >
           <div className="flex items-center justify-between">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
               <Wallet className="h-5 w-5" />
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-600/15">
@@ -370,7 +370,7 @@ export function StudentOverview() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">
               Total Paid
             </p>
-            <h3 className="mt-2 truncate text-3xl font-bold tracking-tightest text-[#10264B] tabular-nums">
+            <h3 className="mt-2 truncate text-3xl font-bold tracking-tightest text-[#0B2580] tabular-nums">
               {formatNaira(amountPaid ?? 0)}
             </h3>
           </div>
@@ -401,7 +401,7 @@ export function StudentOverview() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#53647C]">
               Amount Due
             </p>
-            <h3 className="mt-2 truncate text-3xl font-bold tracking-tightest text-[#10264B] tabular-nums">
+            <h3 className="mt-2 truncate text-3xl font-bold tracking-tightest text-[#0B2580] tabular-nums">
               {formatNaira(amountDue)}
             </h3>
           </div>
@@ -412,8 +412,8 @@ export function StudentOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Academic & Profile Checklists Card */}
         <div className="lg:col-span-2 rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle">
-          <span className="eyebrow text-[#1246C8]">Clearance</span>
-          <h3 className="mt-2 mb-5 text-lg font-bold tracking-tighter text-[#10264B]">
+          <span className="eyebrow text-[#0B43D6]">Clearance</span>
+          <h3 className="mt-2 mb-5 text-lg font-bold tracking-tighter text-[#0B2580]">
             Academic & Profile Checklists
           </h3>
           <div className="space-y-3">
@@ -425,7 +425,7 @@ export function StudentOverview() {
                   <CreditCard className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#10264B]">
+                  <p className="text-sm font-semibold text-[#0B2580]">
                     Tuition Settlement
                   </p>
                   <p className="text-[13px] text-[#53647C] mt-0.5">
@@ -447,12 +447,12 @@ export function StudentOverview() {
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE2EB]/70 bg-[#F5F7FB] p-4">
               <div className="flex items-center gap-3">
                 <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isGraduated ? "bg-emerald-50 text-emerald-600" : "bg-[#DCE8FF] text-[#1246C8]"}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isGraduated ? "bg-emerald-50 text-emerald-600" : "bg-[#DCE8FF] text-[#0B43D6]"}`}
                 >
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#10264B]">
+                  <p className="text-sm font-semibold text-[#0B2580]">
                     Graduation Status
                   </p>
                   <p className="text-[13px] text-[#53647C] mt-0.5">
@@ -461,7 +461,7 @@ export function StudentOverview() {
                 </div>
               </div>
               <span
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${isGraduated ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15" : "bg-[#DCE8FF] text-[#1246C8]"}`}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${isGraduated ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15" : "bg-[#DCE8FF] text-[#0B43D6]"}`}
               >
                 {isGraduated ? "Graduated" : "Not Yet"}
               </span>
@@ -471,22 +471,22 @@ export function StudentOverview() {
 
         {/* Profile Info Card */}
         <div className="lg:col-span-1 flex flex-col rounded-panel border border-[#DCE2EB] bg-white p-6 shadow-subtle">
-          <span className="eyebrow text-[#1246C8]">Passenger</span>
-          <h3 className="mt-2 mb-5 text-lg font-bold tracking-tighter text-[#10264B]">
+          <span className="eyebrow text-[#0B43D6]">Passenger</span>
+          <h3 className="mt-2 mb-5 text-lg font-bold tracking-tighter text-[#0B2580]">
             Student Profile
           </h3>
           <div className="flex items-center gap-4 mb-6">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-lg font-bold text-white shadow-glow">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-lg font-bold text-white shadow-glow">
               {user?.firstName?.[0]}
               {user?.lastName?.[0]}
             </div>
             <div className="flex-1 min-w-0">
-              <h4 className="truncate text-base font-bold tracking-tight text-[#10264B]">
+              <h4 className="truncate text-base font-bold tracking-tight text-[#0B2580]">
                 {user?.firstName} {user?.lastName}
               </h4>
               <p className="truncate text-sm text-[#53647C]">{user?.email}</p>
               {user?.studentIdNumber && (
-                <p className="mt-2 inline-flex items-center rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#1246C8] tabular-nums">
+                <p className="mt-2 inline-flex items-center rounded-full bg-[#DCE8FF] px-2.5 py-1 text-[11px] font-semibold text-[#0B43D6] tabular-nums">
                   ID: {user.studentIdNumber}
                 </p>
               )}
@@ -511,7 +511,7 @@ export function StudentOverview() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-[#07152E]/60 backdrop-blur-sm z-[100]"
+              className="fixed inset-0 bg-[#051E6E]/60 backdrop-blur-sm z-[100]"
               onClick={() => setShowGradModal(false)}
             />
             <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 pointer-events-none">
@@ -523,7 +523,7 @@ export function StudentOverview() {
               >
                 <button
                   onClick={() => setShowGradModal(false)}
-                  className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#10264B]"
+                  className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-[#53647C] transition-colors hover:bg-[#F5F7FB] hover:text-[#0B2580]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -533,7 +533,7 @@ export function StudentOverview() {
                     <GraduationCap className="w-10 h-10 text-emerald-600" />
                     <Sparkles className="w-5 h-5 text-[#5B86FF] absolute -top-1 -right-1 animate-bounce" />
                   </div>
-                  <h2 className="text-2xl font-bold tracking-tightest text-[#10264B]">
+                  <h2 className="text-2xl font-bold tracking-tightest text-[#0B2580]">
                     Congratulations!
                   </h2>
                   <p className="text-emerald-700 font-semibold text-sm mt-1">

@@ -5,10 +5,10 @@
 @layer base {
   :root {
     /* Alpha Step Links brand palette (RGB triplets so Tailwind can apply alpha) */
-    --brand-blue: 18 70 200;
+    --brand-blue: 11 67 214;
     --brand-signal: 91 134 255;
-    --brand-navy: 16 38 75;
-    --brand-night: 7 21 46;
+    --brand-navy: 11 37 128;
+    --brand-night: 5 30 110;
     --brand-sky: 220 232 255;
     --brand-light-blue: 220 232 255;
     --brand-paper: 245 247 251;
@@ -16,6 +16,7 @@
     --brand-muted: 83 100 124;
     --brand-line: 220 226 235;
     --brand-gold: 170 133 70;
+    --brand-red: 226 11 47;
 
     --background: 255 255 255;
     --foreground: 23 43 73;
@@ -26,11 +27,11 @@
     --primary: var(--brand-blue);
     --primary-foreground: 255 255 255;
     --secondary: 245 247 251;
-    --secondary-foreground: 16 38 75;
+    --secondary-foreground: 11 37 128;
     --muted: 245 247 251;
     --muted-foreground: 83 100 124;
     --accent: 220 232 255;
-    --accent-foreground: 16 38 75;
+    --accent-foreground: 11 37 128;
     --destructive: 220 38 38;
     --destructive-foreground: 255 255 255;
     --border: 220 226 235;
@@ -61,7 +62,7 @@
   }
 
   ::selection {
-    background: #1246c8;
+    background: #0b43d6;
     color: #ffffff;
   }
 
@@ -87,7 +88,7 @@
     left: 1rem;
     z-index: 100;
     padding: 0.75rem 1.5rem;
-    background: #1246c8;
+    background: #0b43d6;
     color: #ffffff;
     font-weight: 600;
     border-radius: 4px;
@@ -96,13 +97,13 @@
 
   .skip-to-content:focus {
     top: 1rem;
-    outline: 3px solid #10264b;
+    outline: 3px solid #0b2580;
     outline-offset: 4px;
   }
 
   /* Global focus ring according to Alpha Step Links brand standards */
   :focus-visible {
-    outline: 3px solid #1246c8;
+    outline: 3px solid #0b43d6;
     outline-offset: 4px;
   }
 
@@ -173,7 +174,7 @@
   }
 
   .text-gradient-blue {
-    background: linear-gradient(100deg, #10264b 0%, #1246c8 60%, #5b86ff 100%);
+    background: linear-gradient(100deg, #0b2580 0%, #0b43d6 60%, #5b86ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -225,18 +226,18 @@
   .barcode {
     background-image: repeating-linear-gradient(
       90deg,
-      #10264b 0 2px,
+      #0b2580 0 2px,
       transparent 2px 4px,
-      #10264b 4px 5px,
+      #0b2580 4px 5px,
       transparent 5px 8px,
-      #10264b 8px 11px,
+      #0b2580 8px 11px,
       transparent 11px 12px
     );
   }
 
   /* Split-flap departure board character */
   .flap {
-    @apply inline-flex items-center justify-center rounded-[3px] bg-[#0B1C3A] font-mono font-semibold text-[#F5F7FB];
+    @apply inline-flex items-center justify-center rounded-[3px] bg-[#061F72] font-mono font-semibold text-[#F5F7FB];
     box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04), inset 0 1px 0 rgba(0, 0, 0, 0.4);
     position: relative;
   }
@@ -277,7 +278,7 @@
   }
 
   .action-button:hover {
-    @apply bg-[#0F3BAA] shadow-glow-lg;
+    @apply bg-[#0936B8] shadow-glow-lg;
   }
 }
 

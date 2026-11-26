@@ -110,14 +110,14 @@ export function StudentSidebar({
     <>
       {/* Sidebar aside */}
       <aside
-        className={`fixed left-0 top-0 h-full w-64 overflow-hidden bg-[#07152E] text-white border-r border-white/5 z-40 transition-transform duration-300 ease-out flex flex-col justify-between ${
+        className={`fixed left-0 top-0 h-full w-64 overflow-hidden bg-[#051E6E] text-white border-r border-white/5 z-40 transition-transform duration-300 ease-out flex flex-col justify-between ${
           mobileMenuOpen
             ? "translate-x-0"
             : "-translate-x-full lg:translate-x-0"
         }`}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 z-0 bg-chart-grid mask-fade-b opacity-70" />
-        <div aria-hidden className="pointer-events-none absolute -left-24 -top-28 z-0 h-72 w-72 rounded-full bg-[#1246C8]/35 blur-[90px]" />
+        <div aria-hidden className="pointer-events-none absolute -left-24 -top-28 z-0 h-72 w-72 rounded-full bg-[#0B43D6]/35 blur-[90px]" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-24 z-0 h-64 w-64 rounded-full bg-[#5B86FF]/15 blur-[90px]" />
 
         <div className="relative z-10 flex flex-col flex-1 overflow-y-auto px-3 pt-6 pb-4">
@@ -128,7 +128,7 @@ export function StudentSidebar({
               const nameParts = (user.enrolledByAgent?.agentName || "").split(" ").filter(Boolean);
               const initials = nameParts.map((p: string) => p[0]).join("").toUpperCase().slice(0, 2) || "AG";
               return (
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-[11px] font-bold text-white ring-2 ring-white/15 shadow-glow" title={user.enrolledByAgent?.agentName || "Agent"}>
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-[11px] font-bold text-white ring-2 ring-white/15 shadow-glow" title={user.enrolledByAgent?.agentName || "Agent"}>
                   {initials}
                 </div>
               );
@@ -165,12 +165,12 @@ export function StudentSidebar({
                         className={({ isActive }) =>
                           `group flex items-center gap-3 rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors ${
                             isActive
-                              ? "bg-white text-[#10264B] shadow-subtle"
+                              ? "bg-white text-[#0B2580] shadow-subtle"
                               : "text-white/70 hover:bg-white/[0.06] hover:text-white"
                           }`
                         }
                       >
-                        <Icon className="h-[18px] w-[18px] shrink-0 group-aria-[current=page]:text-[#1246C8]" />
+                        <Icon className="h-[18px] w-[18px] shrink-0 group-aria-[current=page]:text-[#0B43D6]" />
                         {item.label}
                       </NavLink>
                     );
@@ -192,7 +192,7 @@ export function StudentSidebar({
         <div className="relative z-10 border-t border-white/10 p-3">
           <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1246C8] text-xs font-bold text-white">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B43D6] text-xs font-bold text-white">
                 {initials}
               </div>
               <div className="min-w-0">
@@ -231,7 +231,7 @@ export function StudentSidebar({
       {/* Mobile overlay */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-[#07152E]/60 backdrop-blur-sm z-30 transition-opacity"
+          className="lg:hidden fixed inset-0 bg-[#051E6E]/60 backdrop-blur-sm z-30 transition-opacity"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}

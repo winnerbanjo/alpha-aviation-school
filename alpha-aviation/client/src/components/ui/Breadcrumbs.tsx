@@ -47,7 +47,7 @@ export function Breadcrumbs({ items, className, isDark = false }: BreadcrumbsPro
                     aria-current="page"
                     className={cn(
                       "font-semibold",
-                      isDark ? "text-white" : "text-[#10264B]"
+                      isDark ? "text-white" : "text-[#0B2580]"
                     )}
                   >
                     {item.label.toUpperCase()}

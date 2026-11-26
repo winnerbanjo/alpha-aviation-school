@@ -72,7 +72,7 @@ export function DocumentUploader() {
     >
       <Card>
         <CardHeader>
-          <span className="eyebrow text-[#1246C8]">Identity</span>
+          <span className="eyebrow text-[#0B43D6]">Identity</span>
           <CardTitle>ID/Passport Upload</CardTitle>
           <CardDescription>
             Upload a photo of your ID or Passport for school records
@@ -111,14 +111,14 @@ export function DocumentUploader() {
               onDrop={handleDrop}
               className={`rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
                 dragActive
-                  ? "border-[#1246C8] bg-[#1246C8]/5"
-                  : "border-[#DCE2EB] bg-[#F5F7FB] hover:border-[#1246C8]/50"
+                  ? "border-[#0B43D6] bg-[#0B43D6]/5"
+                  : "border-[#DCE2EB] bg-[#F5F7FB] hover:border-[#0B43D6]/50"
               }`}
             >
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#1246C8]">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE8FF] text-[#0B43D6]">
                 <ImageIcon className="w-6 h-6" />
               </div>
-              <p className="mb-2 text-sm font-semibold text-[#10264B]">
+              <p className="mb-2 text-sm font-semibold text-[#0B2580]">
                 Drop your ID/Passport photo here
               </p>
               <p className="mb-4 text-xs text-[#53647C]">or click to browse</p>

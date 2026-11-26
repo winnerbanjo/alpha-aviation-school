@@ -138,7 +138,7 @@ export function Sidebar({ role }: SidebarProps) {
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
                       isActive
-                        ? "bg-[#1239B8]/20 text-white border-l-2 border-[#1239B8] font-semibold"
+                        ? "bg-[#0A3CC6]/20 text-white border-l-2 border-[#0A3CC6] font-semibold"
                         : "text-slate-300 hover:bg-slate-800 hover:text-white hover:scale-[1.02]"
                     }`
                   }

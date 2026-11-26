@@ -12,7 +12,7 @@ const destinations = [
 
 export function NotFound() {
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#07152E] px-4 pb-20 pt-36 text-white">
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#051E6E] px-4 pb-20 pt-36 text-white">
       <NoIndexSEO title="Page not found" description="The page you were looking for has moved or no longer exists." url="/" />
       <BackgroundVideo name="airport-operations-model" tone="deep" showControl={false} className="opacity-60" />
 
@@ -34,7 +34,7 @@ export function NotFound() {
             <li key={d.href}>
               <Link
                 to={d.href}
-                className="group block rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-left backdrop-blur-md transition-colors hover:border-[#5B86FF] hover:bg-[#1246C8]"
+                className="group block rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-left backdrop-blur-md transition-colors hover:border-[#5B86FF] hover:bg-[#0B43D6]"
               >
                 <span className="flap px-2 py-1 text-xs tracking-[0.14em]">{d.code}</span>
                 <span className="mt-3 block text-sm font-semibold">{d.label} →</span>
