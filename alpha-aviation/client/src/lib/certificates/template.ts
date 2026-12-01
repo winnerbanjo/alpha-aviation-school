@@ -32,11 +32,11 @@ export const CERTIFICATE_TEMPLATE = {
   accreditations: {
     heading: "Accreditations & Partners",
     items: [
-      { mark: "NCAA", logo: "/images/accreditations/ncaa.png" },
-      { mark: "IATA", logo: "/images/accreditations/iata.png" },
-      { mark: "SDC", logo: "/images/accreditations/sdc.png" },
-      { mark: "ACTE", logo: "/images/accreditations/acte.png" },
-      { mark: "CPD", logo: "/images/accreditations/cpd.png" },
+      { mark: "NCAA", logo: "/images/accreditations/ncaa.png", caption: ["Nigerian Civil", "Aviation Authority"] },
+      { mark: "IATA", logo: "/images/accreditations/iata.png", caption: ["International Air", "Transport Association"] },
+      { mark: "SDC", logo: "/images/accreditations/sdc.png", caption: ["Skill Development", "Council Canada"] },
+      { mark: "ACTE", logo: "/images/accreditations/acte.png", caption: ["Association for Career &", "Technical Education (USA)"] },
+      { mark: "CPD", logo: "/images/accreditations/cpd.png", caption: ["The CPD Certification", "Service (UK)"] },
     ],
   },
 } as const;
