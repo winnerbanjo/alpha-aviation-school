@@ -158,7 +158,7 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
     paper: id("paper"),
   };
   const ACC = TPL.accreditations;
-  const slot = { w: 108, h: 36, gap: 48 };
+  const slot = { w: 150, h: 50, gap: 36 };
   const accStart = CENTER_X - (ACC.items.length * slot.w + (ACC.items.length - 1) * slot.gap) / 2;
   const K = FRAME.keyline;
   const meta = [
@@ -301,8 +301,8 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
       <QrMark url={data.verifyUrl} code={data.verificationCode} />
 
       {/* Accreditations */}
-      <Rule x1={META.x} y1={1050} x2={W - META.x} y2={1050} thickness={0.8} fill={`url(#${ids.goldFade})`} />
-      <text x={tracked(10, 0.3)} y={1074} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10} letterSpacing={3} fill={C.muted}>
+      <Rule x1={META.x} y1={1044} x2={W - META.x} y2={1044} thickness={0.8} fill={`url(#${ids.goldFade})`} />
+      <text x={tracked(10, 0.3)} y={1064} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10} letterSpacing={3} fill={C.muted}>
         {ACC.heading.toUpperCase()}
       </text>
       {ACC.items.map((item, i) => (
@@ -311,12 +311,12 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
           mark={item.mark}
           logo={assets.accreditationLogos?.[item.mark]}
           x={accStart + i * (slot.w + slot.gap)}
-          y={1084}
+          y={1074}
           w={slot.w}
           h={slot.h}
         />
       ))}
-      <text x={CENTER_X} y={1142} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={500} fontSize={10.5} letterSpacing={0.8} fill={C.muted}>
+      <text x={CENTER_X} y={1146} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={500} fontSize={10.5} letterSpacing={0.8} fill={C.muted}>
         {TPL.institution.website}
         <tspan fill={C.gold}>{"   \u00B7   "}</tspan>
         EU Participant Register PIC {TPL.institution.euPic}
