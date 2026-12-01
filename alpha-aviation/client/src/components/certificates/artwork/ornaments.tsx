@@ -203,3 +203,108 @@ export function GoldSeal({
     </g>
   );
 }
+
+// ─── Security-paper patterns ─────────────────────────────────────────────────
+
+/** Interlaced sine strands along a straight run, in local coords: x from 0 to `length`, centred on y = 0. */
+const ropePath = (length: number, amplitude: number, wavelength: number, strands: number) => {
+  const waves = Math.max(1, Math.round(length / wavelength));
+  const lambda = length / waves;
+  const steps = waves * 14;
+  let d = "";
+  for (let k = 0; k < strands; k += 1) {
+    const phase = (k * 2 * Math.PI) / strands;
+    for (let i = 0; i <= steps; i += 1) {
+      const x = (i / steps) * length;
+      const y = amplitude * Math.sin((2 * Math.PI * x) / lambda + phase);
+      d += `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(2)}`;
+    }
+  }
+  return d;
+};
+
+/**
+ * Engraved border: a tinted band between two gold keylines, filled with a gold
+ * and navy guilloché rope, with navy corner blocks covering the joins.
+ */
+export function GuillocheBorder({
+  width,
+  height,
+  outer,
+  inner,
+  ids,
+}: {
+  width: number;
+  height: number;
+  outer: number;
+  inner: number;
+  ids: { gold: string };
+}) {
+  const band = inner - outer;
+  const mid = (outer + inner) / 2;
+  const across = width - inner * 2;
+  const down = height - inner * 2;
+  const goldRope = { across: ropePath(across, band * 0.3, 26, 3), down: ropePath(down, band * 0.3, 26, 3) };
+  const navyRope = { across: ropePath(across, band * 0.16, 13, 2), down: ropePath(down, band * 0.16, 13, 2) };
+  const sides = [
+    { t: `translate(${inner} ${mid})`, run: "across" as const },
+    { t: `translate(${inner} ${height - mid})`, run: "across" as const },
+    { t: `translate(${mid} ${inner}) rotate(90)`, run: "down" as const },
+    { t: `translate(${width - mid} ${inner}) rotate(90)`, run: "down" as const },
+  ];
+  const corners = [
+    [outer, outer],
+    [width - inner, outer],
+    [outer, height - inner],
+    [width - inner, height - inner],
+  ];
+  return (
+    <g>
+      <path
+        d={`M${outer} ${outer}H${width - outer}V${height - outer}H${outer}Z M${inner} ${inner}V${height - inner}H${width - inner}V${inner}Z`}
+        fill="#EFE5CC"
+        fillOpacity={0.55}
+        fillRule="evenodd"
+      />
+      {sides.map(({ t, run }) => (
+        <g key={t} transform={t} fill="none">
+          <path d={navyRope[run]} stroke={C.navy} strokeOpacity={0.28} strokeWidth={0.7} />
+          <path d={goldRope[run]} stroke={C.gold} strokeOpacity={0.9} strokeWidth={0.9} />
+        </g>
+      ))}
+      <rect x={outer} y={outer} width={width - outer * 2} height={height - outer * 2} fill="none" stroke={`url(#${ids.gold})`} strokeWidth={2} />
+      <rect x={inner} y={inner} width={width - inner * 2} height={height - inner * 2} fill="none" stroke={`url(#${ids.gold})`} strokeWidth={1.4} />
+      {corners.map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          <rect x={x} y={y} width={band} height={band} fill={C.night} stroke={`url(#${ids.gold})`} strokeWidth={1.4} />
+          <rect x={x + band * 0.2} y={y + band * 0.2} width={band * 0.6} height={band * 0.6} fill="none" stroke={C.goldLight} strokeWidth={0.8} />
+          <Star cx={x + band / 2} cy={y + band / 2} r={band * 0.22} fill={C.goldLight} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Small gold flourish set just inside each inner corner of the border. */
+export function CornerFlourishes({ width, height, inset }: { width: number; height: number; inset: number }) {
+  const flips = [
+    "",
+    `translate(${width} 0) scale(-1 1)`,
+    `translate(0 ${height}) scale(1 -1)`,
+    `translate(${width} ${height}) scale(-1 -1)`,
+  ];
+  const a = inset + 14;
+  return (
+    <g fill="none" stroke={C.gold} strokeLinecap="round">
+      {flips.map((t) => (
+        <g key={t || "tl"} transform={t || undefined}>
+          <path d={`M${a} ${a + 86} V${a} H${a + 86}`} strokeWidth={1.4} />
+          <path d={`M${a + 8} ${a + 44} C${a + 8} ${a + 22} ${a + 22} ${a + 8} ${a + 44} ${a + 8}`} strokeWidth={1} strokeOpacity={0.8} />
+          <circle cx={a + 86} cy={a} r={2.4} fill={C.gold} stroke="none" />
+          <circle cx={a} cy={a + 86} r={2.4} fill={C.gold} stroke="none" />
+          <rect x={a - 4} y={a - 4} width={8} height={8} transform={`rotate(45 ${a} ${a})`} fill={C.gold} stroke="none" />
+        </g>
+      ))}
+    </g>
+  );
+}

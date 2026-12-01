@@ -2,12 +2,20 @@ import { forwardRef } from "react";
 import { CERT_FONT } from "@/lib/certificates/fonts";
 import { CANVAS, CENTER_X, QR_BOX, type CertificateLayout } from "@/lib/certificates/layout";
 import type { CertificateAssets, CertificateWatermark } from "@/lib/certificates/preview";
-import { buildQrGeometry } from "@/lib/certificates/qr";
+import { rosettePath, securityWavesPath } from "@/lib/certificates/patterns";
+import { buildQrGeometry, placeQr } from "@/lib/certificates/qr";
 import { signatureFor } from "@/lib/certificates/signatures";
 import { CERTIFICATE_TEMPLATE as TPL, CERT_COLORS as C } from "@/lib/certificates/template";
 import type { CertificateArtworkData } from "@/lib/certificates/types";
 import { formatVerificationCode } from "@/lib/certificates/validation";
-import { BrandSymbol, Crest, GoldSeal, Rule } from "./ornaments";
+import {
+  BrandSymbol,
+  CornerFlourishes,
+  Crest,
+  GoldSeal,
+  GuillocheBorder,
+  Rule,
+} from "./ornaments";
 
 interface CertificateArtworkProps {
   data: CertificateArtworkData;
@@ -29,86 +37,49 @@ const WATERMARK_TEXT: Record<Exclude<CertificateWatermark, null>, string> = {
   superseded: "SUPERSEDED",
 };
 
-/** Frame insets: navy edge, then a double gold keyline. */
-const FRAME = { edge: 20, outer: 36, inner: 44 };
+/** Frame insets: navy edge, engraved border band, then a fine inner keyline. */
+const FRAME = { edge: 20, outer: 32, inner: 72, keyline: 82 };
 
 /** Signature row: rule baseline and the two signature centres, symmetric about the seal. */
-const SIG = { ruleY: 962, offset: 340 };
+const SIG = { ruleY: 930, offset: 310 };
+
+/** Certificate ID and completion date, stacked left of the signature row. */
+const META = { x: 128, labelY: 898, valueY: 922, step: 52 };
 
 /** Centred text with tracking is nudged by half a space: browsers add tracking after the last glyph too. */
 const tracked = (size: number, em: number) => CENTER_X + (size * em) / 2;
 
-function QrMark({ url, code, symbolHref, ids }: { url?: string | null; code?: string | null; symbolHref: string; ids: { clip: string } }) {
+function QrMark({ url, code }: { url?: string | null; code?: string | null }) {
   const { x, y, size } = QR_BOX;
+  const card = (
+    <rect x={x} y={y} width={size} height={size} rx={6} fill="#FFFFFF" stroke={C.gold} strokeOpacity={0.7} strokeWidth={1.2} />
+  );
+  const caption = (
+    <text x={x + size / 2 + 1} y={y + size + 22} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={700} fontSize={11} letterSpacing={2.2} fill={C.navy}>
+      SCAN TO VERIFY
+    </text>
+  );
   if (!url) {
     return (
       <g>
-        <rect x={x} y={y} width={size} height={size} rx={10} fill="#FFFFFF" stroke={C.line} strokeWidth={2} strokeDasharray="6 6" />
-        <g opacity={0.35} fill={C.navy}>
-          {[0, 1, 2].map((i) => {
-            const fx = i === 1 ? x + size - 46 : x + 14;
-            const fy = i === 2 ? y + size - 46 : y + 14;
-            return (
-              <g key={i}>
-                <rect x={fx} y={fy} width={32} height={32} rx={7} fill="none" stroke={C.navy} strokeWidth={5} />
-                <rect x={fx + 10} y={fy + 10} width={12} height={12} rx={3} />
-              </g>
-            );
-          })}
-        </g>
-        <text x={x + size / 2} y={y + size / 2 + 26} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={11} fill={C.muted}>
+        {card}
+        <rect x={x + 12} y={y + 12} width={size - 24} height={size - 24} fill="none" stroke={C.line} strokeWidth={1.5} strokeDasharray="5 5" />
+        <text x={x + size / 2} y={y + size / 2 + 4} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={11} fill={C.muted}>
           Generated on issue
         </text>
-        <text x={x + size / 2} y={y + size + 21} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={800} fontSize={12} letterSpacing={2} fill={C.navy}>
-          SCAN TO VERIFY
-        </text>
+        {caption}
       </g>
     );
   }
-
   const qr = buildQrGeometry(url);
-  const quiet = 2;
-  const unit = size / (qr.size + quiet * 2);
-  const ox = x + quiet * unit;
-  const oy = y + quiet * unit;
+  const at = placeQr(qr.size);
   return (
     <g>
-      <rect x={x} y={y} width={size} height={size} rx={8} fill="#FFFFFF" stroke={C.line} strokeWidth={1.5} />
-      <path d={qr.modulesPath} transform={`translate(${ox} ${oy}) scale(${unit})`} fill={C.navy} />
-      {qr.finders.map(([fc, fr], i) => (
-        <g key={i} transform={`translate(${ox + fc * unit} ${oy + fr * unit})`}>
-          <rect x={unit * 0.5} y={unit * 0.5} width={unit * 6} height={unit * 6} rx={unit * 1.6} fill="none" stroke={C.navy} strokeWidth={unit} />
-          <rect x={unit * 2} y={unit * 2} width={unit * 3} height={unit * 3} rx={unit * 0.8} fill={C.blue} />
-        </g>
-      ))}
-      {qr.logo && (
-        <g>
-          <rect
-            x={ox + qr.logo.x * unit + unit * 0.35}
-            y={oy + qr.logo.y * unit + unit * 0.35}
-            width={qr.logo.size * unit - unit * 0.7}
-            height={qr.logo.size * unit - unit * 0.7}
-            rx={unit * 1.4}
-            fill="#FFFFFF"
-          />
-          <clipPath id={ids.clip}>
-            <rect x={ox + qr.logo.x * unit} y={oy + qr.logo.y * unit} width={qr.logo.size * unit} height={qr.logo.size * unit} />
-          </clipPath>
-          <g clipPath={`url(#${ids.clip})`}>
-            <BrandSymbol
-              href={symbolHref}
-              x={ox + qr.logo.x * unit + unit * 1.1}
-              y={oy + (qr.logo.y + qr.logo.size / 2) * unit - ((qr.logo.size - 2.2) * unit * BrandSymbol.aspect) / 2}
-              width={(qr.logo.size - 2.2) * unit}
-            />
-          </g>
-        </g>
-      )}
-      <text x={x + size / 2} y={y + size + 21} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={800} fontSize={12} letterSpacing={2} fill={C.navy}>
-        SCAN TO VERIFY
-      </text>
+      {card}
+      <path d={qr.path} transform={`translate(${at.x} ${at.y}) scale(${at.unit})`} fill={C.night} shapeRendering="crispEdges" />
+      {caption}
       {code && (
-        <text x={x + size / 2} y={y + size + 37} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={11} letterSpacing={1} fill={C.muted}>
+        <text x={x + size / 2} y={y + size + 39} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10.5} letterSpacing={1.2} fill={C.muted}>
           {formatVerificationCode(code)}
         </text>
       )}
@@ -187,13 +158,13 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
     paper: id("paper"),
   };
   const ACC = TPL.accreditations;
-  const slot = { w: 118, h: 46, gap: 44 };
+  const slot = { w: 108, h: 36, gap: 48 };
   const accStart = CENTER_X - (ACC.items.length * slot.w + (ACC.items.length - 1) * slot.gap) / 2;
+  const K = FRAME.keyline;
   const meta = [
-    ["Certificate ID", layout.meta.serial],
-    ["Date of Completion", layout.meta.date],
-    ["Mode of Training", layout.meta.mode],
-  ] as const;
+    { label: "Certificate ID", value: layout.meta.serial, pending: !data.serial },
+    { label: "Date of Completion", value: layout.meta.date, pending: false },
+  ];
 
   return (
     <svg
@@ -230,48 +201,44 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
           <stop offset="0" stopColor="#1A3A78" />
           <stop offset="1" stopColor={C.night} />
         </radialGradient>
-        <radialGradient id={ids.paper} cx="0.5" cy="0.42" r="0.8">
+        <radialGradient id={ids.paper} cx="0.5" cy="0.45" r="0.8">
           <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#F6F2E8" />
+          <stop offset="0.65" stopColor="#FBF8F1" />
+          <stop offset="1" stopColor="#F1EADA" />
         </radialGradient>
       </defs>
 
-      {/* Frame: slim navy edge, ivory paper, double gold keyline */}
+      {/* Paper and security background */}
       <rect width={W} height={H} fill={C.night} />
       <rect x={FRAME.edge} y={FRAME.edge} width={W - FRAME.edge * 2} height={H - FRAME.edge * 2} fill={`url(#${ids.paper})`} />
-      <rect x={FRAME.outer} y={FRAME.outer} width={W - FRAME.outer * 2} height={H - FRAME.outer * 2} fill="none" stroke={`url(#${ids.gold})`} strokeWidth={2} />
-      <rect x={FRAME.inner} y={FRAME.inner} width={W - FRAME.inner * 2} height={H - FRAME.inner * 2} fill="none" stroke={C.gold} strokeOpacity={0.5} strokeWidth={0.8} />
-      {[
-        [FRAME.outer, FRAME.outer],
-        [W - FRAME.outer, FRAME.outer],
-        [FRAME.outer, H - FRAME.outer],
-        [W - FRAME.outer, H - FRAME.outer],
-      ].map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x - 6} y={y - 6} width={12} height={12} transform={`rotate(45 ${x} ${y})`} fill={C.gold} />
-      ))}
+      <path d={securityWavesPath(K, K, W - K * 2, H - K * 2)} fill="none" stroke={C.blue} strokeOpacity={0.05} strokeWidth={0.7} />
+      <path d={rosettePath()} transform={`translate(${CENTER_X} 640)`} fill="none" stroke={C.blue} strokeOpacity={0.075} strokeWidth={0.8} />
+      <BrandSymbol href={assets.symbolBlue} x={CENTER_X - 210} y={640 - 210 * BrandSymbol.aspect} width={420} opacity={0.04} />
 
-      {/* Faint brand mark behind the award text */}
-      <BrandSymbol href={assets.symbolBlue} x={CENTER_X - 290} y={690 - 290 * BrandSymbol.aspect} width={580} opacity={0.035} />
+      {/* Engraved border */}
+      <GuillocheBorder width={W} height={H} outer={FRAME.outer} inner={FRAME.inner} ids={{ gold: ids.gold }} />
+      <rect x={K} y={K} width={W - K * 2} height={H - K * 2} fill="none" stroke={C.gold} strokeOpacity={0.55} strokeWidth={0.8} />
+      <CornerFlourishes width={W} height={H} inset={K} />
 
       {/* Header */}
-      <Crest cx={CENTER_X} cy={142} r={54} symbolHref={assets.symbolWhite} ids={{ navy: ids.navy, gold: ids.gold }} />
-      <text x={tracked(30, 0.14)} y={262} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={700} fontSize={30} letterSpacing={30 * 0.14} fill={C.navy}>
+      <Crest cx={CENTER_X} cy={158} r={46} symbolHref={assets.symbolWhite} ids={{ navy: ids.navy, gold: ids.gold }} />
+      <text x={tracked(28, 0.14)} y={262} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={700} fontSize={28} letterSpacing={28 * 0.14} fill={C.navy}>
         {TPL.institution.name.toUpperCase()}
       </text>
-      <text x={tracked(11.5, 0.32)} y={292} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={11.5} letterSpacing={11.5 * 0.32} fill={C.goldDeep}>
+      <text x={tracked(11.5, 0.32)} y={290} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={11.5} letterSpacing={11.5 * 0.32} fill={C.goldDeep}>
         {TPL.institution.memberLine.toUpperCase()}
       </text>
 
       {/* Title */}
-      <text x={tracked(layout.title.size, 0.16)} y={410} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={layout.title.size} letterSpacing={layout.title.size * 0.16} fill={C.navy}>
+      <text x={tracked(layout.title.size, 0.16)} y={394} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={layout.title.size} letterSpacing={layout.title.size * 0.16} fill={C.navy}>
         {layout.title.text}
       </text>
-      <text x={tracked(22, 0.45)} y={462} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={22} letterSpacing={22 * 0.45} fill={C.gold}>
+      <text x={tracked(22, 0.45)} y={442} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={22} letterSpacing={22 * 0.45} fill={C.gold}>
         {layout.subtitle}
       </text>
-      <Rule x1={CENTER_X - layout.subtitleHalfWidth - 110} y1={454} x2={CENTER_X - layout.subtitleHalfWidth - 24} y2={454} thickness={1.2} fill={C.gold} />
-      <Rule x1={CENTER_X + layout.subtitleHalfWidth + 24} y1={454} x2={CENTER_X + layout.subtitleHalfWidth + 110} y2={454} thickness={1.2} fill={C.gold} />
-      <text x={tracked(12.5, 0.36)} y={532} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={12.5} letterSpacing={12.5 * 0.36} fill={C.muted}>
+      <Rule x1={CENTER_X - layout.subtitleHalfWidth - 110} y1={434} x2={CENTER_X - layout.subtitleHalfWidth - 24} y2={434} thickness={1.2} fill={C.gold} />
+      <Rule x1={CENTER_X + layout.subtitleHalfWidth + 24} y1={434} x2={CENTER_X + layout.subtitleHalfWidth + 110} y2={434} thickness={1.2} fill={C.gold} />
+      <text x={tracked(12.5, 0.36)} y={510} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={12.5} letterSpacing={12.5 * 0.36} fill={C.muted}>
         THIS IS TO CERTIFY THAT
       </text>
 
@@ -310,34 +277,32 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
       ))}
 
       {/* Footer row — registry details, signatures and seal, verification */}
-      <g>
-        {meta.map(([label, value], i) => (
-          <g key={label}>
-            <text x={104} y={896 + i * 50} fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10.5} letterSpacing={1.6} fill={C.muted}>
-              {label.toUpperCase()}
-            </text>
-            <text
-              x={104}
-              y={918 + i * 50}
-              fontFamily={CERT_FONT.sans}
-              fontWeight={600}
-              fontSize={layout.meta.valueSize}
-              fill={!data.serial && i === 0 ? C.muted : C.navy}
-              fontStyle={!data.serial && i === 0 ? "italic" : "normal"}
-            >
-              {value}
-            </text>
-          </g>
-        ))}
-      </g>
+      {meta.map((m, i) => (
+        <g key={m.label}>
+          <text x={META.x} y={META.labelY + i * META.step} fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10.5} letterSpacing={1.6} fill={C.muted}>
+            {m.label.toUpperCase()}
+          </text>
+          <text
+            x={META.x}
+            y={META.valueY + i * META.step}
+            fontFamily={CERT_FONT.sans}
+            fontWeight={600}
+            fontSize={layout.meta.valueSize}
+            fill={m.pending ? C.muted : C.navy}
+            fontStyle={m.pending ? "italic" : "normal"}
+          >
+            {m.value}
+          </text>
+        </g>
+      ))}
       {layout.signatures[0] && <Signature cx={CENTER_X - SIG.offset} sig={layout.signatures[0]} />}
       {layout.signatures[1] && <Signature cx={CENTER_X + SIG.offset} sig={layout.signatures[1]} />}
-      <GoldSeal cx={CENTER_X} cy={958} r={66} symbolHref={assets.symbolWhite} ids={{ gold: ids.gold, goldDeep: ids.goldDeep }} />
-      <QrMark url={data.verifyUrl} code={data.verificationCode} symbolHref={assets.symbolBlue} ids={{ clip: id("qr-logo") }} />
+      <GoldSeal cx={CENTER_X} cy={920} r={60} symbolHref={assets.symbolWhite} ids={{ gold: ids.gold, goldDeep: ids.goldDeep }} />
+      <QrMark url={data.verifyUrl} code={data.verificationCode} />
 
       {/* Accreditations */}
-      <Rule x1={104} y1={1068} x2={W - 104} y2={1068} thickness={0.8} fill={`url(#${ids.goldFade})`} />
-      <text x={tracked(10, 0.3)} y={1096} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10} letterSpacing={3} fill={C.muted}>
+      <Rule x1={META.x} y1={1050} x2={W - META.x} y2={1050} thickness={0.8} fill={`url(#${ids.goldFade})`} />
+      <text x={tracked(10, 0.3)} y={1074} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10} letterSpacing={3} fill={C.muted}>
         {ACC.heading.toUpperCase()}
       </text>
       {ACC.items.map((item, i) => (
@@ -346,12 +311,12 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
           mark={item.mark}
           logo={assets.accreditationLogos?.[item.mark]}
           x={accStart + i * (slot.w + slot.gap)}
-          y={1110}
+          y={1084}
           w={slot.w}
           h={slot.h}
         />
       ))}
-      <text x={CENTER_X} y={1182} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={500} fontSize={10.5} letterSpacing={0.8} fill={C.muted}>
+      <text x={CENTER_X} y={1142} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={500} fontSize={10.5} letterSpacing={0.8} fill={C.muted}>
         {TPL.institution.website}
         <tspan fill={C.gold}>{"   \u00B7   "}</tspan>
         EU Participant Register PIC {TPL.institution.euPic}

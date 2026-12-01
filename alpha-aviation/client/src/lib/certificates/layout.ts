@@ -1,5 +1,5 @@
 import { CERT_FONT } from "./fonts";
-import { DEFAULT_SIGNATORIES, TYPE_COPY, DELIVERY_LABELS } from "./template";
+import { DEFAULT_SIGNATORIES, TYPE_COPY } from "./template";
 import type { CertificateArtworkData, Signatory } from "./types";
 import { formatCertificateDate, printedName } from "./validation";
 
@@ -7,8 +7,8 @@ import { formatCertificateDate, printedName } from "./validation";
 export const CANVAS = { width: 1754, height: 1240 } as const;
 export const CENTER_X = CANVAS.width / 2;
 
-/** QR placement, shared by the artwork and the PDF exporter (clickable link area). */
-export const QR_BOX = { x: 1522, y: 872, size: 128 };
+/** QR card, shared by the artwork and the PDF exporter (vector code and clickable link). */
+export const QR_BOX = { x: 1478, y: 846, size: 148 };
 
 interface FontSpec {
   family: string;
@@ -113,7 +113,7 @@ export interface CertificateLayout {
   lead: { text: string; y: number; size: number };
   programmes: { lines: TextLine[]; size: number };
   body: { lines: TextLine[]; size: number };
-  meta: { serial: string; date: string; mode: string; valueSize: number };
+  meta: { serial: string; date: string; valueSize: number };
   signatures: Array<Signatory & { script: string; scriptSize: number; nameSize: number }>;
 }
 
@@ -126,9 +126,9 @@ export const LAYOUT_LIMITS = {
   programmeWidth: 860,
   bodyWidth: 820,
   /** Baseline of "THIS IS TO CERTIFY THAT"; the flexible stack starts below it. */
-  stackTop: 532,
+  stackTop: 510,
   /** Lowest baseline the stack may use before the signature row. */
-  stackBottom: 868,
+  stackBottom: 836,
 };
 
 const HONORIFICS = /^(dr|prof|professor|mr|mrs|ms|miss|engr|chief|sir|dame|rev|hon)\.?\s+/i;
@@ -219,10 +219,7 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
   const metaSpec: FontSpec = { family: CERT_FONT.sans, weight: 600, size: 16 };
   const serial = data.serial || "Assigned on issue";
   const date = formatCertificateDate(data.completionDate) || "—";
-  const mode = DELIVERY_LABELS[data.deliveryMode] ?? "—";
-  const valueSize = Math.min(
-    ...[serial, date, mode].map((v) => fitSize(v, metaSpec, 250, 12)),
-  );
+  const valueSize = Math.min(...[serial, date].map((v) => fitSize(v, metaSpec, 250, 12)));
 
   const signatories = (data.signatories?.length ? data.signatories : DEFAULT_SIGNATORIES).slice(0, 2);
   const signatures = signatories.map((s) => {
@@ -257,7 +254,7 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
       lines: placed.bodyLines.map((text, i) => ({ text, y: placed.bodyYs[i] })),
       size: placed.bodySize,
     },
-    meta: { serial, date, mode, valueSize },
+    meta: { serial, date, valueSize },
     signatures,
   };
 };
