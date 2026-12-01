@@ -42,6 +42,63 @@ For development with auto-reload:
 npm run dev
 ```
 
+## Maintenance scripts
+
+Run these from the `server/` folder. They read `MONGODB_URI` from `server/.env` (or the environment) and act on whatever database it points at, so check it before running anything that writes. No script contains credentials: emails and passwords come from flags or environment variables, and passwords are never printed.
+
+### Create or reset an admin (`scripts/createAdmin.js`)
+
+Put the password in an environment variable rather than on the command line, so it stays out of shell history.
+
+PowerShell:
+```powershell
+$env:CREATE_ADMIN_PASSWORD = Read-Host "Admin password"
+node scripts/createAdmin.js --email admin@example.com --first-name Jane --last-name Doe
+Remove-Item Env:CREATE_ADMIN_PASSWORD
+```
+
+bash:
+```bash
+read -rs -p "Admin password: " CREATE_ADMIN_PASSWORD; export CREATE_ADMIN_PASSWORD; echo
+node scripts/createAdmin.js --email admin@example.com --first-name Jane --last-name Doe
+unset CREATE_ADMIN_PASSWORD
+```
+
+| Flag | Environment variable | Notes |
+| --- | --- | --- |
+| `--email` | `CREATE_ADMIN_EMAIL` | Required |
+| `--password` | `CREATE_ADMIN_PASSWORD` | Required, at least 12 characters. Prefer the variable |
+| `--first-name` | `CREATE_ADMIN_FIRST_NAME` | Required |
+| `--last-name` | `CREATE_ADMIN_LAST_NAME` | Optional |
+| `--level` | `CREATE_ADMIN_LEVEL` | `super` (default) or `standard` |
+| `--update` | | Reset the password, name and level of an existing admin |
+
+These are deliberately not `ADMIN_EMAIL`, which is the enrolment-alert inbox.
+
+The script never deletes accounts. If the email already belongs to an admin it stops without changing anything unless you pass `--update`; if it belongs to a student or agent it always refuses. Use `--update` to rotate an admin's password.
+
+### Check an account (`scripts/checkAdmin.js`)
+
+```bash
+node scripts/checkAdmin.js --email admin@example.com
+```
+
+Prints the account's role, name and whether it has a password set (never the password). The email can also come from `CHECK_ADMIN_EMAIL`. Exits with code 1 when there is no admin with that email.
+
+### Seed a local database (`scripts/seed.js`)
+
+**Deletes every user** in the target database, then creates `admin@alpha.com` and `student1@alpha.com` … `student5@alpha.com`, all with the password in `SEED_PASSWORD` (at least 8 characters). It refuses to run without `--confirm-wipe` and always refuses when `NODE_ENV=production`. Only point it at a local or throwaway database.
+
+```bash
+SEED_PASSWORD='choose-a-local-password' node scripts/seed.js --confirm-wipe
+```
+
+### Read-only and migration scripts
+
+- `scripts/checkUsers.js` lists every admin and student.
+- `scripts/checkStudents.js` lists students and flags invalid `status` values.
+- `scripts/migrateStatus.js` rewrites old student `status` values to the current set (writes to the database).
+
 ## Project Structure
 
 ```
