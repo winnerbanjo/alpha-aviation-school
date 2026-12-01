@@ -18,55 +18,28 @@ export const DEFAULT_SIGNATORIES: Signatory[] = [
 
 export const CERTIFICATE_TEMPLATE = {
   institution: {
-    name: "Alpha Step Links",
-    division: "Aviation School",
+    name: "Alpha Step Links Aviation School",
     memberLine: "A Member of Alpha Step Links Group",
-    pillars: ["Travels", "Training", "Business Growth"],
-    mission: "Building Global Talent for a Brighter Tomorrow",
-    sealTagline: "One Ecosystem. Endless Opportunities.",
-    closingTagline: ["Skills Today.", "Global Opportunities", "Tomorrow."],
-    website: `www.${siteConfig.domain}`,
-  },
-  partnerships: {
-    heading: ["Global Partnerships", "Global Opportunities"],
+    website: siteConfig.domain,
     euPic: "860971322",
-    euRegisterLabel: "EU Participant Register",
-    values: ["Engage", "Collaborate", "Empower"],
   },
   /**
    * Each body's official logo, served from client/public. Use the artwork each
    * organisation supplied with the accreditation (PNG with transparency, SVG or
    * WebP; at least 400px on the long side). Until a file exists at its path the
-   * certificate shows the lettered badge instead, so a missing logo never breaks issuing.
+   * certificate prints the body's initials instead, so a missing logo never breaks issuing.
    */
   accreditations: {
-    heading: ["International Accreditations", "& Partners"],
+    heading: "Accreditations & Partners",
     items: [
-      { mark: "NCAA", logo: "/images/accreditations/ncaa.png", lines: ["Nigerian Civil Aviation", "Authority"] },
-      { mark: "IATA", logo: "/images/accreditations/iata.png", lines: ["International Air", "Transport Association"] },
-      { mark: "SDC", logo: "/images/accreditations/sdc.png", lines: ["Skill Development", "Council Canada"] },
-      { mark: "ACTE", logo: "/images/accreditations/acte.png", lines: ["Association for Career", "and Technical", "Education (USA)"] },
-      { mark: "CPD", logo: "/images/accreditations/cpd.png", lines: ["The CPD Certification", "Service (UK)"] },
+      { mark: "NCAA", logo: "/images/accreditations/ncaa.png" },
+      { mark: "IATA", logo: "/images/accreditations/iata.png" },
+      { mark: "SDC", logo: "/images/accreditations/sdc.png" },
+      { mark: "ACTE", logo: "/images/accreditations/acte.png" },
+      { mark: "CPD", logo: "/images/accreditations/cpd.png" },
     ],
   },
-  network: {
-    heading: ["Our Global Partnership", "Network"],
-    items: [
-      { flag: "eu", name: "European Union", lines: ["PIC No: 860971322", "EU Participant Register"] },
-      { flag: "ca", name: "Canada", lines: ["Training & Workforce", "Development Partners"] },
-      { flag: "es", name: "Spain", lines: ["Internship & Training Partners"] },
-      { flag: "it", name: "Italy", lines: ["Training & Mobility Partners"] },
-      { flag: "de", name: "Germany", lines: ["Training & Mobility Partners"] },
-      { flag: "nl", name: "Netherlands", lines: ["Training & Mobility Partners"] },
-      { flag: "pt", name: "Portugal", lines: ["Training & Mobility Partners"] },
-    ] as Array<{ flag: FlagCode; name: string; lines: string[] }>,
-    more: { name: "And more global partners", lines: ["across Europe, North America,", "Africa, Middle East & Asia"] },
-  },
-  regions: ["Africa", "Europe", "North America", "Asia", "Middle East"],
-  seal: { top: "Global Skills", middle: ["Real", "Opportunities"] },
 } as const;
-
-export type FlagCode = "eu" | "ca" | "es" | "it" | "de" | "nl" | "pt";
 
 export const TYPE_COPY: Record<
   CertificateType,
@@ -91,9 +64,6 @@ export const TYPE_COPY: Record<
     body: "In recognition of committed participation and engagement throughout the programme activities in the above areas.",
   },
 };
-
-export const CONGRATULATIONS =
-  "We congratulate you on this achievement and wish you success in your global career journey.";
 
 export const DELIVERY_LABELS: Record<DeliveryMode, string> = {
   online: "Online/Virtual",

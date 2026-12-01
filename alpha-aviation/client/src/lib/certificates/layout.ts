@@ -1,5 +1,5 @@
 import { CERT_FONT } from "./fonts";
-import { CONGRATULATIONS, DEFAULT_SIGNATORIES, TYPE_COPY, DELIVERY_LABELS } from "./template";
+import { DEFAULT_SIGNATORIES, TYPE_COPY, DELIVERY_LABELS } from "./template";
 import type { CertificateArtworkData, Signatory } from "./types";
 import { formatCertificateDate, printedName } from "./validation";
 
@@ -8,7 +8,7 @@ export const CANVAS = { width: 1754, height: 1240 } as const;
 export const CENTER_X = CANVAS.width / 2;
 
 /** QR placement, shared by the artwork and the PDF exporter (clickable link area). */
-export const QR_BOX = { x: 84, y: 932, size: 136 };
+export const QR_BOX = { x: 1522, y: 872, size: 128 };
 
 interface FontSpec {
   family: string;
@@ -113,25 +113,22 @@ export interface CertificateLayout {
   lead: { text: string; y: number; size: number };
   programmes: { lines: TextLine[]; size: number };
   body: { lines: TextLine[]; size: number };
-  congratulations: { text: string; y: number; size: number };
   meta: { serial: string; date: string; mode: string; valueSize: number };
   signatures: Array<Signatory & { script: string; scriptSize: number; nameSize: number }>;
 }
 
-const NAME_SPEC: FontSpec = { family: CERT_FONT.name, weight: 700, size: 66, letterSpacing: 0.02 };
+const NAME_SPEC: FontSpec = { family: CERT_FONT.name, weight: 700, size: 70, letterSpacing: 0.02 };
 const PROGRAMME_SPEC: FontSpec = { family: CERT_FONT.serif, weight: 600, size: 26 };
-const BODY_SPEC: FontSpec = { family: CERT_FONT.serif, weight: 400, size: 20 };
-const CONGRATS_SPEC: FontSpec = { family: CERT_FONT.serif, weight: 400, style: "italic", size: 21 };
+const BODY_SPEC: FontSpec = { family: CERT_FONT.serif, weight: 400, style: "italic", size: 20 };
 
 export const LAYOUT_LIMITS = {
-  nameWidth: 960,
-  programmeWidth: 760,
-  bodyWidth: 740,
-  congratsWidth: 780,
+  nameWidth: 1000,
+  programmeWidth: 860,
+  bodyWidth: 820,
   /** Baseline of "THIS IS TO CERTIFY THAT"; the flexible stack starts below it. */
-  stackTop: 528,
+  stackTop: 532,
   /** Lowest baseline the stack may use before the signature row. */
-  stackBottom: 902,
+  stackBottom: 868,
 };
 
 const HONORIFICS = /^(dr|prof|professor|mr|mrs|ms|miss|engr|chief|sir|dame|rev|hon)\.?\s+/i;
@@ -178,15 +175,14 @@ const layoutProgrammes = (programmes: string[]) => {
 export const computeCertificateLayout = (data: CertificateArtworkData): CertificateLayout => {
   const copy = TYPE_COPY[data.type] ?? TYPE_COPY.completion;
 
-  const titleSpec: FontSpec = { family: CERT_FONT.display, weight: 700, size: 108, letterSpacing: 0.05 };
-  const title = { text: "CERTIFICATE", size: fitSize("CERTIFICATE", titleSpec, 900, 80) };
+  const titleSpec: FontSpec = { family: CERT_FONT.display, weight: 600, size: 88, letterSpacing: 0.16 };
+  const title = { text: "CERTIFICATE", size: fitSize("CERTIFICATE", titleSpec, 1000, 70) };
 
   const name = layoutName(data.fullName);
   const programmes = layoutProgrammes(data.programmes);
-  const congratsSize = fitSize(CONGRATULATIONS, CONGRATS_SPEC, LAYOUT_LIMITS.congratsWidth, 15);
 
   // Vertical stack. Gaps shrink, then body copy shrinks, until it clears the signature row.
-  const baseGaps = [36, 22, 36, 16, 16, 14];
+  const baseGaps = [36, 24, 38, 16, 22];
   const place = (squeeze: number, bodySize: number) => {
     const gap = baseGaps.map((g) => g * squeeze);
     const nameLineHeight = name.size * 1.14;
@@ -195,24 +191,24 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
     name.lines.forEach((_, i) => nameYs.push(y + i * nameLineHeight));
     y = nameYs[nameYs.length - 1];
     const ruleY = y + gap[1];
-    const leadY = ruleY + gap[2] + 24 * 0.7;
+    const leadY = ruleY + gap[2] + 22 * 0.7;
     const progLineHeight = programmes.size * 1.3;
     const progYs = programmes.lines.map((_, i) => leadY + gap[3] + programmes.size * 1.12 + i * progLineHeight);
     const bodyLines = wrapBalanced(copy.body, { ...BODY_SPEC, size: bodySize }, LAYOUT_LIMITS.bodyWidth);
-    const bodyLineHeight = bodySize * 1.32;
+    const bodyLineHeight = bodySize * 1.36;
     const bodyStart = progYs[progYs.length - 1] + gap[4] + bodySize * 1.3;
     const bodyYs = bodyLines.map((_, i) => bodyStart + i * bodyLineHeight);
-    const congratsY = bodyYs[bodyYs.length - 1] + gap[5] + congratsSize * 1.5;
-    return { nameYs, ruleY, leadY, progYs, bodyLines, bodyYs, congratsY, bodySize };
+    const bottom = bodyYs[bodyYs.length - 1];
+    return { nameYs, ruleY, leadY, progYs, bodyLines, bodyYs, bottom, bodySize };
   };
 
   let placed = place(1, BODY_SPEC.size);
   for (const squeeze of [0.8, 0.6, 0.45]) {
-    if (placed.congratsY <= LAYOUT_LIMITS.stackBottom) break;
+    if (placed.bottom <= LAYOUT_LIMITS.stackBottom) break;
     placed = place(squeeze, BODY_SPEC.size);
   }
   for (const bodySize of [18.5, 17]) {
-    if (placed.congratsY <= LAYOUT_LIMITS.stackBottom) break;
+    if (placed.bottom <= LAYOUT_LIMITS.stackBottom) break;
     placed = place(0.45, bodySize);
   }
 
@@ -220,12 +216,12 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
     ...name.lines.map((line) => line.compressTo ?? measureText(line.text, { ...NAME_SPEC, size: name.size })),
   );
 
-  const metaSpec: FontSpec = { family: CERT_FONT.sans, weight: 600, size: 17 };
+  const metaSpec: FontSpec = { family: CERT_FONT.sans, weight: 600, size: 16 };
   const serial = data.serial || "Assigned on issue";
   const date = formatCertificateDate(data.completionDate) || "—";
   const mode = DELIVERY_LABELS[data.deliveryMode] ?? "—";
   const valueSize = Math.min(
-    ...[serial, date, mode].map((v) => fitSize(v, metaSpec, 226, 12)),
+    ...[serial, date, mode].map((v) => fitSize(v, metaSpec, 250, 12)),
   );
 
   const signatories = (data.signatories?.length ? data.signatories : DEFAULT_SIGNATORIES).slice(0, 2);
@@ -234,13 +230,13 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
     return {
       ...s,
       script,
-      scriptSize: fitSize(script, { family: CERT_FONT.script, weight: 400, size: 54 }, 232, 30),
-      nameSize: fitSize(s.name, { family: CERT_FONT.serif, weight: 600, size: 23 }, 250, 16),
+      scriptSize: fitSize(script, { family: CERT_FONT.script, weight: 400, size: 50 }, 240, 30),
+      nameSize: fitSize(s.name, { family: CERT_FONT.serif, weight: 600, size: 22 }, 260, 16),
     };
   });
 
   const subtitle = copy.subtitle.toUpperCase();
-  const subtitleWidth = measureText(subtitle, { family: CERT_FONT.display, weight: 600, size: 30, letterSpacing: 0.3 });
+  const subtitleWidth = measureText(subtitle, { family: CERT_FONT.display, weight: 600, size: 22, letterSpacing: 0.45 });
 
   return {
     title,
@@ -251,8 +247,8 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
       size: name.size,
       condensed: name.lines.some((line) => line.compressTo !== undefined),
     },
-    rule: { y: placed.ruleY, halfWidth: Math.min(470, Math.max(250, nameWidth / 2 + 60)) },
-    lead: { text: copy.lead, y: placed.leadY, size: 24 },
+    rule: { y: placed.ruleY, halfWidth: Math.min(440, Math.max(220, nameWidth / 2 + 40)) },
+    lead: { text: copy.lead, y: placed.leadY, size: 22 },
     programmes: {
       lines: programmes.lines.map((text, i) => ({ text, y: placed.progYs[i] })),
       size: programmes.size,
@@ -261,7 +257,6 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
       lines: placed.bodyLines.map((text, i) => ({ text, y: placed.bodyYs[i] })),
       size: placed.bodySize,
     },
-    congratulations: { text: CONGRATULATIONS, y: placed.congratsY, size: congratsSize },
     meta: { serial, date, mode, valueSize },
     signatures,
   };
@@ -270,30 +265,3 @@ export const computeCertificateLayout = (data: CertificateArtworkData): Certific
 /** All text that may need non-Latin font subsets. */
 export const certificateText = (data: CertificateArtworkData) =>
   [data.fullName, ...data.programmes, ...(data.signatories ?? []).map((s) => `${s.name} ${s.title ?? ""} ${s.organisation ?? ""}`)].join(" ");
-
-/** Hairline guilloché rosette used as a faint security background. */
-let guillocheCache: string | null = null;
-export const guillochePath = () => {
-  if (guillocheCache) return guillocheCache;
-  const parts: string[] = [];
-  const rings = [
-    { R: 300, a: 34, n: 14, curves: 12 },
-    { R: 190, a: 20, n: 20, curves: 9 },
-  ];
-  for (const ring of rings) {
-    for (let k = 0; k < ring.curves; k += 1) {
-      const phase = (k * 2 * Math.PI) / (ring.curves * ring.n);
-      let d = "";
-      for (let step = 0; step <= 160; step += 1) {
-        const t = (step / 160) * Math.PI * 2;
-        const r = ring.R + ring.a * Math.sin(ring.n * t + phase * ring.n);
-        const x = r * Math.cos(t);
-        const y = r * Math.sin(t) * 0.82;
-        d += `${step === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
-      }
-      parts.push(`${d}Z`);
-    }
-  }
-  guillocheCache = parts.join("");
-  return guillocheCache;
-};
