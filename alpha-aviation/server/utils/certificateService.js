@@ -4,7 +4,7 @@ const Counter = require("../models/Counter");
 // ─── Template ────────────────────────────────────────────────────────────────
 // Snapshotted onto every certificate at issue time. Changing these values only
 // affects certificates issued afterwards.
-const TEMPLATE_VERSION = "2026.2";
+const TEMPLATE_VERSION = "2026.3";
 
 const DEFAULT_SIGNATORIES = [
   {

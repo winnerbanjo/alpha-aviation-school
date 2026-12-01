@@ -4,7 +4,8 @@ import { CertificateArtwork } from "@/components/certificates/artwork/Certificat
 import { loadAccreditationLogos, watermarkFor, type CertificateAssets, type CertificateWatermark } from "./preview";
 import { embeddedFontCss, ensureCertificateFonts } from "./fonts";
 import { CANVAS, QR_BOX, certificateText, computeCertificateLayout } from "./layout";
-import { TYPE_COPY } from "./template";
+import { buildQrGeometry, placeQr } from "./qr";
+import { CERT_COLORS, TYPE_COPY } from "./template";
 import type { CertificateArtworkData } from "./types";
 import { certificateFileStem } from "./validation";
 
@@ -154,6 +155,15 @@ const addCertificatePage = (pdf: Pdf, canvas: HTMLCanvasElement, data: Certifica
   pdf.addImage(canvas.toDataURL("image/jpeg", quality), "JPEG", 0, 0, MM.width, MM.height, undefined, "FAST");
   if (data.verifyUrl) {
     const k = MM.width / CANVAS.width;
+    // Redraw the code as vector squares over the photo-compressed page, so it prints razor sharp
+    const qr = buildQrGeometry(data.verifyUrl);
+    const at = placeQr(qr.size);
+    const u = at.unit * k;
+    const bleed = u * 0.02; // tiny overlap hides hairline seams between touching squares
+    pdf.setFillColor(CERT_COLORS.night);
+    for (const [c, r, len] of qr.runs) {
+      pdf.rect(at.x * k + c * u, at.y * k + r * u, len * u + bleed, u + bleed, "F");
+    }
     pdf.link(QR_BOX.x * k, QR_BOX.y * k, QR_BOX.size * k, QR_BOX.size * k, { url: data.verifyUrl });
   }
 };
