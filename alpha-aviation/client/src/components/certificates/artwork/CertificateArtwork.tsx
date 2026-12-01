@@ -41,10 +41,10 @@ const WATERMARK_TEXT: Record<Exclude<CertificateWatermark, null>, string> = {
 const FRAME = { edge: 20, outer: 32, inner: 72, keyline: 82 };
 
 /** Signature row: rule baseline and the two signature centres, symmetric about the seal. */
-const SIG = { ruleY: 930, offset: 310 };
+const SIG = { ruleY: 902, offset: 310 };
 
 /** Certificate ID and completion date, stacked left of the signature row. */
-const META = { x: 128, labelY: 898, valueY: 922, step: 52 };
+const META = { x: 128, labelY: 870, valueY: 894, step: 52 };
 
 /** Centred text with tracking is nudged by half a space: browsers add tracking after the last glyph too. */
 const tracked = (size: number, em: number) => CENTER_X + (size * em) / 2;
@@ -130,14 +130,41 @@ function Signature({ cx, sig }: { cx: number; sig: CertificateLayout["signatures
   );
 }
 
-/** One accreditation mark, fitted into its slot (logo when supplied, initials otherwise). */
-function AccreditationMark({ mark, logo, x, y, w, h }: { mark: string; logo?: string; x: number; y: number; w: number; h: number }) {
-  return logo ? (
-    <image href={logo} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid meet" />
-  ) : (
-    <text x={x + w / 2} y={y + h / 2 + 7} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={700} fontSize={20} letterSpacing={2} fill={C.navy}>
-      {mark}
-    </text>
+/** One accreditation mark, fitted into its slot (logo when supplied, initials otherwise), with its body's name beneath. */
+function AccreditationMark({
+  mark,
+  logo,
+  caption,
+  x,
+  y,
+  w,
+  h,
+}: {
+  mark: string;
+  logo?: string;
+  caption: readonly string[];
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}) {
+  return (
+    <g>
+      {logo ? (
+        <image href={logo} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid meet" />
+      ) : (
+        <text x={x + w / 2} y={y + h / 2 + 7} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={700} fontSize={20} letterSpacing={2} fill={C.navy}>
+          {mark}
+        </text>
+      )}
+      <text textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={500} fontSize={9.5} letterSpacing={0.2} fill={C.muted}>
+        {caption.map((line, i) => (
+          <tspan key={line} x={x + w / 2} y={y + h + 15 + i * 12}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    </g>
   );
 }
 
@@ -158,7 +185,7 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
     paper: id("paper"),
   };
   const ACC = TPL.accreditations;
-  const slot = { w: 150, h: 50, gap: 36 };
+  const slot = { w: 150, h: 46, gap: 36 };
   const accStart = CENTER_X - (ACC.items.length * slot.w + (ACC.items.length - 1) * slot.gap) / 2;
   const K = FRAME.keyline;
   const meta = [
@@ -221,24 +248,24 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
       <CornerFlourishes width={W} height={H} inset={K} />
 
       {/* Header */}
-      <Crest cx={CENTER_X} cy={158} r={46} symbolHref={assets.symbolWhite} ids={{ navy: ids.navy, gold: ids.gold }} />
-      <text x={tracked(28, 0.14)} y={262} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={700} fontSize={28} letterSpacing={28 * 0.14} fill={C.navy}>
+      <Crest cx={CENTER_X} cy={150} r={46} symbolHref={assets.symbolWhite} ids={{ navy: ids.navy, gold: ids.gold }} />
+      <text x={tracked(28, 0.14)} y={254} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={700} fontSize={28} letterSpacing={28 * 0.14} fill={C.navy}>
         {TPL.institution.name.toUpperCase()}
       </text>
-      <text x={tracked(11.5, 0.32)} y={290} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={11.5} letterSpacing={11.5 * 0.32} fill={C.goldDeep}>
+      <text x={tracked(11.5, 0.32)} y={282} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={11.5} letterSpacing={11.5 * 0.32} fill={C.goldDeep}>
         {TPL.institution.memberLine.toUpperCase()}
       </text>
 
       {/* Title */}
-      <text x={tracked(layout.title.size, 0.16)} y={394} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={layout.title.size} letterSpacing={layout.title.size * 0.16} fill={C.navy}>
+      <text x={tracked(layout.title.size, 0.16)} y={386} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={layout.title.size} letterSpacing={layout.title.size * 0.16} fill={C.navy}>
         {layout.title.text}
       </text>
-      <text x={tracked(22, 0.45)} y={442} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={22} letterSpacing={22 * 0.45} fill={C.gold}>
+      <text x={tracked(22, 0.45)} y={434} textAnchor="middle" fontFamily={CERT_FONT.display} fontWeight={600} fontSize={22} letterSpacing={22 * 0.45} fill={C.gold}>
         {layout.subtitle}
       </text>
-      <Rule x1={CENTER_X - layout.subtitleHalfWidth - 110} y1={434} x2={CENTER_X - layout.subtitleHalfWidth - 24} y2={434} thickness={1.2} fill={C.gold} />
-      <Rule x1={CENTER_X + layout.subtitleHalfWidth + 24} y1={434} x2={CENTER_X + layout.subtitleHalfWidth + 110} y2={434} thickness={1.2} fill={C.gold} />
-      <text x={tracked(12.5, 0.36)} y={510} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={12.5} letterSpacing={12.5 * 0.36} fill={C.muted}>
+      <Rule x1={CENTER_X - layout.subtitleHalfWidth - 110} y1={426} x2={CENTER_X - layout.subtitleHalfWidth - 24} y2={426} thickness={1.2} fill={C.gold} />
+      <Rule x1={CENTER_X + layout.subtitleHalfWidth + 24} y1={426} x2={CENTER_X + layout.subtitleHalfWidth + 110} y2={426} thickness={1.2} fill={C.gold} />
+      <text x={tracked(12.5, 0.36)} y={502} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={12.5} letterSpacing={12.5 * 0.36} fill={C.muted}>
         THIS IS TO CERTIFY THAT
       </text>
 
@@ -297,12 +324,12 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
       ))}
       {layout.signatures[0] && <Signature cx={CENTER_X - SIG.offset} sig={layout.signatures[0]} />}
       {layout.signatures[1] && <Signature cx={CENTER_X + SIG.offset} sig={layout.signatures[1]} />}
-      <GoldSeal cx={CENTER_X} cy={920} r={60} symbolHref={assets.symbolWhite} ids={{ gold: ids.gold, goldDeep: ids.goldDeep }} />
+      <GoldSeal cx={CENTER_X} cy={892} r={60} symbolHref={assets.symbolWhite} ids={{ gold: ids.gold, goldDeep: ids.goldDeep }} />
       <QrMark url={data.verifyUrl} code={data.verificationCode} />
 
       {/* Accreditations */}
-      <Rule x1={META.x} y1={1044} x2={W - META.x} y2={1044} thickness={0.8} fill={`url(#${ids.goldFade})`} />
-      <text x={tracked(10, 0.3)} y={1064} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10} letterSpacing={3} fill={C.muted}>
+      <Rule x1={META.x} y1={1022} x2={W - META.x} y2={1022} thickness={0.8} fill={`url(#${ids.goldFade})`} />
+      <text x={tracked(10, 0.3)} y={1042} textAnchor="middle" fontFamily={CERT_FONT.sans} fontWeight={600} fontSize={10} letterSpacing={3} fill={C.muted}>
         {ACC.heading.toUpperCase()}
       </text>
       {ACC.items.map((item, i) => (
@@ -310,8 +337,9 @@ export const CertificateArtwork = forwardRef<SVGSVGElement, CertificateArtworkPr
           key={item.mark}
           mark={item.mark}
           logo={assets.accreditationLogos?.[item.mark]}
+          caption={item.caption}
           x={accStart + i * (slot.w + slot.gap)}
-          y={1074}
+          y={1052}
           w={slot.w}
           h={slot.h}
         />

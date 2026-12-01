@@ -8,7 +8,7 @@ export const CANVAS = { width: 1754, height: 1240 } as const;
 export const CENTER_X = CANVAS.width / 2;
 
 /** QR card, shared by the artwork and the PDF exporter (vector code and clickable link). */
-export const QR_BOX = { x: 1478, y: 846, size: 148 };
+export const QR_BOX = { x: 1478, y: 818, size: 148 };
 
 interface FontSpec {
   family: string;
@@ -126,9 +126,9 @@ export const LAYOUT_LIMITS = {
   programmeWidth: 860,
   bodyWidth: 820,
   /** Baseline of "THIS IS TO CERTIFY THAT"; the flexible stack starts below it. */
-  stackTop: 510,
+  stackTop: 502,
   /** Lowest baseline the stack may use before the signature row. */
-  stackBottom: 836,
+  stackBottom: 808,
 };
 
 const HONORIFICS = /^(dr|prof|professor|mr|mrs|ms|miss|engr|chief|sir|dame|rev|hon)\.?\s+/i;
