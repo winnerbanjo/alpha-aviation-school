@@ -28,7 +28,6 @@ import { useCertificateDownload } from "@/components/certificates/useCertificate
 import { NoIndexSEO } from "@/components/seo/NoIndexSEO";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/Container";
-import { DELIVERY_LABELS } from "@/lib/certificates/template";
 import { toArtworkData, type VerificationResult } from "@/lib/certificates/types";
 import { formatCertificateDate, formatVerificationCode } from "@/lib/certificates/validation";
 import { cn } from "@/lib/utils";
@@ -347,7 +346,6 @@ export function VerifyCertificate() {
                         </ul>
                       </DetailRow>
                       <DetailRow label="Completed">{formatCertificateDate(certificate.completionDate)}</DetailRow>
-                      <DetailRow label="Mode of training">{DELIVERY_LABELS[certificate.deliveryMode]}</DetailRow>
                       <DetailRow label="Issued">
                         {new Date(certificate.issueDate).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
                       </DetailRow>
